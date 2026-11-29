@@ -599,6 +599,7 @@ details.tbl th,details.tbl td{padding:6px 10px}
 .site-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.site-pick.three{grid-template-columns:repeat(3,1fr)}.site-pick button small{text-align:center}.site-pick button{border:1.5px solid var(--line);background:var(--field);border-radius:var(--r-m);padding:12px 8px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}
 .site-pick button b{font-size:1.05rem}.site-pick button small{font-size:.74rem;color:var(--muted)}.site-pick.sm button{padding:8px}
 .site-pick button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}.site-pick button[data-site="opd"][aria-pressed="true"],.site-pick button[data-at="opd"][aria-pressed="true"],.site-pick button[data-hs="opd"][aria-pressed="true"]{border-color:var(--violet);background:var(--violet-soft);box-shadow:inset 0 0 0 1px var(--violet)}.site-pick button[data-site="vip"][aria-pressed="true"],.site-pick button[data-at="vip"][aria-pressed="true"]{border-color:var(--warn);background:var(--warn-soft);box-shadow:inset 0 0 0 1px var(--warn)}
+.ci-box{border-top:1px dashed var(--line);margin-top:10px;padding-top:6px;display:flex;flex-direction:column;gap:10px}
 .site-tag{display:inline-block;font-family:var(--font, inherit);font-size:.68rem;font-weight:700;padding:1px 6px;border-radius:6px;vertical-align:middle;letter-spacing:.02em}
 .site-ipd{background:var(--teal-soft);color:var(--teal)}.site-opd{background:var(--violet-soft);color:var(--violet)}.site-vip{background:var(--warn-soft);color:var(--warn)}
 .qc.hema{background:color-mix(in srgb,var(--violet) 5%,var(--surface))}.qgrid.one{grid-template-columns:1fr}
@@ -1502,15 +1503,38 @@ function vOpd(){
       <button class="btn btn-teal btn-block hema-shot" id="opd-cam">${icCam}สแกนต่อเนื่องด้วยกล้อง</button>
       <div class="field" style="margin:0"><label for="opd-usb">หรือใช้เครื่องสแกน / พิมพ์ แล้วกด Enter</label><input class="input mono" id="opd-usb" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="คลิกช่องนี้ แล้วยิงบาร์โค้ด"></div>
       <div class="small muted">${CTR==='vip'?'สแกนสไลด์ที่หาเจอ (ต้องตรงกับ Sample No. ในออร์เดอร์ ถ้าออร์เดอร์ไม่มีเลข กด "พบสไลด์" ที่การ์ดแทน) แล้วนำสไลด์ไปไว้ที่เคาน์เตอร์ OPD · ระบบแจ้งพยาบาลและเจ้าหน้าที่รับสไลด์ว่า "พร้อมรับที่เคาน์เตอร์ OPD"':'สแกนแล้ว ระบบแจ้งพยาบาลผู้สั่งและเจ้าหน้าที่รับสไลด์ของวอร์ดนั้นทันทีว่า "พร้อมรับที่เคาน์เตอร์ OPD"'}</div>
-      <div id="opd-sess"></div></section>
+      <div id="opd-sess"></div>
+      <div class="ci-box"><div class="eyebrow" style="margin-top:6px">Slide include · ตะกร้า OPD / VIP</div><h3 style="margin:0">สแกน include ลงตะกร้า</h3>
+        <div class="small muted">เลือกวันที่ส่งตรวจครั้งเดียว แล้วสแกน Sample No. รัว ๆ ได้เลย ไม่ต้องใส่ HN</div>
+        <div class="rng" role="group" aria-label="วันที่ส่งตรวจ" id="ci-days">${[0,1,2].map(i=>{const t=new Date(Date.now()-i*864e5),v=t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate());return `<button type="button" data-cid="${v}" aria-pressed="${ciDate===v}">${['วันนี้','เมื่อวาน','2 วันก่อน'][i]}</button>`}).join('')}</div>
+        <div id="ci-dmsg" class="small muted">${ciDate?'วันที่ส่งตรวจ '+esc(thDate(ciDate)):'ยังไม่ได้เลือกวันที่ส่งตรวจ'}</div>
+        <button class="btn btn-block hema-shot" id="ci-cam" style="background:var(--violet);color:#fff">${icCam}สแกน include ต่อเนื่องด้วยกล้อง</button>
+        <div class="field" style="margin:0"><label for="ci-usb">หรือใช้เครื่องสแกน / พิมพ์ แล้วกด Enter</label><input class="input mono" id="ci-usb" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="ยิงบาร์โค้ด include"></div>
+        <div id="ci-sess"></div></div></section>
     <div class="hema-side" id="opd-body"><div class="sk" style="height:120px"></div></div></div></div>`;
   $('#opd-out').onclick=opdLogout;$('#opd-by').oninput=e=>store.set('cbcOpdBy',e.target.value.trim());
   const need=()=>{if(!$('#opd-by').value.trim()){toast(CTR==='vip'?'กรอกชื่อผู้ปฏิบัติงานก่อน':'กรอกชื่อผู้รับที่เคาน์เตอร์ก่อน');$('#opd-by').focus();return false}return true};
   $('#opd-cam').onclick=()=>{if(need())openScanner(opdOne,CTR==='vip'?'สแกนสไลด์ที่หาเจอ (VIP)':'สแกนสไลด์ที่มาถึง (เคาน์เตอร์ OPD)',{keep:true})};
   const u=$('#opd-usb');u.oninput=()=>{u.value=u.value.replace(/\D/g,'')};
   u.onkeydown=async e=>{if(e.key!=='Enter')return;e.preventDefault();const v=u.value;u.value='';if(!v||!need())return;const r=await opdOne(v);r.ok?beep():errBeep()};
-  drawOpdSess();if(opdData)drawOpd();loadOpd();timers.push(setInterval(loadOpd,15000));
+  drawOpdSess();drawCiSess();if(opdData)drawOpd();loadOpd();timers.push(setInterval(loadOpd,15000));
+  app.querySelectorAll('[data-cid]').forEach(b=>b.onclick=()=>{ciDate=b.dataset.cid;app.querySelectorAll('[data-cid]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ci-dmsg').textContent='วันที่ส่งตรวจ '+thDate(ciDate)});
+  const ciNeed=()=>{if(!need())return false;if(!ciDate){toast('เลือกวันที่ส่งตรวจก่อนสแกน include');errBeep();return false}return true};
+  $('#ci-cam').onclick=()=>{if(ciNeed())openScanner(ciOne,'สแกน Slide include (ตะกร้า OPD / VIP)',{keep:true})};
+  const cu=$('#ci-usb');cu.oninput=()=>{cu.value=cu.value.replace(/\D/g,'')};
+  cu.onkeydown=async e=>{if(e.key!=='Enter')return;e.preventDefault();const v=cu.value;cu.value='';if(!v||!ciNeed())return;const r=await ciOne(v);r.ok?beep():errBeep()};
 }
+let ciDate='',ciSess=[];
+async function ciOne(code){const t=new Date(),time=p2(t.getHours())+':'+p2(t.getMinutes());
+  {const se=sampleErr(code);if(se){ciSess.unshift({s:code,ok:false,m:se,time});drawCiSess();buzz();return {ok:false,msg:se}}}
+  if(ciSess.some(x=>x.ok&&x.s===code))return {ok:true,msg:'สแกนแผ่นนี้ไปแล้ว'};
+  try{const r=await run('apiHematoReady',opdPin,{sample:code,specDate:ciDate,site:'opd',ctr:CTR,by:opdBy()});
+    const m=r.newly?`ลงตะกร้าแล้ว · ตรงกับออร์เดอร์ ${r.newly} ใบ (แจ้งวอร์ดแล้ว)`:r.again?'อยู่ในตะกร้าแล้ว':'ลงตะกร้าแล้ว · พร้อมให้ตาม';
+    if(r.newly)flushPush();ciSess.unshift({s:code,ok:true,m,time,id:r.ready.id});drawCiSess();loadOpd();return {ok:true,msg:m}}
+  catch(err){ciSess.unshift({s:code,ok:false,m:err.message,time});drawCiSess();return {ok:false,msg:err.message}}}
+function drawCiSess(){const b=$('#ci-sess');if(!b)return;const n=ciSess.filter(x=>x.ok).length;
+  b.innerHTML=ciSess.length?`<div class="small muted" style="margin:6px 0 2px">สแกนรอบนี้ ${n} แผ่น</div><div class="mylist">${ciSess.slice(0,20).map(x=>`<div class="it ${x.ok?'out':'in'}"><div style="min-width:0"><div class="mono" style="font-weight:600">${esc(x.s)}</div><div class="small ${x.ok?'muted':'nf-why'}">${esc(x.m)} · ${esc(x.time)}</div></div>${x.ok&&x.id?`<button class="linkbtn" data-ciu="${x.id}">ยกเลิก</button>`:''}</div>`).join('')}</div>`:'';
+  b.querySelectorAll('[data-ciu]').forEach(x=>x.onclick=async()=>{x.disabled=true;try{await run('apiHematoUndo',opdPin,+x.dataset.ciu);const it=ciSess.find(y=>String(y.id)===x.dataset.ciu);if(it){it.ok=false;it.m='ยกเลิกแล้ว';it.id=0}drawCiSess();loadOpd()}catch(err){x.disabled=false;toast(err.message)}})}
 async function opdOne(code){const t=new Date(),time=p2(t.getHours())+':'+p2(t.getMinutes());
   {const se=sampleErr(code);if(se){opdSess.unshift({s:code,ok:false,m:se,time});drawOpdSess();buzz();return {ok:false,msg:se}}}
   if(CTR==='vip'){const q=opdData&&opdData.queue?opdData.queue.filter(r=>r.sample===code):[];
@@ -1528,7 +1552,7 @@ function drawOpd(){const box=$('#opd-body');if(!box||!opdData)return;
   if(opdData.__err){box.innerHTML=errBox(opdData.__err);return}const d=opdData;
   const st=$('#opd-st');if(st)st.innerHTML=(d.open?`<span class="pill st-ready">${CTR==='vip'?'VIP ':'เคาน์เตอร์'}เปิดอยู่</span>`:`<span class="pill st-nf">${CTR==='vip'?'VIP ':'เคาน์เตอร์'}ปิด (นอกเวลา)</span>`)+` <span class="muted">${esc(d.hoursTxt||'')}</span>`;
   const card=(r,k)=>`<div class="qc ${k}"><div class="qh"><b class="mono">HN ${esc(r.hn)}${r.queue==='vip'?' '+siteTag(r.site):''}</b><span class="mono small">${esc(r.sample)}</span></div><div class="small"><b>${esc(r.ward)}</b> · สั่งโดย ${esc(r.reqName)}</div>
-    <div class="small muted">${k==='sent'?'ส่งกระสวย '+esc(String(r.sentAt).slice(-5))+' น. · '+esc(r.sentBy):k==='ready'?(r.queue==='vip'?'VIP พบสไลด์ '+esc(String(r.readyAt).slice(-5))+' น. · '+esc(r.readyBy)+' · รอมารับที่เคาน์เตอร์ OPD':'ถึงเคาน์เตอร์ '+esc(String(r.readyAt).slice(-5))+' น. · รอมารับ'):'รับโดย '+esc(r.recvName)+' '+esc(String(r.recvAt).slice(-5))+' น.'}</div></div>`;
+    <div class="small muted">${k==='sent'?'ส่งกระสวย '+esc(String(r.sentAt).slice(-5))+' น. · '+esc(r.sentBy):k==='ready'?(r.queue==='vip'?'พร้อม '+esc(String(r.readyAt).slice(-5))+' น. · '+esc(r.readyBy)+' · รอมารับที่เคาน์เตอร์ OPD':'ถึงเคาน์เตอร์ '+esc(String(r.readyAt).slice(-5))+' น. · รอมารับ'):'รับโดย '+esc(r.recvName)+' '+esc(String(r.recvAt).slice(-5))+' น.'}</div></div>`;
   const sec=(t,n,cls,html,empty)=>`<div class="section-h" style="margin-top:0"><h3>${t} <span class="qbadge ${cls}">${n}</span></h3></div><div class="qgrid one">${n?html:`<div class="small muted" style="padding:6px 2px">${empty}</div>`}</div>`;
   const vq=CTR==='vip'?d.queue||[]:[],vnf=CTR==='vip'?d.nf||[]:[];
   const qcard=(r,nf)=>{const m=mins(r.reqTs);return `<div class="qc ${nf?'nf':'wait'}"><div class="qh"><b class="mono">HN ${esc(r.hn)} ${siteTag(r.site)}</b>${nf?'<span class="pill st-nf">หาไม่เจอ</span>':`<span class="pill ${m>=30?'st-nf':'st-in'}">รอ ${dur(m)}</span>`}</div>
