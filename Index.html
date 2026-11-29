@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ระบบติดตามการปฏิเสธสิ่งส่งตรวจ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['Sarabun', 'sans-serif'] },
+      colors: { brand: { 50: '#ECF8F7', 100: '#D3EFED', 400: '#35B4B0', 600: '#0C7C82', 700: '#0A6469' } }
+    } } };
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <?!= include('Stylesheet'); ?>
+</head>
+<body class="antialiased">
+
+  <!-- ===== Splash (โหลดครั้งแรก) ===== -->
+  <div id="splash">
+    <div class="spinner"></div>
+    <div class="mt-4 text-sm text-slate-500">กำลังโหลดระบบ...</div>
+  </div>
+
+  <!-- ===== Loader ทุกกระบวนการ ===== -->
+  <div id="globalLoader" class="hidden">
+    <div class="loader-card">
+      <div class="spinner"></div>
+      <div id="loaderText" class="mt-3 text-sm font-medium text-slate-600">กำลังดำเนินการ...</div>
+    </div>
+  </div>
+
+  <!-- ===== หน้าเข้าสู่ระบบ ===== -->
+  <section id="loginView" class="hidden login-bg min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md relative z-10">
+      <div class="card p-7 md:p-9 fade-in">
+        <div class="flex flex-col items-center text-center mb-7">
+          <div class="logo-wrap w-20 h-20 mb-4">
+            <img data-brand="logo" class="hidden w-full h-full object-contain" alt="logo">
+            <div data-brand="logo-fallback" class="logo-fallback text-3xl"><i class="fa-solid fa-vials"></i></div>
+          </div>
+          <h1 class="text-xl font-bold text-slate-800 leading-snug" data-brand="name"></h1>
+          <p class="text-sm text-slate-500 mt-1" data-brand="org"></p>
+        </div>
+        <form id="loginForm" class="space-y-4" autocomplete="on">
+          <div>
+            <label class="label" for="loginUser">ชื่อผู้ใช้</label>
+            <div class="relative">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input id="loginUser" class="input pl-10" autocomplete="username" placeholder="username">
+            </div>
+          </div>
+          <div>
+            <label class="label" for="loginPass">รหัสผ่าน</label>
+            <div class="relative">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input id="loginPass" type="password" class="input pl-10 pr-11" autocomplete="current-password" placeholder="••••••••">
+              <button type="button" id="togglePass" class="absolute right-1.5 top-1/2 -translate-y-1/2 icon-btn text-slate-400 hover:text-slate-600" aria-label="แสดงรหัสผ่าน"><i class="fa-solid fa-eye"></i></button>
+            </div>
+          </div>
+          <button class="btn btn-primary w-full h-12 text-base" type="submit"><i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ</button>
+        </form>
+        <div id="setupWarn" class="hidden mt-5 p-3 rounded-xl bg-amber-50 text-amber-800 text-sm">
+          <i class="fa-solid fa-triangle-exclamation"></i> ยังไม่ได้ติดตั้งฐานข้อมูล กรุณาเปิด Apps Script แล้วรันฟังก์ชัน <b>setup()</b> ก่อน
+        </div>
+      </div>
+      <p class="text-center text-xs text-slate-500 mt-6 px-4" data-brand="footer"></p>
+    </div>
+  </section>
+
+  <!-- ===== ตัวแอป ===== -->
+  <div id="appView" class="hidden">
+    <div id="sideOverlay"></div>
+
+    <!-- เมนูซ้าย -->
+    <aside id="sidebar">
+      <div class="side-head">
+        <div class="logo-wrap w-11 h-11 shrink-0">
+          <img data-brand="logo" class="hidden w-full h-full object-contain" alt="logo">
+          <div data-brand="logo-fallback" class="logo-fallback text-lg"><i class="fa-solid fa-vials"></i></div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="font-bold leading-tight text-[15px] line-clamp-2" data-brand="name"></div>
+          <div class="text-xs opacity-85 truncate mt-0.5" data-brand="org"></div>
+        </div>
+        <button id="sideClose" class="lg:hidden icon-btn text-white/90 hover:bg-white/15" aria-label="ปิดเมนู"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav id="sideNav" class="flex-1 overflow-y-auto px-3 pb-3"></nav>
+      <div class="p-3 border-t border-[var(--line)]">
+        <div class="flex items-center gap-3 p-2 rounded-2xl bg-[var(--brand-50)]">
+          <div class="avatar" id="userAvatar"></div>
+          <div class="min-w-0 flex-1">
+            <div id="userName" class="font-semibold text-sm truncate"></div>
+            <div id="userRole" class="mt-0.5"></div>
+          </div>
+          <button class="icon-btn del" data-action="logout" title="ออกจากระบบ" aria-label="ออกจากระบบ"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="main">
+      <!-- แถบบน -->
+      <header id="topbar">
+        <div class="flex items-center gap-3 px-4 md:px-6 h-16">
+          <button id="sideOpen" class="lg:hidden icon-btn bg-white border border-[var(--line)] text-slate-600" aria-label="เปิดเมนู"><i class="fa-solid fa-bars"></i></button>
+          <div class="min-w-0 flex-1">
+            <h2 id="pageTitle" class="text-lg md:text-xl font-bold text-slate-800 truncate"></h2>
+            <div id="todayText" class="text-xs text-slate-500 truncate"></div>
+          </div>
+          <div id="topSpin" class="hidden mini-spin" title="กำลังโหลด"></div>
+          <button class="btn btn-light btn-sm hidden lg:inline-flex" data-nav="profile"><i class="fa-solid fa-user-shield"></i> <span id="topUser"></span></button>
+          <button class="btn btn-light btn-sm hidden lg:inline-flex" data-action="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> ออกจากระบบ</button>
+        </div>
+      </header>
+
+      <main id="content" class="flex-1 p-4 md:p-6"></main>
+
+      <footer class="app-footer px-4 md:px-6 py-5 text-center text-xs text-slate-500" data-brand="footer"></footer>
+    </div>
+
+    <!-- แถบเมนูล่าง (มือถือเท่านั้น) -->
+    <nav id="bottomNav">
+      <a href="#" class="bn-item" data-nav="dashboard"><i class="fa-solid fa-house"></i><span>หน้าแรก</span></a>
+      <a href="#" class="bn-item" data-nav="records"><i class="fa-solid fa-table-list"></i><span>ข้อมูล</span></a>
+      <div class="flex items-start justify-center"><button class="bn-fab" id="bnFab" data-action="add-record" aria-label="เพิ่มข้อมูล"><i class="fa-solid fa-plus"></i></button></div>
+      <a href="#" class="bn-item" data-nav="reports"><i class="fa-solid fa-chart-column"></i><span>รายงาน</span></a>
+      <a href="#" class="bn-item" data-nav="apps"><i class="fa-solid fa-grip"></i><span>เมนู</span></a>
+    </nav>
+  </div>
+
+  <!-- ===== Modal กลาง (เพิ่ม/แก้ไข) ===== -->
+  <div id="modal" class="hidden" role="dialog" aria-modal="true">
+    <div id="modalBox" class="modal-box max-w-2xl">
+      <div class="flex items-center gap-3 px-5 py-4 border-b border-[var(--line)]">
+        <div class="stat-icon !w-10 !h-10" style="background:#0C7C821f;color:#0C7C82"><i id="modalIcon" class="fa-solid fa-pen"></i></div>
+        <h3 id="modalTitle" class="font-bold text-lg flex-1 text-slate-800"></h3>
+        <button class="icon-btn hover:bg-slate-100 text-slate-500" data-action="close-modal" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto flex-1"></div>
+      <div class="flex justify-end gap-2 px-5 py-4 border-t border-[var(--line)] bg-slate-50/70 modal-foot">
+        <button class="btn btn-light" data-action="close-modal">ยกเลิก</button>
+        <button class="btn btn-primary" id="modalSave"><i class="fa-solid fa-floppy-disk"></i> <span id="modalSaveText">บันทึก</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- datalist สำหรับ dropdown ค้นหาได้ -->
+  <div id="datalists"></div>
+
+  <?!= include('JavaScript'); ?>
+</body>
+</html>
