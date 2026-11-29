@@ -792,7 +792,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pill=(st,r)=>{const k=r&&r.state?r.state:st;return k==='sent'?`<span class="pill st-in">🚀 ส่งกระสวยไป ${r&&r.pickup==='vip'?'VIP':'OPD'}</span>`:k==='ready'?`<span class="pill st-ready">✅ พร้อมรับ${r&&r.pickup==='opd'?' (OPD)':r&&r.pickup==='vip'?' (VIP)':''}</span>`:k==='nf'?'<span class="pill st-nf">❌ หาไม่เจอ</span>':k==='wait'?`<span class="pill st-in">⏳ ${r&&r.queue==='vip'?'รอคนตามสไลด์ VIP':'รอแลปหา'}</span>`:`<span class="pill st-${st}">${STATUS[st]||st}</span>`};
+const pill=(st,r)=>{const k=r&&r.state?r.state:st;return k==='sent'?`<span class="pill st-in">🚀 ส่งกระสวยไป ${r&&r.pickup==='vip'?'VIP':'OPD'}</span>`:k==='ready'?`<span class="pill st-ready">✅ พร้อมรับ${r&&r.pickup==='opd'?' (OPD)':r&&r.pickup==='vip'?' (VIP)':''}</span>`:k==='nf'?'<span class="pill st-nf">❌ หาไม่เจอ</span>':k==='wait'?`<span class="pill st-in">⏳ ${r&&r.queue==='vip'?'รอ VIP หา':'รอแลปหา'}</span>`:`<span class="pill st-${st}">${STATUS[st]||st}</span>`};
 const dur=m=>m<60?`${m} นาที`:`${Math.floor(m/60)} ชม.${m%60?` ${m%60} นาที`:''}`;
 const ago=ts=>dur(Math.max(0,Math.round((Date.now()-ts)/60000)));
 function toast(msg){if(Date.now()-(run.errAt||0)<2000)buzz();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
@@ -1269,7 +1269,7 @@ function showHelp(){
   <div class="modal-body">
     <section class="help-sec"><h3><span class="dot" style="background:var(--teal)"></span>1. พยาบาล: สั่งตามสไลด์</h3>
       <ol><li>กดปุ่มสีเขียว <b>สั่งตามสไลด์</b> (สั่งจากวอร์ดได้เลย ไม่ใช้กระดาษ)</li>
-      <li>เลือก <b>Slide IPD</b>, <b>Slide OPD</b> หรือ <b>Slide VIP</b> · Slide OPD ในเวลาเปิดเคาน์เตอร์ OPD รับที่<b>เคาน์เตอร์ OPD</b> นอกเวลารับที่<b>แลป IPD</b> · Slide VIP รับที่<b>เคาน์เตอร์ VIP</b> (แอปบอกให้ทุกครั้ง)</li>
+      <li>เลือก <b>Slide IPD</b>, <b>Slide OPD</b> หรือ <b>Slide VIP</b> · Slide OPD ในเวลาเปิดเคาน์เตอร์ OPD รับที่<b>เคาน์เตอร์ OPD</b> นอกเวลารับที่<b>แลป IPD</b> · นอกเวลา/วันหยุดช่วงที่ VIP เปิด Slide OPD และ Slide VIP ไปที่<b>เทคนิคการแพทย์ VIP</b> แล้วรับที่<b>เคาน์เตอร์ OPD (โทร 9191)</b> (แอปบอกให้ทุกครั้ง)</li>
       <li>กรอก <b>HN</b> และ<b>วันที่ เวลาส่งตรวจ</b> (บังคับ)</li>
       <li><b>Sample No.</b> ถ้ามี กดปุ่มกล้องสแกนบาร์โค้ด (ถ้าไม่มี เว้นว่างได้ แลปจะสแกนจากสไลด์ให้)</li>
       <li>เลือก<b>วอร์ด</b> ระบบจะบอกว่าตามได้ถึงเมื่อไหร่ แล้วกรอก<b>เหตุผล</b>ที่ตาม</li>
@@ -1471,6 +1471,7 @@ const SITE_TH={ipd:'IPD',opd:'OPD',vip:'VIP'},PICK_TH={ipd:'แลป IPD',opd:'
 const siteTag=s=>`<span class="site-tag site-${SITE_TH[s]?s:'ipd'}">${SITE_TH[s]||'IPD'}</span>`;
 const hoursTxt=h=>h?`จ–ศ ${h.wd[0]}–${h.wd[1]} · ส–อา/วันหยุด ${h.hd&&h.hd.length?h.hd[0]+'–'+h.hd[1]:'ไม่เปิด'}`:'';
 const opdHoursTxt=()=>hoursTxt(OPD_HOURS),vipHoursTxt=()=>hoursTxt(VIP_HOURS);
+const opdSmall=()=>OPD_OPEN?'ตอนนี้รับที่เคาน์เตอร์ OPD':VIP_OPEN?'VIP หาให้ · รับที่เคาน์เตอร์ OPD':'OPD ปิด · รับที่แลป IPD';
 async function refreshOpd(){try{const d=await run('apiInit','');OPD_OPEN=!!d.opdOpen;OPD_HOURS=d.opdHours||OPD_HOURS;VIP_OPEN=!!d.vipOpen;VIP_HOURS=d.vipHours||VIP_HOURS}catch(e){}}
 
 /* ---------- โปรไฟล์กลาง "เคาน์เตอร์ OPD": ใส่รหัสเคาน์เตอร์ OPD ในช่องรหัสพนักงาน ---------- */
@@ -1494,53 +1495,53 @@ async function loadOpd(){if(!opdPin)return;
   catch(err){if(/รหัส(เคาน์เตอร์ )?(OPD|VIP)|ใส่ PIN ผิด|ยังไม่ได้ตั้งรหัส/.test(err.message)){opdLogout();toast(err.message);return}opdData={__err:err.message}}
   if(mode==='opd')drawOpd()}
 function vOpd(){
-  app.innerHTML=`<div class="wide"><div class="opd-top"><div><div class="eyebrow">โปรไฟล์กลาง</div><h2 style="margin:2px 0 0">${ctrNm()} <span class="small muted" style="font-weight:400">เคาน์เตอร์ ${ctrNm()}${CTR==='vip'?' · คนตามสไลด์ VIP':''}</span></h2>
+  app.innerHTML=`<div class="wide"><div class="opd-top"><div><div class="eyebrow">โปรไฟล์กลาง</div><h2 style="margin:2px 0 0">${ctrNm()} <span class="small muted" style="font-weight:400">${CTR==='vip'?'เทคนิคการแพทย์ VIP · ดูแลเคาน์เตอร์ OPD นอกเวลา (9191)':'เคาน์เตอร์ OPD'}</span></h2>
       <span class="small" id="opd-st"></span></div><button class="btn btn-soft lab-lock" id="opd-out" type="button">${icLock}<span>ออกจากระบบ</span></button></div>
-    <div class="hema-grid"><section class="panel"><div class="eyebrow">${CTR==='vip'?'สไลด์มาถึงทางกระสวย / พบสไลด์ในคิว VIP':'สไลด์มาถึงทางกระสวย'}</div><h3 style="margin:0">สแกนรับเข้าเคาน์เตอร์</h3>
-      <div class="field"><label for="opd-by">ชื่อผู้รับที่เคาน์เตอร์</label><input class="input" id="opd-by" value="${esc(opdBy())}" placeholder="เช่น ชื่อเล่น" maxlength="60"></div>
+    <div class="hema-grid"><section class="panel"><div class="eyebrow">${CTR==='vip'?'พบสไลด์ในคิว VIP':'สไลด์มาถึงทางกระสวย'}</div><h3 style="margin:0">${CTR==='vip'?'สแกนสไลด์ที่หาเจอ':'สแกนรับเข้าเคาน์เตอร์'}</h3>
+      <div class="field"><label for="opd-by">${CTR==='vip'?'ชื่อผู้ปฏิบัติงาน':'ชื่อผู้รับที่เคาน์เตอร์'}</label><input class="input" id="opd-by" value="${esc(opdBy())}" placeholder="เช่น ชื่อเล่น" maxlength="60"></div>
       <button class="btn btn-teal btn-block hema-shot" id="opd-cam">${icCam}สแกนต่อเนื่องด้วยกล้อง</button>
       <div class="field" style="margin:0"><label for="opd-usb">หรือใช้เครื่องสแกน / พิมพ์ แล้วกด Enter</label><input class="input mono" id="opd-usb" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="คลิกช่องนี้ แล้วยิงบาร์โค้ด"></div>
-      <div class="small muted">สแกนแล้ว ระบบแจ้งพยาบาลผู้สั่งและเจ้าหน้าที่รับสไลด์ของวอร์ดนั้นทันทีว่า "พร้อมรับที่เคาน์เตอร์ ${ctrNm()}"${CTR==='vip'?' · สแกนสไลด์ที่หาเจอจากคิว VIP ได้ที่ช่องเดียวกัน (ต้องตรงกับ Sample No. ในออร์เดอร์)':''}</div>
+      <div class="small muted">${CTR==='vip'?'สแกนสไลด์ที่หาเจอ (ต้องตรงกับ Sample No. ในออร์เดอร์ ถ้าออร์เดอร์ไม่มีเลข กด "พบสไลด์" ที่การ์ดแทน) แล้วนำสไลด์ไปไว้ที่เคาน์เตอร์ OPD · ระบบแจ้งพยาบาลและเจ้าหน้าที่รับสไลด์ว่า "พร้อมรับที่เคาน์เตอร์ OPD"':'สแกนแล้ว ระบบแจ้งพยาบาลผู้สั่งและเจ้าหน้าที่รับสไลด์ของวอร์ดนั้นทันทีว่า "พร้อมรับที่เคาน์เตอร์ OPD"'}</div>
       <div id="opd-sess"></div></section>
     <div class="hema-side" id="opd-body"><div class="sk" style="height:120px"></div></div></div></div>`;
   $('#opd-out').onclick=opdLogout;$('#opd-by').oninput=e=>store.set('cbcOpdBy',e.target.value.trim());
-  const need=()=>{if(!$('#opd-by').value.trim()){toast('กรอกชื่อผู้รับที่เคาน์เตอร์ก่อน');$('#opd-by').focus();return false}return true};
-  $('#opd-cam').onclick=()=>{if(need())openScanner(opdOne,'สแกนสไลด์ที่มาถึง (เคาน์เตอร์ '+ctrNm()+')',{keep:true})};
+  const need=()=>{if(!$('#opd-by').value.trim()){toast(CTR==='vip'?'กรอกชื่อผู้ปฏิบัติงานก่อน':'กรอกชื่อผู้รับที่เคาน์เตอร์ก่อน');$('#opd-by').focus();return false}return true};
+  $('#opd-cam').onclick=()=>{if(need())openScanner(opdOne,CTR==='vip'?'สแกนสไลด์ที่หาเจอ (VIP)':'สแกนสไลด์ที่มาถึง (เคาน์เตอร์ OPD)',{keep:true})};
   const u=$('#opd-usb');u.oninput=()=>{u.value=u.value.replace(/\D/g,'')};
   u.onkeydown=async e=>{if(e.key!=='Enter')return;e.preventDefault();const v=u.value;u.value='';if(!v||!need())return;const r=await opdOne(v);r.ok?beep():errBeep()};
   drawOpdSess();if(opdData)drawOpd();loadOpd();timers.push(setInterval(loadOpd,15000));
 }
 async function opdOne(code){const t=new Date(),time=p2(t.getHours())+':'+p2(t.getMinutes());
   {const se=sampleErr(code);if(se){opdSess.unshift({s:code,ok:false,m:se,time});drawOpdSess();buzz();return {ok:false,msg:se}}}
+  if(CTR==='vip'){const q=opdData&&opdData.queue?opdData.queue.filter(r=>r.sample===code):[];
+    const m0=!q.length?'ไม่พบ Sample No. นี้ในคิว VIP (ถ้าออร์เดอร์ไม่มีเลข กด "พบสไลด์" ที่การ์ด)':q.length>1?'Sample No. นี้มีหลายออร์เดอร์ กด "พบสไลด์" ที่การ์ดแทน':'';
+    if(m0){opdSess.unshift({s:code,ok:false,m:m0,time});drawOpdSess();buzz();return {ok:false,msg:m0}}
+    try{await run('apiVipAct',opdPin,q[0].row,{act:'ready',sample:code,by:opdBy()});const m=`พบสไลด์ · HN ${q[0].hn} · ${q[0].ward} · นำไปไว้เคาน์เตอร์ OPD (แจ้งแล้ว)`;
+      opdSess.unshift({s:code,ok:true,m,time});drawOpdSess();flushPush();loadOpd();return {ok:true,msg:m}}
+    catch(e2){opdSess.unshift({s:code,ok:false,m:e2.message,time});drawOpdSess();return {ok:false,msg:e2.message}}}
   try{const r=await run(ctrApi('Arrive'),opdPin,{sample:code,by:opdBy()});const m=r.n?`รับเข้าแล้ว · HN ${r.hn} · ${r.ward} (แจ้งแล้ว)`:(r.msg||'');
     opdSess.unshift({s:code,ok:true,m,time});drawOpdSess();flushPush();loadOpd();return {ok:true,msg:m}}
   catch(err){
-    // VIP: สแกนสไลด์ที่หาเจอจากคิว VIP (ออร์เดอร์มี Sample No. ตรงกัน) → พบสไลด์ พร้อมรับ
-    const q=CTR==='vip'&&opdData&&opdData.queue?opdData.queue.filter(r=>r.sample===code):[];
-    if(q.length===1&&/ไม่พบสไลด์นี้ในรายการที่ส่งกระสวย/.test(err.message)){
-      try{await run('apiVipAct',opdPin,q[0].row,{act:'ready',sample:code,by:opdBy()});const m=`พบสไลด์ · HN ${q[0].hn} · ${q[0].ward} พร้อมรับ (แจ้งแล้ว)`;
-        opdSess.unshift({s:code,ok:true,m,time});drawOpdSess();flushPush();loadOpd();return {ok:true,msg:m}}
-      catch(e2){opdSess.unshift({s:code,ok:false,m:e2.message,time});drawOpdSess();return {ok:false,msg:e2.message}}}
-    if(q.length>1){const m='Sample No. นี้มีหลายออร์เดอร์ในคิว VIP กด "พบสไลด์" ที่การ์ดแทน';opdSess.unshift({s:code,ok:false,m,time});drawOpdSess();return {ok:false,msg:m}}
     opdSess.unshift({s:code,ok:false,m:err.message,time});drawOpdSess();return {ok:false,msg:err.message}}}
 function drawOpdSess(){const b=$('#opd-sess');if(!b)return;b.innerHTML=opdSess.length?`<div class="mylist">${opdSess.slice(0,20).map(x=>`<div class="it ${x.ok?'out':'in'}"><div><div class="mono" style="font-weight:600">${esc(x.s)}</div><div class="small ${x.ok?'muted':'nf-why'}">${esc(x.m)} · ${esc(x.time)}</div></div></div>`).join('')}</div>`:''}
 function drawOpd(){const box=$('#opd-body');if(!box||!opdData)return;
   if(opdData.__err){box.innerHTML=errBox(opdData.__err);return}const d=opdData;
-  const st=$('#opd-st');if(st)st.innerHTML=(d.open?'<span class="pill st-ready">เคาน์เตอร์เปิดอยู่</span>':'<span class="pill st-nf">เคาน์เตอร์ปิด (นอกเวลา)</span>')+` <span class="muted">${esc(d.hoursTxt||'')}</span>`;
-  const card=(r,k)=>`<div class="qc ${k}"><div class="qh"><b class="mono">HN ${esc(r.hn)}</b><span class="mono small">${esc(r.sample)}</span></div><div class="small"><b>${esc(r.ward)}</b> · สั่งโดย ${esc(r.reqName)}</div>
-    <div class="small muted">${k==='sent'?'ส่งกระสวย '+esc(String(r.sentAt).slice(-5))+' น. · '+esc(r.sentBy):k==='ready'?'ถึงเคาน์เตอร์ '+esc(String(r.readyAt).slice(-5))+' น. · รอมารับ':'รับโดย '+esc(r.recvName)+' '+esc(String(r.recvAt).slice(-5))+' น.'}</div></div>`;
+  const st=$('#opd-st');if(st)st.innerHTML=(d.open?`<span class="pill st-ready">${CTR==='vip'?'VIP ':'เคาน์เตอร์'}เปิดอยู่</span>`:`<span class="pill st-nf">${CTR==='vip'?'VIP ':'เคาน์เตอร์'}ปิด (นอกเวลา)</span>`)+` <span class="muted">${esc(d.hoursTxt||'')}</span>`;
+  const card=(r,k)=>`<div class="qc ${k}"><div class="qh"><b class="mono">HN ${esc(r.hn)}${r.queue==='vip'?' '+siteTag(r.site):''}</b><span class="mono small">${esc(r.sample)}</span></div><div class="small"><b>${esc(r.ward)}</b> · สั่งโดย ${esc(r.reqName)}</div>
+    <div class="small muted">${k==='sent'?'ส่งกระสวย '+esc(String(r.sentAt).slice(-5))+' น. · '+esc(r.sentBy):k==='ready'?(r.queue==='vip'?'VIP พบสไลด์ '+esc(String(r.readyAt).slice(-5))+' น. · '+esc(r.readyBy)+' · รอมารับที่เคาน์เตอร์ OPD':'ถึงเคาน์เตอร์ '+esc(String(r.readyAt).slice(-5))+' น. · รอมารับ'):'รับโดย '+esc(r.recvName)+' '+esc(String(r.recvAt).slice(-5))+' น.'}</div></div>`;
   const sec=(t,n,cls,html,empty)=>`<div class="section-h" style="margin-top:0"><h3>${t} <span class="qbadge ${cls}">${n}</span></h3></div><div class="qgrid one">${n?html:`<div class="small muted" style="padding:6px 2px">${empty}</div>`}</div>`;
   const vq=CTR==='vip'?d.queue||[]:[],vnf=CTR==='vip'?d.nf||[]:[];
-  const qcard=(r,nf)=>{const m=mins(r.reqTs);return `<div class="qc ${nf?'nf':'wait'}"><div class="qh"><b class="mono">HN ${esc(r.hn)}</b>${nf?'<span class="pill st-nf">หาไม่เจอ</span>':`<span class="pill ${m>=30?'st-nf':'st-in'}">รอ ${dur(m)}</span>`}</div>
+  const qcard=(r,nf)=>{const m=mins(r.reqTs);return `<div class="qc ${nf?'nf':'wait'}"><div class="qh"><b class="mono">HN ${esc(r.hn)} ${siteTag(r.site)}</b>${nf?'<span class="pill st-nf">หาไม่เจอ</span>':`<span class="pill ${m>=30?'st-nf':'st-in'}">รอ ${dur(m)}</span>`}</div>
     <div class="small"><b>${esc(r.ward)}</b> · ส่งตรวจ ${esc(r.specAt||'–')}</div><div class="small">Sample: <span class="mono">${r.sample?esc(r.sample):'<span class="muted">ไม่ระบุ</span>'}</span></div>
     ${r.reason?`<div class="small q-why">เหตุผล: ${esc(r.reason)}</div>`:''}<div class="small muted">สั่งโดย ${esc(r.reqName)} · ${esc(String(r.reqAt).slice(-5))} น.</div>
     ${nf?`<div class="small nf-why">${esc(r.nfReason)} · ${esc(r.nfBy)}</div>`:''}
     <div class="qa">${nf?`<button class="btn btn-ghost" data-vb="${r.row}">ย้อนเป็นรอหา</button>`:`<button class="btn btn-teal" data-vf="${r.row}">พบสไลด์ · สแกน</button><button class="btn btn-ghost" data-vn="${r.row}">หาไม่เจอ</button>`}</div></div>`};
-  box.innerHTML=(CTR==='vip'?sec('🔔 คิวหาสไลด์ VIP (คนตามสไลด์ VIP)',vq.length,'',vq.map(r=>qcard(r)).join(''),'ไม่มีออร์เดอร์ค้าง 👍'):'')
-    +sec('🚀 กำลังส่งมาทางกระสวย',d.sent.length,'',d.sent.map(r=>card(r,'sent')).join(''),'ไม่มี')
-    +sec('✅ พร้อมรับที่เคาน์เตอร์ '+ctrNm(),d.ready.length,'ok',d.ready.map(r=>card(r,'ready')).join(''),'ไม่มี')
-    +(CTR==='opd'||d.inc.length?sec('🧪 Slide include '+ctrNm(),d.inc.length,'inc',d.inc.map(x=>`<div class="qc inc"><div class="qh"><b class="mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)}</b></div><div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')}</div></div>`).join(''),'ไม่มี'):'')
-    +`<div class="small muted">ห้อง Hemato กำลังหาสไลด์ ${ctrNm()} อีก ${d.wait} รายการ</div>`
+  const incH=sec('🧪 Slide include OPD / VIP (ตะกร้าเดียวกัน ที่เคาน์เตอร์ OPD)',d.inc.length,'inc',d.inc.map(x=>`<div class="qc inc"><div class="qh"><b class="mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)}</b></div><div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')}</div></div>`).join(''),'ไม่มี');
+  box.innerHTML=(CTR==='vip'?sec('🔔 คิวหาสไลด์ (Slide VIP + Slide OPD นอกเวลา)',vq.length,'',vq.map(r=>qcard(r)).join(''),'ไม่มีออร์เดอร์ค้าง 👍')
+      +sec('✅ พบแล้ว · นำไปไว้เคาน์เตอร์ OPD รอมารับ',d.ready.length,'ok',d.ready.map(r=>card(r,'ready')).join(''),'ไม่มี')+incH
+    :sec('🚀 กำลังส่งมาทางกระสวย',d.sent.length,'',d.sent.map(r=>card(r,'sent')).join(''),'ไม่มี')
+      +sec('✅ พร้อมรับที่เคาน์เตอร์ OPD',d.ready.length,'ok',d.ready.map(r=>card(r,'ready')).join(''),'ไม่มี')+incH
+      +`<div class="small muted">ห้อง Hemato กำลังหาสไลด์ OPD อีก ${d.wait} รายการ</div>`)
     +(vnf.length?sec('❌ หาไม่เจอ (24 ชม.)',vnf.length,'bad',vnf.map(r=>qcard(r,true)).join(''),''):'')
     +(d.done.length?sec('📦 รับไปแล้ว (12 ชม.)',d.done.length,'',d.done.slice(0,10).map(r=>card(r,'done')).join(''),''):'');
   const need=()=>{if(opdBy())return true;toast('กรอกชื่อผู้รับที่เคาน์เตอร์ก่อน');const i=$('#opd-by');if(i)i.focus();return false};
@@ -1550,18 +1551,18 @@ function drawOpd(){const box=$('#opd-body');if(!box||!opdData)return;
     try{await run('apiVipAct',opdPin,+b.dataset.vb,{act:'back',by:opdBy()});toast('ย้อนเป็นรอหาแล้ว');loadOpd()}catch(err){b.disabled=false;toast(err.message)}});
 }
 function vipFound(r){if(!r)return;
-  const sh=openSheet(`<div class="eyebrow">พบสไลด์ VIP · ${esc(r.ward)}</div><h2 class="mono">HN ${esc(r.hn)}</h2>
+  const sh=openSheet(`<div class="eyebrow">พบสไลด์ ${esc(SITE_TH[r.site]||'')} · ${esc(r.ward)}</div><h2 class="mono">HN ${esc(r.hn)}</h2>
     <form id="vf" class="form" novalidate>${scanField('vf-s','Sample No. บนสไลด์ (สแกนบาร์โค้ด)')}
     ${r.sample?`<div class="small muted" style="margin-top:-6px">ออร์เดอร์ระบุ Sample No. <b class="mono">${esc(r.sample)}</b> ต้องตรงกัน</div>`:''}
     <label class="confirm-paper" id="vf-box"><input type="checkbox" id="vf-ok"><span>ตรวจแล้ว <b>HN บนสไลด์ = ${esc(r.hn)}</b></span></label>
-    <div id="vf-err"></div><button class="btn btn-teal btn-block" type="submit">ยืนยันพบสไลด์ · แจ้งวอร์ดว่าพร้อมรับที่ VIP</button></form>
+    <div id="vf-err"></div><button class="btn btn-teal btn-block" type="submit">ยืนยันพบสไลด์ · นำไปไว้เคาน์เตอร์ OPD · แจ้งวอร์ด</button></form>
     <button class="btn btn-soft btn-block" data-close>ยกเลิก</button>`);
   const el=sh.el;bindScan('vf-s');setTimeout(()=>{const c=el.querySelector('#vf-s-cam');if(c)c.click()},150);
   el.querySelector('#vf').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button[type=submit]'),er=el.querySelector('#vf-err'),x=el.querySelector('#vf-s').value.trim();er.innerHTML='';
     {const se=sampleErr(x);if(se)return er.innerHTML=errBox(se)}
     if(!el.querySelector('#vf-ok').checked){el.querySelector('#vf-box').classList.add('need');return er.innerHTML=errBox('ตรวจ HN บนสไลด์ แล้วติ๊กยืนยันก่อน')}
     busy(b,true,'กำลังบันทึก…');
-    try{await run('apiVipAct',opdPin,r.row,{act:'ready',sample:x,by:opdBy()});sh.close();flushPush();toast(`HN ${r.hn} พร้อมรับที่ VIP ✅ แจ้งวอร์ดแล้ว`);loadOpd()}
+    try{await run('apiVipAct',opdPin,r.row,{act:'ready',sample:x,by:opdBy()});sh.close();flushPush();toast(`HN ${r.hn} พบแล้ว ✅ นำไปไว้เคาน์เตอร์ OPD · แจ้งวอร์ดแล้ว`);loadOpd()}
     catch(err){busy(b,false);er.innerHTML=errBox(err.message)}};
 }
 function vipNotFound(r){if(!r)return;
@@ -1823,8 +1824,8 @@ function vIn(){
     <form id="f" class="form" novalidate>
       <div class="field"><span class="lab">สไลด์ของ</span><div class="site-pick three" role="group" aria-label="Slide IPD, OPD หรือ VIP">
         <button type="button" data-site="ipd" aria-pressed="false"><b>Slide IPD</b><small>รับที่แลป IPD</small></button>
-        <button type="button" data-site="opd" aria-pressed="false"><b>Slide OPD</b><small>${OPD_OPEN?'ตอนนี้รับที่เคาน์เตอร์ OPD':'OPD ปิด · รับที่แลป IPD'}</small></button>
-        <button type="button" data-site="vip" aria-pressed="false"><b>Slide VIP</b><small>รับที่เคาน์เตอร์ VIP</small></button></div>
+        <button type="button" data-site="opd" aria-pressed="false"><b>Slide OPD</b><small>${opdSmall()}</small></button>
+        <button type="button" data-site="vip" aria-pressed="false"><b>Slide VIP</b><small>VIP หาให้ · รับที่เคาน์เตอร์ OPD</small></button></div>
         <div id="q-site-msg"></div></div>
       ${hnField('q-hn','1. HN')}
       ${dtField('q','2. วันที่ส่งตรวจ')}
@@ -1844,12 +1845,13 @@ function vIn(){
   const sIn=$('#q-sample'),hIn=$('#q-hn');let seq=0,timer=null;
   let site='';
   const siteMsg=()=>{$('#q-site-msg').innerHTML=site==='opd'?(OPD_OPEN?`<div class="alert info" style="margin-top:6px">เคาน์เตอร์ OPD เปิดอยู่: ห้อง Hemato หาสไลด์แล้วส่งกระสวยไป OPD · แจ้งเตือนเมื่อสไลด์ถึง แล้วไป<b>รับที่เคาน์เตอร์ OPD</b></div>`
+      :VIP_OPEN?`<div class="alert info" style="margin-top:6px">นอกเวลาราชการ: ออร์เดอร์ไปที่<b>เทคนิคการแพทย์ VIP</b> (ไม่ใช้กระสวย) · VIP หาสไลด์แล้วนำไปไว้ที่เคาน์เตอร์ OPD แจ้งเตือนเมื่อพร้อม แล้วไป<b>รับที่เคาน์เตอร์ OPD</b> (โทร 9191)</div>`
       :`<div class="alert warn" style="margin-top:6px">ตอนนี้เคาน์เตอร์ OPD ปิด (${esc(opdHoursTxt())}) ออร์เดอร์ไปที่แลป IPD แล้วไป<b>รับที่แลป IPD</b></div>`)
-    :site==='vip'?(VIP_OPEN?`<div class="alert info" style="margin-top:6px">เคาน์เตอร์ VIP เปิดอยู่: ห้อง Hemato หาสไลด์แล้วส่งกระสวยไป VIP · แจ้งเตือนเมื่อสไลด์ถึง แล้วไป<b>รับที่เคาน์เตอร์ VIP</b></div>`
-      :`<div class="alert warn" style="margin-top:6px">ตอนนี้เคาน์เตอร์ VIP ปิด (${esc(vipHoursTxt())}) ออร์เดอร์ไปที่<b>คนตามสไลด์ VIP</b> แจ้งเตือนเมื่อพบสไลด์ แล้วไป<b>รับที่ VIP</b></div>`)
+    :site==='vip'?(VIP_OPEN?`<div class="alert info" style="margin-top:6px">ออร์เดอร์ส่งตรงถึง<b>เทคนิคการแพทย์ VIP</b> (ไม่ผ่าน Hemato ไม่ใช้กระสวย) · VIP หาสไลด์แล้วนำไปไว้ที่เคาน์เตอร์ OPD แจ้งเตือนเมื่อพร้อม แล้วไป<b>รับที่เคาน์เตอร์ OPD</b> (โทร 9191)</div>`
+      :`<div class="alert warn" style="margin-top:6px">ออร์เดอร์ส่งตรงถึง<b>เทคนิคการแพทย์ VIP</b> แต่ตอนนี้ VIP ปิด (${esc(vipHoursTxt())}) จะเริ่มหาเมื่อ VIP เปิด · พร้อมแล้วไป<b>รับที่เคาน์เตอร์ OPD</b></div>`)
     :site==='ipd'?'<div class="small muted" style="margin-top:6px">ออร์เดอร์ขึ้นที่แลป IPD ทันที แจ้งเตือนเมื่อพร้อม แล้วไปรับที่แลป IPD</div>':''};
   app.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>{site=b.dataset.site;app.querySelectorAll('[data-site]').forEach(x=>x.setAttribute('aria-pressed',x===b));siteMsg();later()});
-  refreshOpd().then(()=>{const o=app.querySelector('[data-site="opd"] small');if(o)o.textContent=OPD_OPEN?'ตอนนี้รับที่เคาน์เตอร์ OPD':'OPD ปิด · รับที่แลป IPD';siteMsg()});
+  refreshOpd().then(()=>{const o=app.querySelector('[data-site="opd"] small');if(o)o.textContent=opdSmall();siteMsg()});
   const data=force=>({site,hn:hIn.value.trim(),sample:sIn.value.trim(),specAt:getSpec('q'),ward:$('#q-ward').value.trim(),reason:$('#q-reason').value.trim(),force:!!force});
   const check=async()=>{if(!document.getElementById('q-hn'))return;const d=data(),box=$('#dup');
     if(!d.hn||(!d.sample&&!d.specAt)){box.innerHTML='';return}
@@ -2023,7 +2025,7 @@ function vDone(){
     <div class="receipt"><dl class="kv"><dt>HN</dt><dd class="mono" style="font-weight:600">${esc(r.hn)}</dd><dt>Sample No.</dt><dd class="mono">${sampleTxt(r.sample)}</dd>
     ${r.specAt?`<dt>วันเวลาส่งตรวจ</dt><dd>${esc(r.specAt)}</dd>`:''}<dt>วอร์ด</dt><dd>${esc(r.ward)}</dd></dl></div>
     ${kind==='in'&&r.readyAt?`<div class="alert ok" style="width:100%;text-align:left">✅ สไลด์นี้พร้อมรับอยู่แล้ว ให้เจ้าหน้าที่รับสไลด์ไปรับที่แลปได้เลยครับ</div>`:''}
-    ${kind==='in'&&r.site?`<div class="alert ${r.pickup==='ipd'?'ok':'info'}" style="width:100%;text-align:left"><b>Slide ${esc(SITE_TH[r.site])} · รับที่${esc(PICK_TH[r.pickup])}</b>\n${r.queue==='hema'?'ห้อง Hemato จะหาสไลด์แล้วส่งกระสวยไป'+esc(PICK_TH[r.pickup]):r.queue==='vip'?'ออร์เดอร์ไปที่คนตามสไลด์ VIP แล้ว':'ออร์เดอร์ขึ้นที่แลป IPD แล้ว'}</div>`:''}
+    ${kind==='in'&&r.site?`<div class="alert ${r.pickup==='ipd'?'ok':'info'}" style="width:100%;text-align:left"><b>Slide ${esc(SITE_TH[r.site])} · รับที่${esc(PICK_TH[r.pickup])}</b>\n${r.queue==='hema'?'ห้อง Hemato จะหาสไลด์แล้วส่งกระสวยไป'+esc(PICK_TH[r.pickup]):r.queue==='vip'?'ออร์เดอร์ส่งถึงเทคนิคการแพทย์ VIP แล้ว พบแล้วจะนำไปไว้ที่เคาน์เตอร์ OPD (โทร 9191)':'ออร์เดอร์ขึ้นที่แลป IPD แล้ว'}</div>`:''}
     ${kind==='in'&&!r.readyAt?`<div class="alert info" style="width:100%;text-align:left">เมื่อสไลด์พร้อม หน้าแรกจะขึ้น "✅ พร้อมรับ"${notifOn()?' และเด้งแจ้งเตือนบนมือถือ':''} ครับ</div>`:''}
     ${r.id?`<div class="undo" id="undo" role="status"><span>บันทึกผิด? ยกเลิกได้ภายใน <b id="undo-n">10</b> วินาที</span><button id="undo-b">ยกเลิก</button><i class="bar"></i></div>`:''}
     <div class="next-row"><button class="btn btn-ghost" id="again">${T[1]}</button><button class="btn ${T[3]}" id="home">กลับหน้าแรก</button></div>
@@ -2044,8 +2046,8 @@ let pickDone=[];
 let pickAt=store.get('cbcPickAt')||'';
 function vPick(){
   app.innerHTML=`<div class="col"><section class="panel accent-blue">${backHead('สแกนรับสไลด์')}
-    <div class="field" style="margin:0"><span class="lab">รับที่</span><div class="site-pick three" role="group">
-      <button type="button" data-at="ipd" aria-pressed="${pickAt==='ipd'}"><b>แลป IPD</b></button><button type="button" data-at="opd" aria-pressed="${pickAt==='opd'}"><b>เคาน์เตอร์ OPD</b></button><button type="button" data-at="vip" aria-pressed="${pickAt==='vip'}"><b>เคาน์เตอร์ VIP</b></button></div></div>
+    <div class="field" style="margin:0"><span class="lab">รับที่</span><div class="site-pick" role="group">
+      <button type="button" data-at="ipd" aria-pressed="${pickAt==='ipd'}"><b>แลป IPD</b></button><button type="button" data-at="opd" aria-pressed="${pickAt==='opd'}"><b>เคาน์เตอร์ OPD</b></button></div></div>
     <button class="btn btn-blue btn-block hema-shot" id="pk-scan">${camIcon.replace('<svg ','<svg width="26" height="26" ')}สแกนบาร์โค้ดบนสไลด์</button>
     <form id="f" class="form" novalidate style="margin-top:8px">${scanField('p-sample','หรือพิมพ์ Sample No.')}
       <button class="btn btn-ghost btn-block" type="submit">ค้นหา</button></form>
@@ -2064,7 +2066,7 @@ let pickSeq=0;
 async function pickFind(code){
   const box=$('#pk-res');if(!box)return;
   {const se=sampleErr(code);if(se){box.innerHTML=errBox(se);return}}
-  if(!pickAt){box.innerHTML=errBox('เลือกก่อนว่ากำลังรับที่ แลป IPD, เคาน์เตอร์ OPD หรือเคาน์เตอร์ VIP');return}
+  if(!pickAt){box.innerHTML=errBox('เลือกก่อนว่ากำลังรับที่ แลป IPD หรือ เคาน์เตอร์ OPD');return}
   const my=++pickSeq;box.innerHTML='<div class="sk sk-row"></div><div class="sk sk-row"></div>';
   let d;try{d=await run('apiPickFind',store.get(TOKEN_KEY),code,pickAt)}catch(err){box.innerHTML=errBox(err.message);return}
   if(my!==pickSeq||!$('#pk-res'))return;
@@ -2080,10 +2082,10 @@ async function pickFind(code){
   h+=other.map(r=>`<div class="pk-c warn"><div class="pk-hn mono">HN ${esc(r.hn)} ${siteTag(r.site)}</div><div class="small">${esc(r.ward)}</div>
     <div class="small"><b>สไลด์นี้ต้องรับที่${esc(PICK_TH[r.pickup])}</b> ไม่ใช่ที่นี่ ถ้าอยู่ผิดที่ แจ้งเจ้าหน้าที่</div></div>`).join('');
   h+=wait.map(r=>`<div class="pk-c warn"><div class="pk-hn mono">HN ${esc(r.hn)} ${siteTag(r.site)}</div><div class="small">${esc(r.ward)}</div>
-    <div class="small">${r.state==='sent'?`<b>🚀 สไลด์อยู่ในกระสวย กำลังส่งไป${esc(PICK_TH[r.pickup]||'')}</b> รอเคาน์เตอร์สแกนรับก่อน`:r.queue==='vip'?'<b>คนตามสไลด์ VIP ยังไม่ได้ยืนยันว่าพบสไลด์นี้</b> รอยืนยันก่อน แล้วสแกนใหม่':'<b>แลปยังไม่ได้ยืนยันว่าพบสไลด์นี้</b> ให้เจ้าหน้าที่แลปกด "พบสไลด์" ในคิวงานก่อน แล้วสแกนใหม่'}</div></div>`).join('');
+    <div class="small">${r.state==='sent'?`<b>🚀 สไลด์อยู่ในกระสวย กำลังส่งไป${esc(PICK_TH[r.pickup]||'')}</b> รอเคาน์เตอร์สแกนรับก่อน`:r.queue==='vip'?'<b>เทคนิคการแพทย์ VIP ยังไม่ได้ยืนยันว่าพบสไลด์นี้</b> รอยืนยันก่อน แล้วสแกนใหม่ (สอบถาม 9191)':'<b>แลปยังไม่ได้ยืนยันว่าพบสไลด์นี้</b> ให้เจ้าหน้าที่แลปกด "พบสไลด์" ในคิวงานก่อน แล้วสแกนใหม่'}</div></div>`).join('');
   h+=incOther.map(x=>`<div class="pk-c warn"><div class="pk-hn mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)} ${siteTag(x.site)} <span class="tag-inc">Include</span></div>
     <div class="small"><b>Slide include ${esc(SITE_TH[x.site])} ต้องรับที่${esc(PICK_TH[x.site])}</b></div></div>`).join('');
-  h+=incHere.map(x=>x.site==='opd'&&!d.opdOpen?`<div class="pk-c warn"><div class="pk-hn mono">${esc(x.sample)} ${siteTag('opd')} <span class="tag-inc">Include</span></div><div class="small"><b>Slide include OPD รับได้เฉพาะเวลาที่เคาน์เตอร์ OPD เปิด</b></div></div>`
+  h+=incHere.map(x=>x.site==='opd'&&!d.opdOpen&&!d.vipOpen?`<div class="pk-c warn"><div class="pk-hn mono">${esc(x.sample)} ${siteTag('opd')} <span class="tag-inc">Include</span></div><div class="small"><b>Slide include OPD รับได้เฉพาะเวลาที่เคาน์เตอร์ OPD เปิด</b></div></div>`
     :`<div class="pk-c inc"><div class="pk-hn mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)} ${siteTag(x.site)} <span class="tag-inc">Include</span></div>
     <div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')} · สแกนพร้อม ${esc(x.readyAt)}${x.readyBy?' โดย '+esc(x.readyBy):''}</div>
     ${wardCombo('pw-'+x.id,'','วอร์ดที่จะนำสไลด์ไป')}<div id="pe-${x.id}"></div>
@@ -2266,11 +2268,11 @@ function drawQueue(){const box=$('#q-body');if(!box)return;
   const d=qData,sec=(t,n,cls,html,empty)=>`<div class="section-h"><h3>${t} <span class="qbadge ${cls}">${n}</span></h3></div><div class="qgrid">${n?html:`<div class="small muted" style="padding:8px 2px">${empty}</div>`}</div>`;
   const wl=d.wait.filter(r=>r.queue!=='hema'),wh=d.wait.filter(r=>r.queue==='hema'),mine=d.wait;
   box.innerHTML=`<div class="qcol qmain">${sec('🔔 รอหาสไลด์ · รับที่แลป IPD',wl.length,'',wl.map(r=>qCard(r,'wait')).join(''),'ไม่มีออร์เดอร์ค้าง 👍')}
-      ${sec('🚀 รอหาสไลด์ · Slide OPD / VIP ส่งกระสวย',wh.length,'',wh.map(r=>qCard(r,'wait')).join(''),'ไม่มี')}
-      ${d.vipQueue?`<div class="small muted">คิวคนตามสไลด์ VIP (นอกเวลาเคาน์เตอร์ VIP) ${d.vipQueue} รายการ · ไม่ใช่งานของแลป</div>`:''}</div>
+      ${sec('🚀 รอหาสไลด์ · Slide OPD ส่งกระสวย',wh.length,'',wh.map(r=>qCard(r,'wait')).join(''),'ไม่มี')}
+      ${d.vipQueue?`<div class="small muted">ออร์เดอร์รอเทคนิคการแพทย์ VIP หา ${d.vipQueue} รายการ · ไม่ใช่งานของ HEMATO / N4</div>`:''}</div>
     <div class="qcol">${sec('✅ พร้อมรับที่แลป IPD',d.ready.length,'ok',d.ready.map(r=>qCard(r,'ready')).join(''),'–')}
       ${sec('🚀 ส่งกระสวยแล้ว (ยังไม่ถึงเคาน์เตอร์)',d.sent.length,'',d.sent.map(r=>qCard(r,'sent')).join(''),'–')}
-      ${d.readyOpd?`<div class="small muted">ถึงเคาน์เตอร์ OPD แล้ว รอมารับ ${d.readyOpd} รายการ</div>`:''}${d.readyVip?`<div class="small muted">พร้อมรับที่ VIP รอมารับ ${d.readyVip} รายการ</div>`:''}</div>
+      ${d.readyOpd?`<div class="small muted">ถึงเคาน์เตอร์ OPD แล้ว รอมารับ ${d.readyOpd} รายการ</div>`:''}</div>
     <div class="qcol">${sec('🧪 Include พร้อมรับ',d.inc.length,'inc',d.inc.map(x=>`<div class="qc inc"><div class="qh"><b class="mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)}</b><span class="pill st-inc">Include</span></div><div class="small mono">${x.hn?esc(x.sample)+' · ':''}ส่งตรวจ ${esc(x.specDate||'–')}</div><div class="small muted">สแกน ${esc(x.readyAt)}${x.readyBy?' · '+esc(x.readyBy):''}</div></div>`).join(''),'–')}
     ${(()=>{const nf=d.nf;return nf.length?sec('❌ หาไม่เจอ (24 ชม.)',nf.length,'bad',nf.map(r=>qCard(r,'nf')).join(''),''):''})()}</div>`;
   box.querySelectorAll('[data-qf]').forEach(b=>b.onclick=()=>{if(needBy())qFound(d.wait.find(r=>String(r.row)===b.dataset.qf))});
@@ -2279,7 +2281,7 @@ function drawQueue(){const box=$('#q-body');if(!box)return;
   box.querySelectorAll('[data-qb]').forEach(b=>b.onclick=async()=>{if(!needBy())return;b.disabled=true;
     try{await run('apiLabBack',labPin,+b.dataset.qb,{by:labBy()});toast('ย้อนเป็นรอหาแล้ว');loadQueue()}catch(err){b.disabled=false;toast(err.message)}});
 }
-const ctrOk=r=>!qData||(r.site==='vip'?qData.vipOpen:qData.opdOpen);
+const ctrOk=r=>!qData||qData.opdOpen;
 function qFound(r){if(!r)return;
   const sh=openSheet(`<div class="eyebrow">พบสไลด์ · ${esc(r.ward)}</div><h2 class="mono">HN ${esc(r.hn)}</h2>
     <form id="qf" class="form" novalidate>${scanField('qf-s','Sample No. บนสไลด์ (สแกนบาร์โค้ด)')}
@@ -2287,14 +2289,12 @@ function qFound(r){if(!r)return;
     <label class="confirm-paper" id="qf-box"><input type="checkbox" id="qf-ok"><span>ตรวจแล้ว <b>HN บนสไลด์ = ${esc(r.hn)}</b></span></label>
     <div id="qf-err"></div>${r.queue==='hema'?`<button class="btn btn-teal btn-block" type="submit" data-mode="tube" ${!ctrOk(r)?'aria-disabled="true"':''}>🚀 ส่งกระสวยไป${esc(PICK_TH[r.site])}</button>
       ${!ctrOk(r)?`<div class="small nf-why">${esc(PICK_TH[r.site])} ปิดแล้ว ใช้ปุ่มด้านล่างแทน</div>`:''}
-      ${r.site==='vip'?'<button class="btn btn-ghost btn-block" type="button" id="qf-vip">ส่งต่อคนตามสไลด์ VIP (นอกเวลา)</button>':''}
       <button class="btn btn-ghost btn-block" type="button" id="qf-ipd">ให้มารับที่แลป IPD แทน</button>`
       :`<button class="btn btn-teal btn-block" type="submit">ยืนยันพบสไลด์ · แจ้งวอร์ดว่าพร้อมรับ</button>`}</form>
     <button class="btn btn-soft btn-block" data-close>ยกเลิก</button>`);
   const el=sh.el;bindScan('qf-s');setTimeout(()=>{const c=el.querySelector('#qf-s-cam');if(c)c.click()},150);
   const go=async(force,b,mode)=>{const er=el.querySelector('#qf-err'),x=el.querySelector('#qf-s').value.trim();er.innerHTML='';mode=mode||(r.queue==='hema'?'tube':'ready');
-    if(mode==='tube'&&!ctrOk(r))return er.innerHTML=errBox(r.site==='vip'?'เคาน์เตอร์ VIP ปิดแล้ว กด "ส่งต่อคนตามสไลด์ VIP"':'เคาน์เตอร์ OPD ปิดแล้ว กด "ให้มารับที่แลป IPD แทน"');
-    if(mode==='tovip'){busy(b,true,'กำลังส่งต่อ…');try{await run('apiLabReady',labPin,r.row,{sample:x,by:labBy(),mode});sh.close();toast(`HN ${r.hn} ส่งต่อคนตามสไลด์ VIP แล้ว`);loadQueue()}catch(err){busy(b,false);er.innerHTML=errBox(err.message)}return}
+    if(mode==='tube'&&!ctrOk(r))return er.innerHTML=errBox('เคาน์เตอร์ OPD ปิดแล้ว กด "ให้มารับที่แลป IPD แทน"');
     {const se=sampleErr(x);if(se)return er.innerHTML=errBox(se)}
     if(!el.querySelector('#qf-ok').checked){el.querySelector('#qf-box').classList.add('need');return er.innerHTML=errBox('ตรวจ HN บนสไลด์ แล้วติ๊กยืนยันก่อน')}
     busy(b,true,'กำลังบันทึก…');
@@ -2305,7 +2305,6 @@ function qFound(r){if(!r)return;
     catch(err){busy(b,false);er.innerHTML=errBox(err.message)}};
   el.querySelector('#qf').onsubmit=e=>{e.preventDefault();go(false,e.target.querySelector('button[type=submit]'))};
   const qi=el.querySelector('#qf-ipd');if(qi)qi.onclick=e=>go(false,e.currentTarget,'ready');
-  const qv=el.querySelector('#qf-vip');if(qv)qv.onclick=e=>go(false,e.currentTarget,'tovip');
 }
 function qNotFound(r){if(!r)return;
   const R=['ไม่พบสไลด์ในตะกร้า','ไม่ได้ทำสไลด์ไว้','เกินระยะเก็บสไลด์','ข้อมูลไม่ตรงกับสิ่งส่งตรวจ'];
@@ -2511,8 +2510,8 @@ async function opdHoursSheet(){let d;try{d=await run('apiAdminOpd',adminPin,null
     <div class="row2"><div class="field"><label>จันทร์–ศุกร์ เปิด</label><input class="input mono" id="${k}-w0" type="time" value="${esc(h.wd[0])}"></div><div class="field"><label>ปิด</label><input class="input mono" id="${k}-w1" type="time" value="${esc(h.wd[1])}"></div></div>
     <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="${k}-hx" ${h.hd&&h.hd.length?'':'checked'}> เสาร์–อาทิตย์ / วันหยุด ไม่เปิด</label>
     <div class="row2" id="${k}-hrow"><div class="field"><label>เสาร์–อาทิตย์ / วันหยุด เปิด</label><input class="input mono" id="${k}-h0" type="time" value="${esc(h.hd&&h.hd.length?h.hd[0]:'08:00')}"></div><div class="field"><label>ปิด</label><input class="input mono" id="${k}-h1" type="time" value="${esc(h.hd&&h.hd.length?h.hd[1]:'12:00')}"></div></div>`;
-  const sh=openSheet(`<div class="eyebrow">ผู้ดูแล</div><h2>เวลาเปิดเคาน์เตอร์ OPD / VIP</h2><p class="small muted" style="margin:0">ในเวลาเปิด ออร์เดอร์ไปห้อง Hemato → ส่งกระสวย → รับที่เคาน์เตอร์ · นอกเวลา Slide OPD ไปแลป IPD, Slide VIP ไปคนตามสไลด์ VIP</p>
-    ${blk('oh',d.hours,'เคาน์เตอร์ OPD')}${blk('vh',d.vipHours,'เคาน์เตอร์ VIP')}
+  const sh=openSheet(`<div class="eyebrow">ผู้ดูแล</div><h2>เวลาเปิดเคาน์เตอร์ OPD / VIP</h2><p class="small muted" style="margin:0">ในเวลาเปิด ออร์เดอร์ไปห้อง Hemato → ส่งกระสวย → รับที่เคาน์เตอร์ · ช่วงที่ VIP เปิด (นอกเวลา/วันหยุด) Slide OPD และ Slide VIP ไปเทคนิคการแพทย์ VIP รับที่เคาน์เตอร์ OPD (9191) · นอกนั้น Slide OPD ไปแลป IPD</p>
+    ${blk('oh',d.hours,'เคาน์เตอร์ OPD')}${blk('vh',d.vipHours,'VIP (ดูแลเคาน์เตอร์ OPD นอกเวลา)')}
     <button class="btn btn-teal btn-block" id="oh-save">บันทึกเวลา</button>
     <h3 style="margin:8px 0 0">วันหยุดนักขัตฤกษ์ (ใช้เวลาวันหยุด)</h3><div id="oh-list"></div>
     <div class="row2"><div class="field"><label>วันที่</label><input class="input" id="oh-d" type="date"></div><div class="field"><label>ชื่อวันหยุด</label><input class="input" id="oh-n" maxlength="80"></div></div>
@@ -2937,7 +2936,7 @@ function renderHema(){
       <input class="input" id="h-date" type="date" max="${today}" value="${esc(hemaDate)}" aria-label="หรือเลือกวันอื่น"></div>
     <div id="h-dmsg"></div>
     <div class="field" style="margin:0"><span class="lab">2. สไลด์ของ</span><div class="site-pick sm" role="group">
-      <button type="button" data-hs="ipd" aria-pressed="${hemaSite==='ipd'}"><b>IPD</b></button><button type="button" data-hs="opd" aria-pressed="${hemaSite==='opd'}"><b>OPD</b></button></div></div>
+      <button type="button" data-hs="ipd" aria-pressed="${hemaSite==='ipd'}"><b>IPD</b></button><button type="button" data-hs="opd" aria-pressed="${hemaSite==='opd'}"><b>OPD / VIP</b><small>ตะกร้าเดียวกัน</small></button></div></div>
     <span class="lab" style="font-weight:700">3. สแกน Sample No.</span>
     <button class="btn btn-teal btn-block hema-shot" id="h-rapid">${icCam}สแกนต่อเนื่องด้วยกล้อง</button>
     <div class="field" style="margin:0"><label for="h-usb">หรือใช้เครื่องสแกน / พิมพ์ แล้วกด Enter</label>
@@ -2971,7 +2970,7 @@ function hemaOne(code){ // บันทึกทีละแผ่น (เรี
     {const se=sampleErr(code);if(se){const it={sample:code,ok:false,msg:se,time};hemaSess.unshift(it);drawHemaSess();buzz();return it}}
     if(hemaSess.some(x=>x.ok&&x.sample===code)){return {ok:true,msg:'สแกนแผ่นนี้ไปแล้ว'}}
     try{const r=await run('apiHematoReady',labPin,{sample:code,specDate:hemaDate,site:hemaSite,by:store.get('cbcHemaBy')||labBy()||''});
-      const msg=(hemaSite==='opd'?'OPD · ':'IPD · ')+(r.newly?`พร้อมรับ · ตรงกับออร์เดอร์ ${r.newly} ใบ (แจ้งวอร์ดแล้ว)`:r.again?'แจ้งพร้อมไว้แล้ว':'พร้อมรับ');
+      const msg=(hemaSite==='opd'?'OPD/VIP · ':'IPD · ')+(r.newly?`พร้อมรับ · ตรงกับออร์เดอร์ ${r.newly} ใบ (แจ้งวอร์ดแล้ว)`:r.again?'แจ้งพร้อมไว้แล้ว':'พร้อมรับ');
       if(r.newly)flushPush();const it={sample:code,ok:true,msg,time,id:r.ready.id};hemaSess.unshift(it);drawHemaSess();clearTimeout(hemaLT);hemaLT=setTimeout(loadHema,900);return it}
     catch(err){if(hemaErr(err))return {ok:false,msg:err.message};const it={sample:code,ok:false,msg:err.message,time};hemaSess.unshift(it);drawHemaSess();return it}});
   hemaBusy=job.catch(()=>{});return job;
