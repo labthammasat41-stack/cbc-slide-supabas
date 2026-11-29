@@ -591,21 +591,23 @@ details.tbl th,details.tbl td{padding:6px 10px}
 .pw-it{display:flex;gap:10px;align-items:center;text-align:left;border:0;background:none;padding:10px;border-radius:10px;font-size:.95rem;cursor:pointer;color:var(--ink)}
 .pw-it[aria-pressed="true"]{background:var(--blue-soft);font-weight:700}.pw-it .ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff;font-size:.8rem}
 .pw-it[aria-pressed="true"] .ck{background:var(--blue);border-color:var(--blue)}.pk-wh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.down-bar{position:fixed;left:0;right:0;top:0;z-index:300;background:#b3261e;color:#fff;padding:10px 14px;font-size:.92rem;text-align:center;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,.25)}.paper-steps{margin:0;padding-left:1.4em;line-height:1.75}.paper-steps li{margin:2px 0}
 .maint{align-items:stretch;gap:14px;margin-top:4vh}.maint-bot{width:120px;margin:0 auto}.maint-bot svg{width:120px;height:140px}
 .logout-btn{background:var(--bad-soft);color:var(--bad);border:1.5px solid color-mix(in srgb,var(--bad) 40%,transparent);gap:8px}.logout-btn svg{width:20px;height:20px}
 @media (max-width:760px){.lab-prof{display:none}}
 .lab-prof{align-self:center;font-weight:700;font-size:.85rem;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:6px 12px;white-space:nowrap}
-.site-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.site-pick button{border:1.5px solid var(--line);background:var(--field);border-radius:var(--r-m);padding:12px 8px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}
+.site-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.site-pick.three{grid-template-columns:repeat(3,1fr)}.site-pick button small{text-align:center}.site-pick button{border:1.5px solid var(--line);background:var(--field);border-radius:var(--r-m);padding:12px 8px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}
 .site-pick button b{font-size:1.05rem}.site-pick button small{font-size:.74rem;color:var(--muted)}.site-pick.sm button{padding:8px}
-.site-pick button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}.site-pick button[data-site="opd"][aria-pressed="true"],.site-pick button[data-at="opd"][aria-pressed="true"],.site-pick button[data-hs="opd"][aria-pressed="true"]{border-color:var(--violet);background:var(--violet-soft);box-shadow:inset 0 0 0 1px var(--violet)}
+.site-pick button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}.site-pick button[data-site="opd"][aria-pressed="true"],.site-pick button[data-at="opd"][aria-pressed="true"],.site-pick button[data-hs="opd"][aria-pressed="true"]{border-color:var(--violet);background:var(--violet-soft);box-shadow:inset 0 0 0 1px var(--violet)}.site-pick button[data-site="vip"][aria-pressed="true"],.site-pick button[data-at="vip"][aria-pressed="true"]{border-color:var(--warn);background:var(--warn-soft);box-shadow:inset 0 0 0 1px var(--warn)}
 .site-tag{display:inline-block;font-family:var(--font, inherit);font-size:.68rem;font-weight:700;padding:1px 6px;border-radius:6px;vertical-align:middle;letter-spacing:.02em}
-.site-ipd{background:var(--teal-soft);color:var(--teal)}.site-opd{background:var(--violet-soft);color:var(--violet)}
+.site-ipd{background:var(--teal-soft);color:var(--teal)}.site-opd{background:var(--violet-soft);color:var(--violet)}.site-vip{background:var(--warn-soft);color:var(--warn)}
 .qc.hema{background:color-mix(in srgb,var(--violet) 5%,var(--surface))}.qgrid.one{grid-template-columns:1fr}
 .opd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
 .wp{display:grid;gap:6px}.wp-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.wp-l{display:flex;flex-wrap:wrap;gap:6px}
 .wp-p{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface-2);font-size:.88rem}.wp-p i{width:9px;height:9px;border-radius:50%;background:var(--muted);opacity:.5}
 .wp-p.on i{background:var(--ok);opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}.wp-p small{font-size:.72rem;color:var(--muted)}
 .wp.none{background:var(--warn-soft);border-radius:var(--r-m);padding:10px 12px;color:var(--warn)}.wp.none .small{color:inherit;opacity:.9}#q-wp .wp{margin-top:-2px;background:var(--surface-2);border-radius:var(--r-m);padding:8px 10px}
+.hint.bad-t{color:var(--bad);font-weight:700}
 .pk-items{display:grid;gap:6px;margin-top:6px}.pk-it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2)}
 .pk-claim{min-height:38px;padding:6px 12px;font-size:.88rem;flex:none}.pk-cl{white-space:nowrap;font-size:.8rem;font-weight:700;color:var(--muted);text-align:right;display:flex;flex-direction:column;align-items:flex-end}.pk-cl.mine{color:var(--blue)}
 .pk-claim-all{margin-top:6px;min-height:40px}.lr[data-tl]{cursor:pointer}
@@ -734,15 +736,21 @@ const RPC={apiInit:['api_init','p_token'],apiRegister:['api_register','d'],apiLo
   apiIncludeCheck:['api_include_check','p_token','d'],apiInclude:['api_include','p_token','d'],apiSearch:['api_search','p_token','q'],
   apiLabList:['api_lab_list','p_pin'],apiLabStats:['api_lab_stats','p_pin','p_days'],apiSetPhoto:['api_set_photo','p_token','p_id','p_path'],apiUndo:['api_undo','p_token','p_id','p_kind'],
   apiLabFix:['api_lab_fix','p_pin','p_id','p_action','p_reason'],apiLabStaff:['api_lab_staff','p_pin'],apiLabStaffSet:['api_lab_staff_set','p_pin','p_staff','p_state'],
-  apiLabBackups:['api_lab_backups','p_pin'],apiAdminWards:['api_admin_wards','p_pin'],apiLabFestSet:['api_lab_fest_set','p_pin','p_fest'],apiLabMaintSet:['api_lab_maint_set','p_pin','p_on'],apiHematoReady:['api_hemato_ready','p_pin','d'],apiHematoList:['api_hemato_list','p_pin'],apiHematoUndo:['api_hemato_undo','p_pin','p_ready'],apiSetRole:['api_set_role','p_token','p_role'],apiClaim:['api_claim','p_token','p_rows','p_on'],apiWardPorters:['api_ward_porters','p_token','p_ward'],apiTimeline:['api_rec_timeline','p_token','p_row'],apiSetWard:['api_set_ward','p_token','p_ward'],apiSetPwards:['api_set_pwards','p_token','p_wards'],apiPushSub:['api_push_sub','p_token','sub'],apiLabPushSub:['api_lab_push_sub','p_pin','sub','p_on'],apiPushUnsub:['api_push_unsub','p_endpoint'],apiLabQueue:['api_lab_queue','p_pin'],apiLabReady:['api_lab_ready','p_pin','p_row','d'],apiLabNf:['api_lab_nf','p_pin','p_row','d'],apiLabBack:['api_lab_back','p_pin','p_row','d'],apiPickFind:['api_pick_find','p_token','p_sample','p_at'],apiOpdList:['api_opd_list','p_pin'],apiOpdArrive:['api_opd_arrive','p_pin','d'],apiAdminOpd:['api_admin_opd','p_pin','p_data'],apiPickList:['api_pick_list','p_token'],apiLabAudit:['api_lab_audit','p_pin','q','p_days'],apiAdminWardSave:['api_admin_ward_save','p_pin','p_action','p_name','p_new'],apiLabPurge:['api_lab_purge','p_pin','p_month','p_confirm']};
+  apiLabBackups:['api_lab_backups','p_pin'],apiAdminWards:['api_admin_wards','p_pin'],apiLabFestSet:['api_lab_fest_set','p_pin','p_fest'],apiLabMaintSet:['api_lab_maint_set','p_pin','p_on'],apiLabModeSet:['api_lab_mode_set','p_pin','p_mode'],apiLabKpi:['api_lab_kpi','p_pin','p_from','p_to'],apiVipList:['api_vip_list','p_pin'],apiVipArrive:['api_vip_arrive','p_pin','d'],apiVipAct:['api_vip_act','p_pin','p_row','d'],apiHematoReady:['api_hemato_ready','p_pin','d'],apiHematoList:['api_hemato_list','p_pin'],apiHematoUndo:['api_hemato_undo','p_pin','p_ready'],apiSetRole:['api_set_role','p_token','p_role'],apiClaim:['api_claim','p_token','p_rows','p_on'],apiWardPorters:['api_ward_porters','p_token','p_ward'],apiTimeline:['api_rec_timeline','p_token','p_row'],apiSetWard:['api_set_ward','p_token','p_ward'],apiSetPwards:['api_set_pwards','p_token','p_wards'],apiPushSub:['api_push_sub','p_token','sub'],apiLabPushSub:['api_lab_push_sub','p_pin','sub','p_on'],apiPushUnsub:['api_push_unsub','p_endpoint'],apiLabQueue:['api_lab_queue','p_pin'],apiLabReady:['api_lab_ready','p_pin','p_row','d'],apiLabNf:['api_lab_nf','p_pin','p_row','d'],apiLabBack:['api_lab_back','p_pin','p_row','d'],apiPickFind:['api_pick_find','p_token','p_sample','p_at'],apiOpdList:['api_opd_list','p_pin'],apiOpdArrive:['api_opd_arrive','p_pin','d'],apiAdminOpd:['api_admin_opd','p_pin','p_data'],apiPickList:['api_pick_list','p_token'],apiLabAudit:['api_lab_audit','p_pin','q','p_days'],apiAdminWardSave:['api_admin_ward_save','p_pin','p_action','p_name','p_new'],apiLabPurge:['api_lab_purge','p_pin','p_month','p_confirm']};
 /* คีย์แบบใหม่ (sb_publishable_…) ส่งใน apikey อย่างเดียว คีย์ anon แบบเดิม (eyJ…) ส่งใน Authorization ด้วย */
 const supaHead=extra=>Object.assign({apikey:SUPA_KEY},/^eyJ/.test(SUPA_KEY)?{Authorization:'Bearer '+SUPA_KEY}:{},extra||{});
+let NETFAIL=0;
+function netFail(bad){NETFAIL=bad?NETFAIL+1:0;let b=document.getElementById('down-bar');
+  if(NETFAIL>=3){if(!b){b=document.createElement('div');b.id='down-bar';b.className='down-bar';b.setAttribute('role','alert');document.body.appendChild(b)}
+    b.innerHTML='⚠️ ระบบเชื่อมต่อไม่ได้ · ถ้ายังไม่หาย <b>ให้ใช้ใบตามสไลด์ (กระดาษ) แบบเดิม</b> · โทร 8133';try{buzz()}catch(e){}}
+  else if(!bad&&b)b.remove()}
 async function rpc(fn,args){
   const [name,...keys]=RPC[fn];const body={};keys.forEach((k,i)=>{body[k]=args[i]===undefined?null:args[i]});
   if(/YOUR-/.test(SUPA_URL+SUPA_KEY))throw new Error('ยังไม่ได้ตั้งค่าฐานข้อมูล Supabase (SUPA_URL / SUPA_KEY ใน index.html)');
   let res;
   try{res=await fetch(`${SUPA_URL}/rest/v1/rpc/${name}`,{method:'POST',headers:supaHead({'Content-Type':'application/json'}),body:JSON.stringify(body)})}
-  catch(e){throw new Error('เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่')}
+  catch(e){netFail(true);throw new Error('เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่')}
+  if(res.status>=500||res.status===0){netFail(true)}else netFail(false);
   let j=null;try{j=await res.json()}catch(e){}
   if(!res.ok){
     const m=(j&&(j.message||j.msg||j.error))||'';
@@ -769,7 +777,8 @@ async function uploadPhoto(id,dataUrl){
   if(!res.ok)throw new Error('upload '+res.status);
   await rpc('apiSetPhoto',[store.get(TOKEN_KEY),id,path]);
 }
-async function run(fn,...args){
+async function run(fn,...args){try{return await run0(fn,...args)}catch(e){run.errAt=Date.now();throw e}}
+async function run0(fn,...args){
   if(fn==='apiCheckIn'&&args[1]&&args[1].photo){
     const photo=args[1].photo,d=Object.assign({},args[1]);delete d.photo;
     const r=await rpc(fn,[args[0],d]);
@@ -783,10 +792,10 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pill=(st,r)=>{const k=r&&r.state?r.state:st;return k==='sent'?'<span class="pill st-in">🚀 ส่งกระสวยไป OPD</span>':k==='ready'?`<span class="pill st-ready">✅ พร้อมรับ${r&&r.pickup==='opd'?' (OPD)':''}</span>`:k==='nf'?'<span class="pill st-nf">❌ หาไม่เจอ</span>':k==='wait'?'<span class="pill st-in">⏳ รอแลปหา</span>':`<span class="pill st-${st}">${STATUS[st]||st}</span>`};
+const pill=(st,r)=>{const k=r&&r.state?r.state:st;return k==='sent'?`<span class="pill st-in">🚀 ส่งกระสวยไป ${r&&r.pickup==='vip'?'VIP':'OPD'}</span>`:k==='ready'?`<span class="pill st-ready">✅ พร้อมรับ${r&&r.pickup==='opd'?' (OPD)':r&&r.pickup==='vip'?' (VIP)':''}</span>`:k==='nf'?'<span class="pill st-nf">❌ หาไม่เจอ</span>':k==='wait'?`<span class="pill st-in">⏳ ${r&&r.queue==='vip'?'รอคนตามสไลด์ VIP':'รอแลปหา'}</span>`:`<span class="pill st-${st}">${STATUS[st]||st}</span>`};
 const dur=m=>m<60?`${m} นาที`:`${Math.floor(m/60)} ชม.${m%60?` ${m%60} นาที`:''}`;
 const ago=ts=>dur(Math.max(0,Math.round((Date.now()-ts)/60000)));
-function toast(msg){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function toast(msg){if(Date.now()-(run.errAt||0)<2000)buzz();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 function busy(btn,on,label){if(!btn)return;btn.disabled=on;if(on){btn.dataset.l=btn.textContent;btn.textContent=label||'กำลังบันทึก…'}else if(btn.dataset.l)btn.textContent=btn.dataset.l}
 const camIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>';
 // ภาพประกอบลายเส้น (วาดเอง ไม่มีลิขสิทธิ์) ใช้ใน index.html
@@ -1008,6 +1017,10 @@ function bindCombo(id){
 const p2=n=>String(n).padStart(2,'0');
 const isoDate=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
 // Sample No. 10 หลัก: หลัก 1–2 = วันที่ทำสไลด์, 3–4 = เดือน (ไม่มีปี ใช้ปีปัจจุบัน ถ้าเกินวันนี้ถือเป็นปีก่อน)
+// รูปแบบ Sample No. ของสไลด์: DD MM 02 NNNN — คืนข้อความผิด หรือ '' ถ้าถูกต้อง (กันสแกนบาร์โค้ดอื่น)
+function sampleErr(s){s=String(s||'').trim();if(!/^\d{10}$/.test(s))return 'Sample No. ต้องเป็นตัวเลข 10 หลัก';
+  const dd=+s.slice(0,2),mm=+s.slice(2,4),d=new Date(2024,mm-1,dd);if(mm<1||mm>12||dd<1||d.getDate()!==dd)return 'บาร์โค้ดนี้ไม่ใช่ Sample No. ของสไลด์ (หลัก 1–4 ต้องเป็นวันที่และเดือนที่ถูกต้อง)';
+  if(s.slice(4,6)!=='02')return 'บาร์โค้ดนี้ไม่ใช่ Sample No. ของสไลด์ (หลัก 5–6 ต้องเป็น 02)';if(s.slice(6)==='0000')return 'บาร์โค้ดนี้ไม่ใช่ Sample No. ของสไลด์ (เลขสไลด์หลัก 7–10 ไม่ถูกต้อง)';return ''}
 function dateFromSample(s){
   if(!/^\d{10}$/.test(s))return '';
   const dd=+s.slice(0,2),mm=+s.slice(2,4);if(mm<1||mm>12||dd<1)return '';
@@ -1059,8 +1072,8 @@ function bindSampleDate(sampleId,id){
   const s=document.getElementById(sampleId),dIn=document.getElementById(id+'-date'),sh=document.getElementById(id+'-shint');
   const note=()=>{const iso=dateFromSample(s.value.trim());if(!sh)return;
     if(!iso){sh.hidden=true;return}
-    const ok=!dIn.value||dIn.value===iso||dIn.value===isoPrev(iso);
-    sh.hidden=false;sh.className=ok?'hint':'hint warn-t';
+    const ok=!dIn.value||dIn.value===iso||dIn.value===isoPrev(iso);if(!ok)buzz();
+    sh.hidden=false;sh.className=ok?'hint':'hint warn-t bad-t';
     sh.textContent=ok?`Sample No. นี้ทำสไลด์วันที่ ${thDate(iso)} · ถ้าส่งตรวจตอนดึก วันส่งตรวจอาจเป็น ${thDate(isoPrev(iso))} ดูวันที่จริงจากใบตามอีกครั้ง`
       :`วันส่งตรวจไม่ตรงกับวันที่ทำสไลด์ (${thDate(iso)}) ปกติวันส่งตรวจเป็นวันเดียวกันหรือวันก่อนหน้า ตรวจอีกครั้ง`};
   dIn.addEventListener('input',()=>{dIn.dataset.auto='0'});
@@ -1213,13 +1226,15 @@ function ruleHint(specIso){
   const ws=followWindows(specIso),now=Date.now(),last=ws[ws.length-1];
   const cur=ws.find(w=>now>=w.from&&now<=w.to);
   if(cur){const more=ws.filter(w=>w.from>cur.to);return `<div class="rule">ตามได้ถึง ${fmtDT(cur.to)} น.${more.length?` (และอีกช่วง ${wTxt(more)})`:''}</div>`}
-  if(!last||now>last.to)return `<div class="rule bad">เกินกำหนดการตาม Slide แล้ว${ws.length?` (ตามได้ ${wTxt(ws)})`:''}</div>`;
-  return `<div class="rule warn">ยังไม่ถึงเวลาตาม Slide ตามได้ช่วง ${wTxt(ws.filter(w=>now<w.from))}</div>`;
+  if(!last||now>last.to){buzz();return `<div class="rule bad">เกินกำหนดการตาม Slide แล้ว${ws.length?` (ตามได้ ${wTxt(ws)})`:''}</div>`}
+  buzz();return `<div class="rule warn">ยังไม่ถึงเวลาตาม Slide ตามได้ช่วง ${wTxt(ws.filter(w=>now<w.from))}</div>`;
 }
 const hnField=(id,l)=>`<div class="field"><label for="${id}">${L(l||'HN')}</label><input class="input mono" id="${id}" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></div>`;
 const backHead=t=>`<div class="page-head"><button class="back-btn" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>กลับหน้าแรก</button><h2>${t}</h2></div>`;
 const meBox=l=>`<div class="field"><span class="lab">${l}</span><div class="input static">${esc(ME.first)} ${esc(ME.last)} (${esc(ME.nick)})</div></div>`;
-const errBox=m=>`<div class="alert bad">${esc(m)}</div>`;
+// สั่นเมื่อมีข้อผิดพลาด/คำเตือน (เว้นช่วง 1.5 วินาที ไม่สั่นรัว)
+const buzz=()=>{const n=Date.now();if(n-(buzz.t||0)<1500)return;buzz.t=n;try{if(navigator.vibrate)navigator.vibrate([160,80,160])}catch(e){}};
+const errBox=m=>{buzz();return `<div class="alert bad">${esc(m)}</div>`};
 const sampleTxt=s=>s?esc(s):'<span class="muted">ยังไม่มี Sample No.</span>';
 
 /* ---------- popup windows ---------- */
@@ -1254,7 +1269,7 @@ function showHelp(){
   <div class="modal-body">
     <section class="help-sec"><h3><span class="dot" style="background:var(--teal)"></span>1. พยาบาล: สั่งตามสไลด์</h3>
       <ol><li>กดปุ่มสีเขียว <b>สั่งตามสไลด์</b> (สั่งจากวอร์ดได้เลย ไม่ใช้กระดาษ)</li>
-      <li>เลือก <b>Slide IPD</b> หรือ <b>Slide OPD</b> · Slide OPD ในเวลาเปิดเคาน์เตอร์ OPD จะรับที่<b>เคาน์เตอร์ OPD</b> นอกเวลารับที่<b>แลป IPD</b> (แอปบอกให้ทุกครั้ง)</li>
+      <li>เลือก <b>Slide IPD</b>, <b>Slide OPD</b> หรือ <b>Slide VIP</b> · Slide OPD ในเวลาเปิดเคาน์เตอร์ OPD รับที่<b>เคาน์เตอร์ OPD</b> นอกเวลารับที่<b>แลป IPD</b> · Slide VIP รับที่<b>เคาน์เตอร์ VIP</b> (แอปบอกให้ทุกครั้ง)</li>
       <li>กรอก <b>HN</b> และ<b>วันที่ เวลาส่งตรวจ</b> (บังคับ)</li>
       <li><b>Sample No.</b> ถ้ามี กดปุ่มกล้องสแกนบาร์โค้ด (ถ้าไม่มี เว้นว่างได้ แลปจะสแกนจากสไลด์ให้)</li>
       <li>เลือก<b>วอร์ด</b> ระบบจะบอกว่าตามได้ถึงเมื่อไหร่ แล้วกรอก<b>เหตุผล</b>ที่ตาม</li>
@@ -1414,7 +1429,7 @@ function render(){
 const LABDEV_KEY='cbcLabDev',LABWHO_KEY='cbcLabWho';
 const PROF_TH={ipd:'IPD',hemato:'HEMATO'};const labWho=()=>'hemato';const profName=()=>PROF_TH[labWho()];
 const isLabDev=()=>!!store.get(LABDEV_KEY);
-const labName=t=>{t=String(t||'').trim().toLowerCase().replace(/\s+/g,'');return t===''||['ipd','opd','hemato','hema','lab','แลป','ห้องแลป','เคาน์เตอร์opd'].includes(t)||/^lab+o*ratory$/.test(t)};
+const labName=t=>{t=String(t||'').trim().toLowerCase().replace(/\s+/g,'');return t===''||['ipd','opd','vip','hemato','hema','lab','แลป','ห้องแลป','เคาน์เตอร์opd','เคาน์เตอร์vip'].includes(t)||/^lab+o*ratory$/.test(t)};
 async function tryLabLogin(code,errEl,btn){
   code=String(code||'').trim();if(!/^\d{4,8}$/.test(code))return false;
   busy(btn,true,'กำลังตรวจสอบ…');
@@ -1451,67 +1466,149 @@ async function showTimeline(row){
 }
 
 /* ---------- Slide IPD / OPD ---------- */
-let OPD_OPEN=false,OPD_HOURS=null;
-const SITE_TH={ipd:'IPD',opd:'OPD'},PICK_TH={ipd:'แลป IPD',opd:'เคาน์เตอร์ OPD'};
-const siteTag=s=>`<span class="site-tag site-${s==='opd'?'opd':'ipd'}">${s==='opd'?'OPD':'IPD'}</span>`;
-const opdHoursTxt=()=>OPD_HOURS?`จ–ศ ${OPD_HOURS.wd[0]}–${OPD_HOURS.wd[1]} · ส–อา/วันหยุด ${OPD_HOURS.hd[0]}–${OPD_HOURS.hd[1]}`:'';
-async function refreshOpd(){try{const d=await run('apiInit','');OPD_OPEN=!!d.opdOpen;OPD_HOURS=d.opdHours||OPD_HOURS}catch(e){}}
+let OPD_OPEN=false,OPD_HOURS=null,VIP_OPEN=false,VIP_HOURS=null;
+const SITE_TH={ipd:'IPD',opd:'OPD',vip:'VIP'},PICK_TH={ipd:'แลป IPD',opd:'เคาน์เตอร์ OPD',vip:'เคาน์เตอร์ VIP'};
+const siteTag=s=>`<span class="site-tag site-${SITE_TH[s]?s:'ipd'}">${SITE_TH[s]||'IPD'}</span>`;
+const hoursTxt=h=>h?`จ–ศ ${h.wd[0]}–${h.wd[1]} · ส–อา/วันหยุด ${h.hd&&h.hd.length?h.hd[0]+'–'+h.hd[1]:'ไม่เปิด'}`:'';
+const opdHoursTxt=()=>hoursTxt(OPD_HOURS),vipHoursTxt=()=>hoursTxt(VIP_HOURS);
+async function refreshOpd(){try{const d=await run('apiInit','');OPD_OPEN=!!d.opdOpen;OPD_HOURS=d.opdHours||OPD_HOURS;VIP_OPEN=!!d.vipOpen;VIP_HOURS=d.vipHours||VIP_HOURS}catch(e){}}
 
 /* ---------- โปรไฟล์กลาง "เคาน์เตอร์ OPD": ใส่รหัสเคาน์เตอร์ OPD ในช่องรหัสพนักงาน ---------- */
-const OPDDEV_KEY='cbcOpdDev';
+/* โปรไฟล์กลาง "VIP" ใช้หน้าจอเดียวกัน (เคาน์เตอร์ VIP + คนตามสไลด์ VIP นอกเวลา) แยกด้วย CTR */
+const OPDDEV_KEY='cbcOpdDev',CTR_KEY='cbcCtr';
 const isOpdDev=()=>!!store.get(OPDDEV_KEY);
-let opdPin='',opdData=null,opdKnown=null,opdSess=[];
+let opdPin='',opdData=null,opdKnown=null,opdSess=[],CTR=store.get(CTR_KEY)||'opd';
+const ctrNm=()=>CTR==='vip'?'VIP':'OPD',ctrApi=k=>(CTR==='vip'?'apiVip':'apiOpd')+k,ctrOpen=()=>opdData&&!opdData.__err?!!opdData.open:(CTR==='vip'?VIP_OPEN:OPD_OPEN);
 async function tryOpdLogin(code,btn){
-  try{opdData=await run('apiOpdList',code)}catch(err){return false}
-  opdPin=code;store.set(OPDDEV_KEY,code);ME=null;mode='opd';render();toast('เข้าใช้ในชื่อ OPD');return true}
-function opdLogout(){store.del(OPDDEV_KEY);opdPin='';opdData=null;opdKnown=null;mode='ward';view=store.get(TOKEN_KEY)?'home':'register';render();toast('ออกจากโปรไฟล์ OPD แล้ว')}
+  for(const c of ['opd','vip']){try{opdData=await run(c==='vip'?'apiVipList':'apiOpdList',code)}catch(err){continue}
+    CTR=c;store.set(CTR_KEY,c);opdPin=code;store.set(OPDDEV_KEY,code);ME=null;mode='opd';opdKnown=null;opdSess=[];render();toast('เข้าใช้ในชื่อ '+ctrNm());return true}
+  return false}
+function opdLogout(){const nm=ctrNm();store.del(OPDDEV_KEY);store.del(CTR_KEY);opdPin='';opdData=null;opdKnown=null;opdSess=[];CTR='opd';mode='ward';view=store.get(TOKEN_KEY)?'home':'register';render();toast('ออกจากโปรไฟล์ '+nm+' แล้ว')}
 const opdBy=()=>store.get('cbcOpdBy')||'';
 async function loadOpd(){if(!opdPin)return;
-  try{const d=await run('apiOpdList',opdPin);
-    if(opdKnown){const nw=d.sent.filter(r=>!opdKnown.has(r.row));if(nw.length){alarm();toast(nw.length===1?`Hemato ส่งกระสวยมา: HN ${nw[0].hn}`:`Hemato ส่งกระสวยมา ${nw.length} สไลด์`)}}
-    opdKnown=new Set(d.sent.map(r=>r.row));opdData=d;OPD_OPEN=!!d.opdOpen}
-  catch(err){if(/รหัสเคาน์เตอร์ OPD|ใส่ PIN ผิด|ยังไม่ได้ตั้งรหัส/.test(err.message)){opdLogout();toast(err.message);return}opdData={__err:err.message}}
+  try{const d=await run(ctrApi('List'),opdPin);
+    if(opdKnown){const nw=d.sent.filter(r=>!opdKnown.has(r.row)),nq=(d.queue||[]).filter(r=>!opdKnown.has(r.row));
+      if(nw.length){alarm();toast(nw.length===1?`Hemato ส่งกระสวยมา: HN ${nw[0].hn}`:`Hemato ส่งกระสวยมา ${nw.length} สไลด์`)}
+      else if(nq.length){alarm();toast(nq.length===1?`ออร์เดอร์ Slide VIP ใหม่: HN ${nq[0].hn}`:`ออร์เดอร์ Slide VIP ใหม่ ${nq.length} รายการ`)}}
+    opdKnown=new Set(d.sent.concat(d.queue||[]).map(r=>r.row));opdData=d;if(CTR==='vip')VIP_OPEN=!!d.open;else OPD_OPEN=!!d.open}
+  catch(err){if(/รหัส(เคาน์เตอร์ )?(OPD|VIP)|ใส่ PIN ผิด|ยังไม่ได้ตั้งรหัส/.test(err.message)){opdLogout();toast(err.message);return}opdData={__err:err.message}}
   if(mode==='opd')drawOpd()}
 function vOpd(){
-  app.innerHTML=`<div class="wide"><div class="opd-top"><div><div class="eyebrow">โปรไฟล์กลาง</div><h2 style="margin:2px 0 0">OPD <span class="small muted" style="font-weight:400">เคาน์เตอร์ OPD</span></h2>
+  app.innerHTML=`<div class="wide"><div class="opd-top"><div><div class="eyebrow">โปรไฟล์กลาง</div><h2 style="margin:2px 0 0">${ctrNm()} <span class="small muted" style="font-weight:400">เคาน์เตอร์ ${ctrNm()}${CTR==='vip'?' · คนตามสไลด์ VIP':''}</span></h2>
       <span class="small" id="opd-st"></span></div><button class="btn btn-soft lab-lock" id="opd-out" type="button">${icLock}<span>ออกจากระบบ</span></button></div>
-    <div class="hema-grid"><section class="panel"><div class="eyebrow">สไลด์มาถึงทางกระสวย</div><h3 style="margin:0">สแกนรับเข้าเคาน์เตอร์</h3>
+    <div class="hema-grid"><section class="panel"><div class="eyebrow">${CTR==='vip'?'สไลด์มาถึงทางกระสวย / พบสไลด์ในคิว VIP':'สไลด์มาถึงทางกระสวย'}</div><h3 style="margin:0">สแกนรับเข้าเคาน์เตอร์</h3>
       <div class="field"><label for="opd-by">ชื่อผู้รับที่เคาน์เตอร์</label><input class="input" id="opd-by" value="${esc(opdBy())}" placeholder="เช่น ชื่อเล่น" maxlength="60"></div>
       <button class="btn btn-teal btn-block hema-shot" id="opd-cam">${icCam}สแกนต่อเนื่องด้วยกล้อง</button>
       <div class="field" style="margin:0"><label for="opd-usb">หรือใช้เครื่องสแกน / พิมพ์ แล้วกด Enter</label><input class="input mono" id="opd-usb" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="คลิกช่องนี้ แล้วยิงบาร์โค้ด"></div>
-      <div class="small muted">สแกนแล้ว ระบบแจ้งพยาบาลผู้สั่งและเจ้าหน้าที่รับสไลด์ของวอร์ดนั้นทันทีว่า "พร้อมรับที่เคาน์เตอร์ OPD"</div>
+      <div class="small muted">สแกนแล้ว ระบบแจ้งพยาบาลผู้สั่งและเจ้าหน้าที่รับสไลด์ของวอร์ดนั้นทันทีว่า "พร้อมรับที่เคาน์เตอร์ ${ctrNm()}"${CTR==='vip'?' · สแกนสไลด์ที่หาเจอจากคิว VIP ได้ที่ช่องเดียวกัน (ต้องตรงกับ Sample No. ในออร์เดอร์)':''}</div>
       <div id="opd-sess"></div></section>
     <div class="hema-side" id="opd-body"><div class="sk" style="height:120px"></div></div></div></div>`;
   $('#opd-out').onclick=opdLogout;$('#opd-by').oninput=e=>store.set('cbcOpdBy',e.target.value.trim());
   const need=()=>{if(!$('#opd-by').value.trim()){toast('กรอกชื่อผู้รับที่เคาน์เตอร์ก่อน');$('#opd-by').focus();return false}return true};
-  $('#opd-cam').onclick=()=>{if(need())openScanner(opdOne,'สแกนสไลด์ที่มาถึง (เคาน์เตอร์ OPD)',{keep:true})};
+  $('#opd-cam').onclick=()=>{if(need())openScanner(opdOne,'สแกนสไลด์ที่มาถึง (เคาน์เตอร์ '+ctrNm()+')',{keep:true})};
   const u=$('#opd-usb');u.oninput=()=>{u.value=u.value.replace(/\D/g,'')};
   u.onkeydown=async e=>{if(e.key!=='Enter')return;e.preventDefault();const v=u.value;u.value='';if(!v||!need())return;const r=await opdOne(v);r.ok?beep():errBeep()};
   drawOpdSess();if(opdData)drawOpd();loadOpd();timers.push(setInterval(loadOpd,15000));
 }
 async function opdOne(code){const t=new Date(),time=p2(t.getHours())+':'+p2(t.getMinutes());
-  if(!/^\d{10}$/.test(code)){opdSess.unshift({s:code,ok:false,m:'ไม่ใช่ Sample No. 10 หลัก',time});drawOpdSess();return {ok:false}}
-  try{const r=await run('apiOpdArrive',opdPin,{sample:code,by:opdBy()});const m=r.n?`รับเข้าแล้ว · HN ${r.hn} · ${r.ward} (แจ้งแล้ว)`:(r.msg||'');
+  {const se=sampleErr(code);if(se){opdSess.unshift({s:code,ok:false,m:se,time});drawOpdSess();buzz();return {ok:false,msg:se}}}
+  try{const r=await run(ctrApi('Arrive'),opdPin,{sample:code,by:opdBy()});const m=r.n?`รับเข้าแล้ว · HN ${r.hn} · ${r.ward} (แจ้งแล้ว)`:(r.msg||'');
     opdSess.unshift({s:code,ok:true,m,time});drawOpdSess();flushPush();loadOpd();return {ok:true,msg:m}}
-  catch(err){opdSess.unshift({s:code,ok:false,m:err.message,time});drawOpdSess();return {ok:false,msg:err.message}}}
+  catch(err){
+    // VIP: สแกนสไลด์ที่หาเจอจากคิว VIP (ออร์เดอร์มี Sample No. ตรงกัน) → พบสไลด์ พร้อมรับ
+    const q=CTR==='vip'&&opdData&&opdData.queue?opdData.queue.filter(r=>r.sample===code):[];
+    if(q.length===1&&/ไม่พบสไลด์นี้ในรายการที่ส่งกระสวย/.test(err.message)){
+      try{await run('apiVipAct',opdPin,q[0].row,{act:'ready',sample:code,by:opdBy()});const m=`พบสไลด์ · HN ${q[0].hn} · ${q[0].ward} พร้อมรับ (แจ้งแล้ว)`;
+        opdSess.unshift({s:code,ok:true,m,time});drawOpdSess();flushPush();loadOpd();return {ok:true,msg:m}}
+      catch(e2){opdSess.unshift({s:code,ok:false,m:e2.message,time});drawOpdSess();return {ok:false,msg:e2.message}}}
+    if(q.length>1){const m='Sample No. นี้มีหลายออร์เดอร์ในคิว VIP กด "พบสไลด์" ที่การ์ดแทน';opdSess.unshift({s:code,ok:false,m,time});drawOpdSess();return {ok:false,msg:m}}
+    opdSess.unshift({s:code,ok:false,m:err.message,time});drawOpdSess();return {ok:false,msg:err.message}}}
 function drawOpdSess(){const b=$('#opd-sess');if(!b)return;b.innerHTML=opdSess.length?`<div class="mylist">${opdSess.slice(0,20).map(x=>`<div class="it ${x.ok?'out':'in'}"><div><div class="mono" style="font-weight:600">${esc(x.s)}</div><div class="small ${x.ok?'muted':'nf-why'}">${esc(x.m)} · ${esc(x.time)}</div></div></div>`).join('')}</div>`:''}
 function drawOpd(){const box=$('#opd-body');if(!box||!opdData)return;
-  const st=$('#opd-st');if(st)st.innerHTML=OPD_OPEN?'<span class="pill st-ready">เปิดอยู่</span>':'<span class="pill st-nf">ปิด (นอกเวลา)</span>';
   if(opdData.__err){box.innerHTML=errBox(opdData.__err);return}const d=opdData;
+  const st=$('#opd-st');if(st)st.innerHTML=(d.open?'<span class="pill st-ready">เคาน์เตอร์เปิดอยู่</span>':'<span class="pill st-nf">เคาน์เตอร์ปิด (นอกเวลา)</span>')+` <span class="muted">${esc(d.hoursTxt||'')}</span>`;
   const card=(r,k)=>`<div class="qc ${k}"><div class="qh"><b class="mono">HN ${esc(r.hn)}</b><span class="mono small">${esc(r.sample)}</span></div><div class="small"><b>${esc(r.ward)}</b> · สั่งโดย ${esc(r.reqName)}</div>
     <div class="small muted">${k==='sent'?'ส่งกระสวย '+esc(String(r.sentAt).slice(-5))+' น. · '+esc(r.sentBy):k==='ready'?'ถึงเคาน์เตอร์ '+esc(String(r.readyAt).slice(-5))+' น. · รอมารับ':'รับโดย '+esc(r.recvName)+' '+esc(String(r.recvAt).slice(-5))+' น.'}</div></div>`;
   const sec=(t,n,cls,html,empty)=>`<div class="section-h" style="margin-top:0"><h3>${t} <span class="qbadge ${cls}">${n}</span></h3></div><div class="qgrid one">${n?html:`<div class="small muted" style="padding:6px 2px">${empty}</div>`}</div>`;
-  box.innerHTML=sec('🚀 กำลังส่งมาทางกระสวย',d.sent.length,'',d.sent.map(r=>card(r,'sent')).join(''),'ไม่มี')
-    +sec('✅ พร้อมรับที่เคาน์เตอร์ OPD',d.ready.length,'ok',d.ready.map(r=>card(r,'ready')).join(''),'ไม่มี')
-    +sec('🧪 Slide include OPD',d.inc.length,'inc',d.inc.map(x=>`<div class="qc inc"><div class="qh"><b class="mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)}</b></div><div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')}</div></div>`).join(''),'ไม่มี')
-    +`<div class="small muted">ห้อง Hemato กำลังหาสไลด์ OPD อีก ${d.wait} รายการ</div>`
+  const vq=CTR==='vip'?d.queue||[]:[],vnf=CTR==='vip'?d.nf||[]:[];
+  const qcard=(r,nf)=>{const m=mins(r.reqTs);return `<div class="qc ${nf?'nf':'wait'}"><div class="qh"><b class="mono">HN ${esc(r.hn)}</b>${nf?'<span class="pill st-nf">หาไม่เจอ</span>':`<span class="pill ${m>=30?'st-nf':'st-in'}">รอ ${dur(m)}</span>`}</div>
+    <div class="small"><b>${esc(r.ward)}</b> · ส่งตรวจ ${esc(r.specAt||'–')}</div><div class="small">Sample: <span class="mono">${r.sample?esc(r.sample):'<span class="muted">ไม่ระบุ</span>'}</span></div>
+    ${r.reason?`<div class="small q-why">เหตุผล: ${esc(r.reason)}</div>`:''}<div class="small muted">สั่งโดย ${esc(r.reqName)} · ${esc(String(r.reqAt).slice(-5))} น.</div>
+    ${nf?`<div class="small nf-why">${esc(r.nfReason)} · ${esc(r.nfBy)}</div>`:''}
+    <div class="qa">${nf?`<button class="btn btn-ghost" data-vb="${r.row}">ย้อนเป็นรอหา</button>`:`<button class="btn btn-teal" data-vf="${r.row}">พบสไลด์ · สแกน</button><button class="btn btn-ghost" data-vn="${r.row}">หาไม่เจอ</button>`}</div></div>`};
+  box.innerHTML=(CTR==='vip'?sec('🔔 คิวหาสไลด์ VIP (คนตามสไลด์ VIP)',vq.length,'',vq.map(r=>qcard(r)).join(''),'ไม่มีออร์เดอร์ค้าง 👍'):'')
+    +sec('🚀 กำลังส่งมาทางกระสวย',d.sent.length,'',d.sent.map(r=>card(r,'sent')).join(''),'ไม่มี')
+    +sec('✅ พร้อมรับที่เคาน์เตอร์ '+ctrNm(),d.ready.length,'ok',d.ready.map(r=>card(r,'ready')).join(''),'ไม่มี')
+    +(CTR==='opd'||d.inc.length?sec('🧪 Slide include '+ctrNm(),d.inc.length,'inc',d.inc.map(x=>`<div class="qc inc"><div class="qh"><b class="mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)}</b></div><div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')}</div></div>`).join(''),'ไม่มี'):'')
+    +`<div class="small muted">ห้อง Hemato กำลังหาสไลด์ ${ctrNm()} อีก ${d.wait} รายการ</div>`
+    +(vnf.length?sec('❌ หาไม่เจอ (24 ชม.)',vnf.length,'bad',vnf.map(r=>qcard(r,true)).join(''),''):'')
     +(d.done.length?sec('📦 รับไปแล้ว (12 ชม.)',d.done.length,'',d.done.slice(0,10).map(r=>card(r,'done')).join(''),''):'');
+  const need=()=>{if(opdBy())return true;toast('กรอกชื่อผู้รับที่เคาน์เตอร์ก่อน');const i=$('#opd-by');if(i)i.focus();return false};
+  box.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{if(need())vipFound(vq.find(r=>String(r.row)===b.dataset.vf))});
+  box.querySelectorAll('[data-vn]').forEach(b=>b.onclick=()=>{if(need())vipNotFound(vq.find(r=>String(r.row)===b.dataset.vn))});
+  box.querySelectorAll('[data-vb]').forEach(b=>b.onclick=async()=>{if(!need())return;b.disabled=true;
+    try{await run('apiVipAct',opdPin,+b.dataset.vb,{act:'back',by:opdBy()});toast('ย้อนเป็นรอหาแล้ว');loadOpd()}catch(err){b.disabled=false;toast(err.message)}});
+}
+function vipFound(r){if(!r)return;
+  const sh=openSheet(`<div class="eyebrow">พบสไลด์ VIP · ${esc(r.ward)}</div><h2 class="mono">HN ${esc(r.hn)}</h2>
+    <form id="vf" class="form" novalidate>${scanField('vf-s','Sample No. บนสไลด์ (สแกนบาร์โค้ด)')}
+    ${r.sample?`<div class="small muted" style="margin-top:-6px">ออร์เดอร์ระบุ Sample No. <b class="mono">${esc(r.sample)}</b> ต้องตรงกัน</div>`:''}
+    <label class="confirm-paper" id="vf-box"><input type="checkbox" id="vf-ok"><span>ตรวจแล้ว <b>HN บนสไลด์ = ${esc(r.hn)}</b></span></label>
+    <div id="vf-err"></div><button class="btn btn-teal btn-block" type="submit">ยืนยันพบสไลด์ · แจ้งวอร์ดว่าพร้อมรับที่ VIP</button></form>
+    <button class="btn btn-soft btn-block" data-close>ยกเลิก</button>`);
+  const el=sh.el;bindScan('vf-s');setTimeout(()=>{const c=el.querySelector('#vf-s-cam');if(c)c.click()},150);
+  el.querySelector('#vf').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button[type=submit]'),er=el.querySelector('#vf-err'),x=el.querySelector('#vf-s').value.trim();er.innerHTML='';
+    {const se=sampleErr(x);if(se)return er.innerHTML=errBox(se)}
+    if(!el.querySelector('#vf-ok').checked){el.querySelector('#vf-box').classList.add('need');return er.innerHTML=errBox('ตรวจ HN บนสไลด์ แล้วติ๊กยืนยันก่อน')}
+    busy(b,true,'กำลังบันทึก…');
+    try{await run('apiVipAct',opdPin,r.row,{act:'ready',sample:x,by:opdBy()});sh.close();flushPush();toast(`HN ${r.hn} พร้อมรับที่ VIP ✅ แจ้งวอร์ดแล้ว`);loadOpd()}
+    catch(err){busy(b,false);er.innerHTML=errBox(err.message)}};
+}
+function vipNotFound(r){if(!r)return;
+  const R=['ไม่พบสไลด์ในตะกร้า','ไม่ได้ทำสไลด์ไว้','เกินระยะเก็บสไลด์','ข้อมูลไม่ตรงกับสิ่งส่งตรวจ'];
+  const sh=openSheet(`<div class="eyebrow">หาไม่เจอ · ${esc(r.ward)}</div><h2 class="mono">HN ${esc(r.hn)}</h2>
+    <div class="rng" role="group">${R.map(x=>`<button type="button" data-r="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <div class="field"><label for="vn-r">เหตุผล</label><input class="input" id="vn-r" maxlength="200"></div><div id="vn-err"></div>
+    <button class="btn btn-block" id="vn-go" style="background:var(--bad);color:#fff">ยืนยันหาไม่เจอ · แจ้งผู้สั่ง</button><button class="btn btn-soft btn-block" data-close>ยกเลิก</button>`);
+  const el=sh.el;el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{el.querySelector('#vn-r').value=b.dataset.r});
+  el.querySelector('#vn-go').onclick=async e=>{const b=e.currentTarget,why=el.querySelector('#vn-r').value.trim();if(!why)return el.querySelector('#vn-err').innerHTML=errBox('ระบุเหตุผล');
+    busy(b,true,'กำลังบันทึก…');try{await run('apiVipAct',opdPin,r.row,{act:'nf',reason:why,by:opdBy()});sh.close();flushPush();toast('แจ้งผู้สั่งแล้ว');loadOpd()}
+    catch(err){busy(b,false);el.querySelector('#vn-err').innerHTML=errBox(err.message)}};
 }
 
 /* ---------- แอปอยู่ระหว่างการพัฒนา (แลปเปิด/ปิดได้ที่หน้าแลป ปุ่ม 🚧) ---------- */
-let MAINT=false;
+let MAINT=false,APPMODE='off';const setMode=m=>{APPMODE=m||'off';MAINT=APPMODE!=='off'};
 const maintPass=()=>{try{if(new URLSearchParams(location.search).has('test'))sessionStorage.setItem('cbcTest','1');return sessionStorage.getItem('cbcTest')==='1'}catch(e){return false}};
+const PAPER_STEPS=`<ol class="paper-steps">
+      <li><b>พยาบาล</b> เขียน <b>ใบตามสไลด์ (กระดาษ)</b> แบบเดิม: HN · Sample No. · เวลาส่งตรวจ · เหตุผล</li>
+      <li>ส่งใบไปที่ <b>แลป IPD</b> (นอกเวลา OPD) หรือ <b>เคาน์เตอร์ OPD</b> (ในเวลา OPD) ตามขั้นตอนเดิม</li>
+      <li>แลปหาสไลด์ตามใบ แล้ว <b>โทรแจ้งวอร์ด</b> ให้มารับ</li>
+      <li>เจ้าหน้าที่รับสไลด์ <b>เซ็นรับในใบ</b> แล้วนำสไลด์กลับวอร์ด</li>
+      <li><b>เก็บใบไว้</b> เมื่อระบบกลับมา ไม่ต้องบันทึกย้อนหลังในแอป</li></ol>`;
+function vDown(msg){
+  $('#fab').hidden=true;$('#tabbar').hidden=true;document.body.classList.add('noNav');window.scrollTo(0,0);
+  app.innerHTML=`<div class="col"><section class="panel maint">
+    <div class="eyebrow" style="text-align:center">ตาม Slide CBC</div>
+    <h2 style="text-align:center;margin:0">ระบบขัดข้องชั่วคราว ⚠️</h2>
+    <div class="alert bad" style="text-align:center;line-height:1.7">เชื่อมต่อระบบไม่ได้<br><b>ให้ใช้ใบตามสไลด์ (กระดาษ) แบบเดิมไปก่อนครับ</b></div>
+    ${PAPER_STEPS}
+    <div class="alert info" style="text-align:center">สอบถามห้องปฏิบัติการ <b>8133</b><br><span class="small">แอปจะลองเชื่อมต่อใหม่เองทุก 1 นาที</span></div>
+    <p class="small muted" style="text-align:center;margin:0">${esc(msg||'')}</p>
+    <button class="btn btn-block" id="dn-re">ลองเชื่อมต่อใหม่</button></section></div>`;
+  $('#dn-re').onclick=()=>location.reload();
+  clearTimeout(window.__dnT);window.__dnT=setTimeout(()=>location.reload(),60000);
+}
 function vMaint(){
+  if(APPMODE==='paper'){app.innerHTML=`<div class="col"><section class="panel maint">
+    <div class="eyebrow" style="text-align:center">ตาม Slide CBC</div>
+    <h2 style="text-align:center;margin:0">งดใช้แอปชั่วคราว 📝</h2>
+    <div class="alert warn" style="text-align:center;line-height:1.7">ห้องปฏิบัติการประกาศ<br><b>ให้ใช้ใบตามสไลด์ (กระดาษ) แบบเดิม</b></div>
+    ${PAPER_STEPS}
+    <div class="alert info" style="text-align:center">สอบถามห้องปฏิบัติการ <b>8133</b></div>
+    <button class="btn btn-soft btn-block" id="mt-re">ลองเปิดใหม่</button>
+    <button class="linkbtn" id="mt-lab" style="align-self:center;font-size:.82rem">สำหรับเจ้าหน้าที่ห้องปฏิบัติการ</button></section></div>`;
+    $('#mt-re').onclick=()=>location.reload();
+    $('#mt-lab').onclick=()=>{$('#tabbar').hidden=false;document.body.classList.remove('noNav');mode='lab';render()};return}
   app.innerHTML=`<div class="col"><section class="panel maint">
     <div class="maint-bot">${botSvg()}</div>
     <div class="eyebrow" style="text-align:center">ตาม Slide CBC</div>
@@ -1524,14 +1621,15 @@ function vMaint(){
   $('#mt-lab').onclick=()=>{$('#tabbar').hidden=false;document.body.classList.remove('noNav');mode='lab';render()};
 }
 function maintSheet(){
-  const sh=openSheet(`<div class="eyebrow">สถานะแอป</div><h2>${MAINT?'🚧 ปิดชั่วคราว (ระหว่างพัฒนา)':'✅ เปิดให้ใช้งานอยู่'}</h2>
-    <p class="small muted" style="margin:0">${MAINT?'ผู้ใช้ทุกคนเห็นหน้าแจ้ง "แอปอยู่ระหว่างการพัฒนา" ส่วนหน้าแลปยังใช้ได้ · ทดสอบหน้าวอร์ดได้ด้วยลิงก์ที่ลงท้าย ?test':'ทุกคนใช้แอปได้ตามปกติ'}</p>
+  const M={off:['✅','เปิดให้ใช้งานตามปกติ','ทุกคนใช้แอปได้'],paper:['📝','ระบบขัดข้อง ให้ใช้ใบตามสไลด์ (กระดาษ)','ผู้ใช้เห็นหน้าแจ้งพร้อมขั้นตอนใบตามสไลด์แบบเดิม'],on:['🚧','ปิดชั่วคราว (ระหว่างพัฒนา)','ผู้ใช้เห็นหน้า "แอปอยู่ระหว่างการพัฒนา"']};
+  const sh=openSheet(`<div class="eyebrow">สถานะแอป</div><h2>${M[APPMODE][0]} ${M[APPMODE][1]}</h2>
+    <p class="small muted" style="margin:0">หน้าแลปยังใช้ได้ทุกโหมด · ทดสอบหน้าวอร์ดได้ด้วยลิงก์ที่ลงท้าย ?test</p>
     <div id="mt-err"></div>
-    <button class="btn btn-block" id="mt-go" style="${MAINT?'':'background:var(--warn);color:#fff'}">${MAINT?'เปิดให้ทุกคนใช้งาน':'ปิดแอปชั่วคราว แจ้งว่าระหว่างพัฒนา'}</button>
+    ${['off','paper','on'].filter(k=>k!==APPMODE).map(k=>`<button class="btn btn-block${k==='off'?'':' btn-soft'}" data-m="${k}" style="${k==='paper'?'background:var(--warn);color:#fff':''}">${M[k][0]} ${k==='off'?'เปิดให้ทุกคนใช้งาน':k==='paper'?'ประกาศใช้ใบตามสไลด์ (กระดาษ)':'ปิดแอป แจ้งว่าระหว่างพัฒนา'}<br><span class="small" style="font-weight:400">${M[k][2]}</span></button>`).join('')}
     <button class="btn btn-soft btn-block" data-close>ยกเลิก</button>`);
-  sh.el.querySelector('#mt-go').onclick=async e=>{const b=e.currentTarget;busy(b,true,'กำลังบันทึก…');
-    try{const r=await run('apiLabMaintSet',labPin,!MAINT);MAINT=r.maint==='on';sh.close();toast(MAINT?'ปิดแอปชั่วคราวแล้ว ผู้ใช้จะเห็นหน้าแจ้งเมื่อเปิดแอป':'เปิดให้ใช้งานแล้ว');renderLab()}
-    catch(err){busy(b,false);sh.el.querySelector('#mt-err').innerHTML=errBox(err.message)}};
+  sh.el.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{busy(b,true,'กำลังบันทึก…');
+    try{const r=await run('apiLabModeSet',labPin,b.dataset.m);setMode(r.maint);sh.close();toast(APPMODE==='off'?'เปิดให้ทุกคนใช้งานแล้ว':APPMODE==='paper'?'ประกาศใช้ใบตามสไลด์แล้ว ผู้ใช้จะเห็นหน้าแจ้ง':'ปิดแอปชั่วคราวแล้ว');render()}
+    catch(err){busy(b,false);sh.el.querySelector('#mt-err').innerHTML=errBox(err.message)}});
 }
 function vRegister(){
   app.innerHTML=`<div class="col"><section class="panel">
@@ -1571,7 +1669,7 @@ function vLogin(){
     if($('#l-id').value.trim()&&labName($('#l-first').value)&&await tryLabLogin($('#l-id').value,$('#err'),b))return;
     busy(b,true,'กำลังตรวจสอบ…');
     try{const r=await run('apiLogin',$('#l-id').value,$('#l-first').value);store.set(TOKEN_KEY,r.token);ME=r.me;view='home';render();toast('สวัสดี '+ME.nick)}
-    catch(err){$('#err').innerHTML=errBox(labName($('#l-first').value)?'รหัส HEMATO / OPD ไม่ถูกต้อง':err.message);busy(b,false)}};
+    catch(err){$('#err').innerHTML=errBox(labName($('#l-first').value)?'รหัส HEMATO / OPD / VIP ไม่ถูกต้อง':err.message);busy(b,false)}};
 }
 let homeRows=[],timers=[];
 function stopTimers(){timers.forEach(clearInterval);timers=[]}
@@ -1679,7 +1777,7 @@ function pwSheet(){let sel=new Set(myW());
 }
 function drawPick(){const box=$('#pk-list');if(!box||!pickData)return;const d=pickData,mine=new Set(myW());
   const sel=pickAll||!mine.size?null:mine,g={},wt={};
-  d.ready.forEach(r=>{if(!sel||sel.has(r.ward))(g[r.ward]=g[r.ward]||[]).push(r)});const loc=a=>{const o=a.filter(r=>r.pickup==='opd').length,i=a.length-o;return [i?`แลป IPD ${i}`:'',o?`OPD ${o}`:''].filter(Boolean).join(' · ')};d.wait.forEach(r=>{if(!sel||sel.has(r.ward))wt[r.ward]=(wt[r.ward]||0)+1});
+  d.ready.forEach(r=>{if(!sel||sel.has(r.ward))(g[r.ward]=g[r.ward]||[]).push(r)});const loc=a=>{const o=a.filter(r=>r.pickup==='opd').length,v=a.filter(r=>r.pickup==='vip').length,i=a.length-o-v;return [i?`แลป IPD ${i}`:'',o?`OPD ${o}`:'',v?`VIP ${v}`:''].filter(Boolean).join(' · ')};d.wait.forEach(r=>{if(!sel||sel.has(r.ward))wt[r.ward]=(wt[r.ward]||0)+1});
   const all=[...new Set([...(sel?[...sel]:[]),...Object.keys(g),...Object.keys(wt)])],ws=all.filter(k=>g[k]||wt[k]),idle=all.filter(k=>!g[k]&&!wt[k]);
   box.innerHTML=(ws.length?ws.map(k=>`<div class="pk-w"><div class="pk-wh"><b>${esc(k)}</b>${g[k]?`<span class="pill st-ready">พร้อมรับ ${g[k].length} ใบ · ${loc(g[k])}</span>`:''}${wt[k]?`<span class="pill st-in">รอแลปหา ${wt[k]}</span>`:''}${!g[k]&&!wt[k]?'<span class="small muted">ไม่มีงาน</span>':''}</div>
       ${g[k]?`<div class="pk-items">${g[k].map(r=>`<div class="pk-it"><div class="small mono" style="min-width:0">HN ${esc(r.hn)}${r.sample?' · '+esc(r.sample):''}<br><span class="muted">→ ${esc(PICK_TH[r.pickup]||'')}</span></div>
@@ -1723,9 +1821,10 @@ const icPaper='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function vIn(){
   app.innerHTML=`<div class="col"><section class="panel accent-teal">${backHead('สั่งตามสไลด์')}
     <form id="f" class="form" novalidate>
-      <div class="field"><span class="lab">สไลด์ของ</span><div class="site-pick" role="group" aria-label="Slide IPD หรือ OPD">
+      <div class="field"><span class="lab">สไลด์ของ</span><div class="site-pick three" role="group" aria-label="Slide IPD, OPD หรือ VIP">
         <button type="button" data-site="ipd" aria-pressed="false"><b>Slide IPD</b><small>รับที่แลป IPD</small></button>
-        <button type="button" data-site="opd" aria-pressed="false"><b>Slide OPD</b><small>${OPD_OPEN?'ตอนนี้รับที่เคาน์เตอร์ OPD':'OPD ปิด · รับที่แลป IPD'}</small></button></div>
+        <button type="button" data-site="opd" aria-pressed="false"><b>Slide OPD</b><small>${OPD_OPEN?'ตอนนี้รับที่เคาน์เตอร์ OPD':'OPD ปิด · รับที่แลป IPD'}</small></button>
+        <button type="button" data-site="vip" aria-pressed="false"><b>Slide VIP</b><small>รับที่เคาน์เตอร์ VIP</small></button></div>
         <div id="q-site-msg"></div></div>
       ${hnField('q-hn','1. HN')}
       ${dtField('q','2. วันที่ส่งตรวจ')}
@@ -1746,6 +1845,8 @@ function vIn(){
   let site='';
   const siteMsg=()=>{$('#q-site-msg').innerHTML=site==='opd'?(OPD_OPEN?`<div class="alert info" style="margin-top:6px">เคาน์เตอร์ OPD เปิดอยู่: ห้อง Hemato หาสไลด์แล้วส่งกระสวยไป OPD · แจ้งเตือนเมื่อสไลด์ถึง แล้วไป<b>รับที่เคาน์เตอร์ OPD</b></div>`
       :`<div class="alert warn" style="margin-top:6px">ตอนนี้เคาน์เตอร์ OPD ปิด (${esc(opdHoursTxt())}) ออร์เดอร์ไปที่แลป IPD แล้วไป<b>รับที่แลป IPD</b></div>`)
+    :site==='vip'?(VIP_OPEN?`<div class="alert info" style="margin-top:6px">เคาน์เตอร์ VIP เปิดอยู่: ห้อง Hemato หาสไลด์แล้วส่งกระสวยไป VIP · แจ้งเตือนเมื่อสไลด์ถึง แล้วไป<b>รับที่เคาน์เตอร์ VIP</b></div>`
+      :`<div class="alert warn" style="margin-top:6px">ตอนนี้เคาน์เตอร์ VIP ปิด (${esc(vipHoursTxt())}) ออร์เดอร์ไปที่<b>คนตามสไลด์ VIP</b> แจ้งเตือนเมื่อพบสไลด์ แล้วไป<b>รับที่ VIP</b></div>`)
     :site==='ipd'?'<div class="small muted" style="margin-top:6px">ออร์เดอร์ขึ้นที่แลป IPD ทันที แจ้งเตือนเมื่อพร้อม แล้วไปรับที่แลป IPD</div>':''};
   app.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>{site=b.dataset.site;app.querySelectorAll('[data-site]').forEach(x=>x.setAttribute('aria-pressed',x===b));siteMsg();later()});
   refreshOpd().then(()=>{const o=app.querySelector('[data-site="opd"] small');if(o)o.textContent=OPD_OPEN?'ตอนนี้รับที่เคาน์เตอร์ OPD':'OPD ปิด · รับที่แลป IPD';siteMsg()});
@@ -1763,7 +1864,10 @@ function vIn(){
   showRule();
   sIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#q-ward').focus()}});
   const submit=async(force,b)=>{$('#err').innerHTML='';
-    if(!site){$('#err').innerHTML=errBox('เลือกว่าเป็น Slide IPD หรือ Slide OPD');app.querySelector('.site-pick').scrollIntoView({behavior:'smooth',block:'center'});return}
+    {const sv=sIn.value.trim(),se=sv?sampleErr(sv):'';if(se){$('#err').innerHTML=errBox(se+' (ถ้าไม่ทราบ เว้นว่างได้)');sIn.focus();return}}
+    {const iso=dateFromSample(sIn.value.trim()),dv=(getSpec('q')||'').slice(0,10);
+     if(iso&&dv&&dv!==iso&&dv!==isoPrev(iso)){$('#err').innerHTML=errBox(`วันที่ส่งตรวจ (${thDate(dv)}) ไม่ตรงกับ Sample No. (ทำสไลด์วันที่ ${thDate(iso)}) ต้องเป็นวันที่ ${thDate(iso)} หรือ ${thDate(isoPrev(iso))} ตรวจวันที่หรือ Sample No. อีกครั้ง`);$('#q-date').scrollIntoView({behavior:'smooth',block:'center'});return}}
+    if(!site){$('#err').innerHTML=errBox('เลือกว่าเป็น Slide IPD, Slide OPD หรือ Slide VIP');app.querySelector('.site-pick').scrollIntoView({behavior:'smooth',block:'center'});return}
     if(!$('#q-reason').value.trim()){$('#err').innerHTML=errBox('กรอกเหตุผลที่ตามสไลด์');$('#q-reason').focus();return}
     busy(b,true);
     try{const r=await run('apiCheckIn',store.get(TOKEN_KEY),data(force));
@@ -1919,7 +2023,7 @@ function vDone(){
     <div class="receipt"><dl class="kv"><dt>HN</dt><dd class="mono" style="font-weight:600">${esc(r.hn)}</dd><dt>Sample No.</dt><dd class="mono">${sampleTxt(r.sample)}</dd>
     ${r.specAt?`<dt>วันเวลาส่งตรวจ</dt><dd>${esc(r.specAt)}</dd>`:''}<dt>วอร์ด</dt><dd>${esc(r.ward)}</dd></dl></div>
     ${kind==='in'&&r.readyAt?`<div class="alert ok" style="width:100%;text-align:left">✅ สไลด์นี้พร้อมรับอยู่แล้ว ให้เจ้าหน้าที่รับสไลด์ไปรับที่แลปได้เลยครับ</div>`:''}
-    ${kind==='in'&&r.site?`<div class="alert ${r.pickup==='opd'?'info':'ok'}" style="width:100%;text-align:left"><b>Slide ${esc(SITE_TH[r.site])} · รับที่${esc(PICK_TH[r.pickup])}</b>\n${r.queue==='hema'?'ห้อง Hemato จะหาสไลด์แล้วส่งกระสวยไปเคาน์เตอร์ OPD':'ออร์เดอร์ขึ้นที่แลป IPD แล้ว'}</div>`:''}
+    ${kind==='in'&&r.site?`<div class="alert ${r.pickup==='ipd'?'ok':'info'}" style="width:100%;text-align:left"><b>Slide ${esc(SITE_TH[r.site])} · รับที่${esc(PICK_TH[r.pickup])}</b>\n${r.queue==='hema'?'ห้อง Hemato จะหาสไลด์แล้วส่งกระสวยไป'+esc(PICK_TH[r.pickup]):r.queue==='vip'?'ออร์เดอร์ไปที่คนตามสไลด์ VIP แล้ว':'ออร์เดอร์ขึ้นที่แลป IPD แล้ว'}</div>`:''}
     ${kind==='in'&&!r.readyAt?`<div class="alert info" style="width:100%;text-align:left">เมื่อสไลด์พร้อม หน้าแรกจะขึ้น "✅ พร้อมรับ"${notifOn()?' และเด้งแจ้งเตือนบนมือถือ':''} ครับ</div>`:''}
     ${r.id?`<div class="undo" id="undo" role="status"><span>บันทึกผิด? ยกเลิกได้ภายใน <b id="undo-n">10</b> วินาที</span><button id="undo-b">ยกเลิก</button><i class="bar"></i></div>`:''}
     <div class="next-row"><button class="btn btn-ghost" id="again">${T[1]}</button><button class="btn ${T[3]}" id="home">กลับหน้าแรก</button></div>
@@ -1940,8 +2044,8 @@ let pickDone=[];
 let pickAt=store.get('cbcPickAt')||'';
 function vPick(){
   app.innerHTML=`<div class="col"><section class="panel accent-blue">${backHead('สแกนรับสไลด์')}
-    <div class="field" style="margin:0"><span class="lab">รับที่</span><div class="site-pick" role="group">
-      <button type="button" data-at="ipd" aria-pressed="${pickAt==='ipd'}"><b>แลป IPD</b></button><button type="button" data-at="opd" aria-pressed="${pickAt==='opd'}"><b>เคาน์เตอร์ OPD</b></button></div></div>
+    <div class="field" style="margin:0"><span class="lab">รับที่</span><div class="site-pick three" role="group">
+      <button type="button" data-at="ipd" aria-pressed="${pickAt==='ipd'}"><b>แลป IPD</b></button><button type="button" data-at="opd" aria-pressed="${pickAt==='opd'}"><b>เคาน์เตอร์ OPD</b></button><button type="button" data-at="vip" aria-pressed="${pickAt==='vip'}"><b>เคาน์เตอร์ VIP</b></button></div></div>
     <button class="btn btn-blue btn-block hema-shot" id="pk-scan">${camIcon.replace('<svg ','<svg width="26" height="26" ')}สแกนบาร์โค้ดบนสไลด์</button>
     <form id="f" class="form" novalidate style="margin-top:8px">${scanField('p-sample','หรือพิมพ์ Sample No.')}
       <button class="btn btn-ghost btn-block" type="submit">ค้นหา</button></form>
@@ -1959,8 +2063,8 @@ function pickDoneHtml(){return pickDone.length?`<div class="mylist">${pickDone.m
 let pickSeq=0;
 async function pickFind(code){
   const box=$('#pk-res');if(!box)return;
-  if(!/^\d{10}$/.test(code)){box.innerHTML=errBox('Sample No. ต้องเป็นตัวเลข 10 หลัก');return}
-  if(!pickAt){box.innerHTML=errBox('เลือกก่อนว่ากำลังรับที่ แลป IPD หรือ เคาน์เตอร์ OPD');return}
+  {const se=sampleErr(code);if(se){box.innerHTML=errBox(se);return}}
+  if(!pickAt){box.innerHTML=errBox('เลือกก่อนว่ากำลังรับที่ แลป IPD, เคาน์เตอร์ OPD หรือเคาน์เตอร์ VIP');return}
   const my=++pickSeq;box.innerHTML='<div class="sk sk-row"></div><div class="sk sk-row"></div>';
   let d;try{d=await run('apiPickFind',store.get(TOKEN_KEY),code,pickAt)}catch(err){box.innerHTML=errBox(err.message);return}
   if(my!==pickSeq||!$('#pk-res'))return;
@@ -1976,7 +2080,7 @@ async function pickFind(code){
   h+=other.map(r=>`<div class="pk-c warn"><div class="pk-hn mono">HN ${esc(r.hn)} ${siteTag(r.site)}</div><div class="small">${esc(r.ward)}</div>
     <div class="small"><b>สไลด์นี้ต้องรับที่${esc(PICK_TH[r.pickup])}</b> ไม่ใช่ที่นี่ ถ้าอยู่ผิดที่ แจ้งเจ้าหน้าที่</div></div>`).join('');
   h+=wait.map(r=>`<div class="pk-c warn"><div class="pk-hn mono">HN ${esc(r.hn)} ${siteTag(r.site)}</div><div class="small">${esc(r.ward)}</div>
-    <div class="small">${r.state==='sent'?'<b>🚀 สไลด์อยู่ในกระสวย กำลังส่งไปเคาน์เตอร์ OPD</b> รอเคาน์เตอร์สแกนรับก่อน':'<b>แลปยังไม่ได้ยืนยันว่าพบสไลด์นี้</b> ให้เจ้าหน้าที่แลปกด "พบสไลด์" ในคิวงานก่อน แล้วสแกนใหม่'}</div></div>`).join('');
+    <div class="small">${r.state==='sent'?`<b>🚀 สไลด์อยู่ในกระสวย กำลังส่งไป${esc(PICK_TH[r.pickup]||'')}</b> รอเคาน์เตอร์สแกนรับก่อน`:r.queue==='vip'?'<b>คนตามสไลด์ VIP ยังไม่ได้ยืนยันว่าพบสไลด์นี้</b> รอยืนยันก่อน แล้วสแกนใหม่':'<b>แลปยังไม่ได้ยืนยันว่าพบสไลด์นี้</b> ให้เจ้าหน้าที่แลปกด "พบสไลด์" ในคิวงานก่อน แล้วสแกนใหม่'}</div></div>`).join('');
   h+=incOther.map(x=>`<div class="pk-c warn"><div class="pk-hn mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)} ${siteTag(x.site)} <span class="tag-inc">Include</span></div>
     <div class="small"><b>Slide include ${esc(SITE_TH[x.site])} ต้องรับที่${esc(PICK_TH[x.site])}</b></div></div>`).join('');
   h+=incHere.map(x=>x.site==='opd'&&!d.opdOpen?`<div class="pk-c warn"><div class="pk-hn mono">${esc(x.sample)} ${siteTag('opd')} <span class="tag-inc">Include</span></div><div class="small"><b>Slide include OPD รับได้เฉพาะเวลาที่เคาน์เตอร์ OPD เปิด</b></div></div>`
@@ -2154,7 +2258,7 @@ function qCard(r,kind){const m=mins(r.reqTs),late=kind==='wait'&&m>=30;
     <div class="small">Sample: <span class="mono">${r.sample?esc(r.sample):'<span class="muted">ไม่ระบุ (สแกนจากสไลด์ตอนพบ)</span>'}</span></div>
     ${r.reason?`<div class="small q-why">เหตุผล: ${esc(r.reason)}</div>`:''}
     <div class="small muted">สั่งโดย ${esc(r.reqName)} · ${esc(String(r.reqAt).slice(-5))} น.</div>
-    ${kind==='ready'?`<div class="small muted">ยืนยันโดย ${esc(r.readyBy)}</div>`:''}${kind==='sent'?`<div class="small muted">ส่งโดย ${esc(r.sentBy)} · รอเคาน์เตอร์ OPD สแกนรับ</div>`:''}${kind==='nf'?`<div class="small nf-why">${esc(r.nfReason)} · ${esc(r.nfBy)}</div>`:''}
+    ${kind==='ready'?`<div class="small muted">ยืนยันโดย ${esc(r.readyBy)}</div>`:''}${kind==='sent'?`<div class="small muted">ส่งโดย ${esc(r.sentBy)} · รอ${esc(PICK_TH[r.pickup]||'เคาน์เตอร์')} สแกนรับ</div>`:''}${kind==='nf'?`<div class="small nf-why">${esc(r.nfReason)} · ${esc(r.nfBy)}</div>`:''}
     <div class="qa">${kind==='wait'?`<button class="btn btn-teal" data-qf="${r.row}">${r.queue==='hema'?'พบสไลด์ · ส่ง':'พบสไลด์ · สแกน'}</button><button class="btn btn-ghost" data-qn="${r.row}">หาไม่เจอ</button>`
       :`<button class="btn btn-ghost" data-qb="${r.row}">ย้อนเป็นรอหา</button>`}</div></div>`}
 function drawQueue(){const box=$('#q-body');if(!box)return;
@@ -2162,10 +2266,11 @@ function drawQueue(){const box=$('#q-body');if(!box)return;
   const d=qData,sec=(t,n,cls,html,empty)=>`<div class="section-h"><h3>${t} <span class="qbadge ${cls}">${n}</span></h3></div><div class="qgrid">${n?html:`<div class="small muted" style="padding:8px 2px">${empty}</div>`}</div>`;
   const wl=d.wait.filter(r=>r.queue!=='hema'),wh=d.wait.filter(r=>r.queue==='hema'),mine=d.wait;
   box.innerHTML=`<div class="qcol qmain">${sec('🔔 รอหาสไลด์ · รับที่แลป IPD',wl.length,'',wl.map(r=>qCard(r,'wait')).join(''),'ไม่มีออร์เดอร์ค้าง 👍')}
-      ${sec('🚀 รอหาสไลด์ · Slide OPD ส่งกระสวย',wh.length,'',wh.map(r=>qCard(r,'wait')).join(''),'ไม่มี')}</div>
+      ${sec('🚀 รอหาสไลด์ · Slide OPD / VIP ส่งกระสวย',wh.length,'',wh.map(r=>qCard(r,'wait')).join(''),'ไม่มี')}
+      ${d.vipQueue?`<div class="small muted">คิวคนตามสไลด์ VIP (นอกเวลาเคาน์เตอร์ VIP) ${d.vipQueue} รายการ · ไม่ใช่งานของแลป</div>`:''}</div>
     <div class="qcol">${sec('✅ พร้อมรับที่แลป IPD',d.ready.length,'ok',d.ready.map(r=>qCard(r,'ready')).join(''),'–')}
-      ${sec('🚀 ส่งกระสวยไป OPD แล้ว (ยังไม่ถึง)',d.sent.length,'',d.sent.map(r=>qCard(r,'sent')).join(''),'–')}
-      ${d.readyOpd?`<div class="small muted">ถึงเคาน์เตอร์ OPD แล้ว รอมารับ ${d.readyOpd} รายการ</div>`:''}</div>
+      ${sec('🚀 ส่งกระสวยแล้ว (ยังไม่ถึงเคาน์เตอร์)',d.sent.length,'',d.sent.map(r=>qCard(r,'sent')).join(''),'–')}
+      ${d.readyOpd?`<div class="small muted">ถึงเคาน์เตอร์ OPD แล้ว รอมารับ ${d.readyOpd} รายการ</div>`:''}${d.readyVip?`<div class="small muted">พร้อมรับที่ VIP รอมารับ ${d.readyVip} รายการ</div>`:''}</div>
     <div class="qcol">${sec('🧪 Include พร้อมรับ',d.inc.length,'inc',d.inc.map(x=>`<div class="qc inc"><div class="qh"><b class="mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)}</b><span class="pill st-inc">Include</span></div><div class="small mono">${x.hn?esc(x.sample)+' · ':''}ส่งตรวจ ${esc(x.specDate||'–')}</div><div class="small muted">สแกน ${esc(x.readyAt)}${x.readyBy?' · '+esc(x.readyBy):''}</div></div>`).join(''),'–')}
     ${(()=>{const nf=d.nf;return nf.length?sec('❌ หาไม่เจอ (24 ชม.)',nf.length,'bad',nf.map(r=>qCard(r,'nf')).join(''),''):''})()}</div>`;
   box.querySelectorAll('[data-qf]').forEach(b=>b.onclick=()=>{if(needBy())qFound(d.wait.find(r=>String(r.row)===b.dataset.qf))});
@@ -2174,29 +2279,33 @@ function drawQueue(){const box=$('#q-body');if(!box)return;
   box.querySelectorAll('[data-qb]').forEach(b=>b.onclick=async()=>{if(!needBy())return;b.disabled=true;
     try{await run('apiLabBack',labPin,+b.dataset.qb,{by:labBy()});toast('ย้อนเป็นรอหาแล้ว');loadQueue()}catch(err){b.disabled=false;toast(err.message)}});
 }
+const ctrOk=r=>!qData||(r.site==='vip'?qData.vipOpen:qData.opdOpen);
 function qFound(r){if(!r)return;
   const sh=openSheet(`<div class="eyebrow">พบสไลด์ · ${esc(r.ward)}</div><h2 class="mono">HN ${esc(r.hn)}</h2>
     <form id="qf" class="form" novalidate>${scanField('qf-s','Sample No. บนสไลด์ (สแกนบาร์โค้ด)')}
     ${r.sample?`<div class="small muted" style="margin-top:-6px">ออร์เดอร์ระบุ Sample No. <b class="mono">${esc(r.sample)}</b> ต้องตรงกัน</div>`:''}
     <label class="confirm-paper" id="qf-box"><input type="checkbox" id="qf-ok"><span>ตรวจแล้ว <b>HN บนสไลด์ = ${esc(r.hn)}</b></span></label>
-    <div id="qf-err"></div>${r.queue==='hema'?`<button class="btn btn-teal btn-block" type="submit" data-mode="tube" ${qData&&!qData.opdOpen?'aria-disabled="true"':''}>🚀 ส่งกระสวยไปเคาน์เตอร์ OPD</button>
-      ${qData&&!qData.opdOpen?'<div class="small nf-why">เคาน์เตอร์ OPD ปิดแล้ว ใช้ปุ่มด้านล่างแทน</div>':''}
+    <div id="qf-err"></div>${r.queue==='hema'?`<button class="btn btn-teal btn-block" type="submit" data-mode="tube" ${!ctrOk(r)?'aria-disabled="true"':''}>🚀 ส่งกระสวยไป${esc(PICK_TH[r.site])}</button>
+      ${!ctrOk(r)?`<div class="small nf-why">${esc(PICK_TH[r.site])} ปิดแล้ว ใช้ปุ่มด้านล่างแทน</div>`:''}
+      ${r.site==='vip'?'<button class="btn btn-ghost btn-block" type="button" id="qf-vip">ส่งต่อคนตามสไลด์ VIP (นอกเวลา)</button>':''}
       <button class="btn btn-ghost btn-block" type="button" id="qf-ipd">ให้มารับที่แลป IPD แทน</button>`
       :`<button class="btn btn-teal btn-block" type="submit">ยืนยันพบสไลด์ · แจ้งวอร์ดว่าพร้อมรับ</button>`}</form>
     <button class="btn btn-soft btn-block" data-close>ยกเลิก</button>`);
   const el=sh.el;bindScan('qf-s');setTimeout(()=>{const c=el.querySelector('#qf-s-cam');if(c)c.click()},150);
   const go=async(force,b,mode)=>{const er=el.querySelector('#qf-err'),x=el.querySelector('#qf-s').value.trim();er.innerHTML='';mode=mode||(r.queue==='hema'?'tube':'ready');
-    if(mode==='tube'&&qData&&!qData.opdOpen)return er.innerHTML=errBox('เคาน์เตอร์ OPD ปิดแล้ว กด "ให้มารับที่แลป IPD แทน"');
-    if(!/^\d{10}$/.test(x))return er.innerHTML=errBox('สแกนหรือพิมพ์ Sample No. 10 หลักจากสไลด์');
+    if(mode==='tube'&&!ctrOk(r))return er.innerHTML=errBox(r.site==='vip'?'เคาน์เตอร์ VIP ปิดแล้ว กด "ส่งต่อคนตามสไลด์ VIP"':'เคาน์เตอร์ OPD ปิดแล้ว กด "ให้มารับที่แลป IPD แทน"');
+    if(mode==='tovip'){busy(b,true,'กำลังส่งต่อ…');try{await run('apiLabReady',labPin,r.row,{sample:x,by:labBy(),mode});sh.close();toast(`HN ${r.hn} ส่งต่อคนตามสไลด์ VIP แล้ว`);loadQueue()}catch(err){busy(b,false);er.innerHTML=errBox(err.message)}return}
+    {const se=sampleErr(x);if(se)return er.innerHTML=errBox(se)}
     if(!el.querySelector('#qf-ok').checked){el.querySelector('#qf-box').classList.add('need');return er.innerHTML=errBox('ตรวจ HN บนสไลด์ แล้วติ๊กยืนยันก่อน')}
     busy(b,true,'กำลังบันทึก…');
     try{const res=await run('apiLabReady',labPin,r.row,{sample:x,by:labBy(),force:!!force,mode});
       if(res.warn){busy(b,false);er.innerHTML=`<div class="alert warn">${esc(res.warn)}</div><button type="button" class="btn btn-ghost btn-block" id="qf-force">ตรวจแล้ว ถูกต้อง ยืนยันต่อ</button>`;
         el.querySelector('#qf-force').onclick=e=>go(true,e.currentTarget,mode);return}
-      sh.close();flushPush();toast(mode==='tube'?`HN ${r.hn} ส่งกระสวยแล้ว 🚀 แจ้งวอร์ดเมื่อถึงเคาน์เตอร์ OPD`:`HN ${r.hn} พร้อมรับที่แลป IPD ✅ แจ้งวอร์ดแล้ว`);loadQueue()}
+      sh.close();flushPush();toast(mode==='tube'?`HN ${r.hn} ส่งกระสวยแล้ว 🚀 แจ้งวอร์ดเมื่อถึง${PICK_TH[r.site]}`:`HN ${r.hn} พร้อมรับที่แลป IPD ✅ แจ้งวอร์ดแล้ว`);loadQueue()}
     catch(err){busy(b,false);er.innerHTML=errBox(err.message)}};
   el.querySelector('#qf').onsubmit=e=>{e.preventDefault();go(false,e.target.querySelector('button[type=submit]'))};
   const qi=el.querySelector('#qf-ipd');if(qi)qi.onclick=e=>go(false,e.currentTarget,'ready');
+  const qv=el.querySelector('#qf-vip');if(qv)qv.onclick=e=>go(false,e.currentTarget,'tovip');
 }
 function qNotFound(r){if(!r)return;
   const R=['ไม่พบสไลด์ในตะกร้า','ไม่ได้ทำสไลด์ไว้','เกินระยะเก็บสไลด์','ข้อมูลไม่ตรงกับสิ่งส่งตรวจ'];
@@ -2368,7 +2477,7 @@ async function wardDo(act,name,nw,btn){
   try{const d=await run('apiAdminWardSave',adminPin,act,name,nw||'');wdData=d.wards;setWardsFrom(wdData);statCache={};renderWards();return d}
   catch(err){if(btn)btn.disabled=false;toast(err.message);throw err}}
 function renderWards(){
-  const head=`${labTabs()}<div class="toolbar"><button class="btn btn-ghost" id="wd-re">รีเฟรช</button><button class="btn btn-ghost" id="wd-opd">🕒 เวลาเคาน์เตอร์ OPD / วันหยุด</button>
+  const head=`${labTabs()}<div class="toolbar"><button class="btn btn-ghost" id="wd-re">รีเฟรช</button><button class="btn btn-ghost" id="wd-opd">🕒 เวลาเคาน์เตอร์ OPD / VIP</button>
     <span class="small muted">วอร์ดที่เปิดใช้จะแสดงให้เลือกตอนสั่งตาม Slide ตามลำดับนี้</span></div>`;
   if(!wdData){app.innerHTML=`<div class="wide" aria-busy="true">${head}<div class="sk sk-chart"></div></div>`;return bindWd()}
   if(wdData.__err){app.innerHTML=`<div class="wide">${head}${errBox(wdData.__err)}</div>`;return bindWd()}
@@ -2398,9 +2507,12 @@ function renderWards(){
 }
 function bindWd(){bindTabs();const r=$('#wd-re');if(r)r.onclick=loadWards;const o=$('#wd-opd');if(o)o.onclick=opdHoursSheet}
 async function opdHoursSheet(){let d;try{d=await run('apiAdminOpd',adminPin,null)}catch(err){return toast(err.message)}
-  const sh=openSheet(`<div class="eyebrow">ผู้ดูแล</div><h2>เวลาเปิดเคาน์เตอร์ OPD</h2><p class="small muted" style="margin:0">ในเวลาเปิด Slide OPD ไปห้อง Hemato → ส่งกระสวย → รับที่เคาน์เตอร์ OPD · นอกเวลาไปแลป IPD</p>
-    <div class="row2"><div class="field"><label>จันทร์–ศุกร์ เปิด</label><input class="input mono" id="oh-w0" type="time" value="${esc(d.hours.wd[0])}"></div><div class="field"><label>ปิด</label><input class="input mono" id="oh-w1" type="time" value="${esc(d.hours.wd[1])}"></div></div>
-    <div class="row2"><div class="field"><label>เสาร์–อาทิตย์ / วันหยุด เปิด</label><input class="input mono" id="oh-h0" type="time" value="${esc(d.hours.hd[0])}"></div><div class="field"><label>ปิด</label><input class="input mono" id="oh-h1" type="time" value="${esc(d.hours.hd[1])}"></div></div>
+  const blk=(k,h,t)=>`<h3 style="margin:8px 0 0">${t}</h3>
+    <div class="row2"><div class="field"><label>จันทร์–ศุกร์ เปิด</label><input class="input mono" id="${k}-w0" type="time" value="${esc(h.wd[0])}"></div><div class="field"><label>ปิด</label><input class="input mono" id="${k}-w1" type="time" value="${esc(h.wd[1])}"></div></div>
+    <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="${k}-hx" ${h.hd&&h.hd.length?'':'checked'}> เสาร์–อาทิตย์ / วันหยุด ไม่เปิด</label>
+    <div class="row2" id="${k}-hrow"><div class="field"><label>เสาร์–อาทิตย์ / วันหยุด เปิด</label><input class="input mono" id="${k}-h0" type="time" value="${esc(h.hd&&h.hd.length?h.hd[0]:'08:00')}"></div><div class="field"><label>ปิด</label><input class="input mono" id="${k}-h1" type="time" value="${esc(h.hd&&h.hd.length?h.hd[1]:'12:00')}"></div></div>`;
+  const sh=openSheet(`<div class="eyebrow">ผู้ดูแล</div><h2>เวลาเปิดเคาน์เตอร์ OPD / VIP</h2><p class="small muted" style="margin:0">ในเวลาเปิด ออร์เดอร์ไปห้อง Hemato → ส่งกระสวย → รับที่เคาน์เตอร์ · นอกเวลา Slide OPD ไปแลป IPD, Slide VIP ไปคนตามสไลด์ VIP</p>
+    ${blk('oh',d.hours,'เคาน์เตอร์ OPD')}${blk('vh',d.vipHours,'เคาน์เตอร์ VIP')}
     <button class="btn btn-teal btn-block" id="oh-save">บันทึกเวลา</button>
     <h3 style="margin:8px 0 0">วันหยุดนักขัตฤกษ์ (ใช้เวลาวันหยุด)</h3><div id="oh-list"></div>
     <div class="row2"><div class="field"><label>วันที่</label><input class="input" id="oh-d" type="date"></div><div class="field"><label>ชื่อวันหยุด</label><input class="input" id="oh-n" maxlength="80"></div></div>
@@ -2408,9 +2520,11 @@ async function opdHoursSheet(){let d;try{d=await run('apiAdminOpd',adminPin,null
     <button class="btn btn-soft btn-block" data-close>ปิด</button>`);
   const el=sh.el,draw=x=>{d=x;el.querySelector('#oh-list').innerHTML=x.holidays.length?`<div class="mylist">${x.holidays.map(h=>`<div class="it"><div>${esc(thDate(h.d))} ${esc(h.note)}</div><button class="linkbtn" data-hd="${esc(h.d)}">ลบ</button></div>`).join('')}</div>`:'<div class="small muted">ยังไม่มี</div>';
     el.querySelectorAll('[data-hd]').forEach(b=>b.onclick=()=>call({delHoliday:b.dataset.hd}))};
-  const call=async p=>{el.querySelector('#oh-err').innerHTML='';try{const x=await run('apiAdminOpd',adminPin,p);draw(x);OPD_HOURS=x.hours;OPD_OPEN=x.open;toast('บันทึกแล้ว')}catch(err){el.querySelector('#oh-err').innerHTML=errBox(err.message)}};
+  const call=async p=>{el.querySelector('#oh-err').innerHTML='';try{const x=await run('apiAdminOpd',adminPin,p);draw(x);OPD_HOURS=x.hours;OPD_OPEN=x.open;VIP_HOURS=x.vipHours;VIP_OPEN=x.vipOpen;toast('บันทึกแล้ว')}catch(err){el.querySelector('#oh-err').innerHTML=errBox(err.message)}};
   draw(d);
-  el.querySelector('#oh-save').onclick=()=>call({hours:{wd:[el.querySelector('#oh-w0').value,el.querySelector('#oh-w1').value],hd:[el.querySelector('#oh-h0').value,el.querySelector('#oh-h1').value]}});
+  ['oh','vh'].forEach(k=>{const c=el.querySelector('#'+k+'-hx'),row=el.querySelector('#'+k+'-hrow'),f=()=>{row.hidden=c.checked};c.onchange=f;f()});
+  const val=k=>({wd:[el.querySelector('#'+k+'-w0').value,el.querySelector('#'+k+'-w1').value],hd:el.querySelector('#'+k+'-hx').checked?null:[el.querySelector('#'+k+'-h0').value,el.querySelector('#'+k+'-h1').value]});
+  el.querySelector('#oh-save').onclick=()=>call({hours:val('oh'),vipHours:val('vh')});
   el.querySelector('#oh-add').onclick=()=>{const v=el.querySelector('#oh-d').value;if(!v)return el.querySelector('#oh-err').innerHTML=errBox('เลือกวันที่');call({addHoliday:v,note:el.querySelector('#oh-n').value})};
 }
 function renameWard(w){
@@ -2497,7 +2611,7 @@ const labTabs=()=>`<div class="lab-top"><div class="ltabs" role="tablist" aria-l
   <button role="tab" data-tab="audit" aria-selected="${labTab==='audit'}">${icHist}ประวัติการใช้งาน</button>
   <button role="tab" data-tab="backup" aria-selected="${labTab==='backup'}">${icArchive}สำรองข้อมูล</button></div>
   <span class="lab-prof" title="โปรไฟล์กลาง">${labWho()==='hemato'?'🔬':'🧪'} ${profName()}</span>
-  <button class="btn btn-soft lab-lock" id="lab-maint" type="button" aria-label="สถานะแอป">${MAINT?'🚧':'✅'}<span>${MAINT?'ปิดอยู่':'เปิดอยู่'}</span></button>
+  <button class="btn btn-soft lab-lock" id="lab-maint" type="button" aria-label="สถานะแอป">${APPMODE==='on'?'🚧':APPMODE==='paper'?'📝':'✅'}<span>${APPMODE==='on'?'ปิดอยู่':APPMODE==='paper'?'ใช้กระดาษ':'เปิดอยู่'}</span></button>
   <button class="btn btn-soft lab-lock" id="lab-fest" type="button" aria-label="เลือกธีมเทศกาล">🎨<span>ธีม</span></button>
   <button class="btn btn-soft lab-lock" id="lab-lock" type="button" aria-label="ออกจากระบบ">${icLock}<span>${isLabDev()?'ออกจากระบบ':'ล็อก'}</span></button></div>`;
 function bindTabs(){const lk=$('#lab-lock');if(lk)lk.onclick=()=>lockLab();const lf=$('#lab-fest');if(lf)lf.onclick=festSheet;const lm=$('#lab-maint');if(lm)lm.onclick=maintSheet;const sel=app.querySelector('.ltabs [aria-selected="true"]');if(sel)try{sel.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(labTab===b.dataset.tab)return;labTab=b.dataset.tab;if(!ADMIN_TABS.includes(labTab))adminPin='';labTab==='stats'?loadStats():labTab==='staff'?loadStaff():labTab==='backup'?loadBackups():labTab==='wards'?loadWards():renderLab()})}
@@ -2537,10 +2651,78 @@ function vbars(el,cols,o){
 }
 function hbars(rows,max){return `<div class="hbars">${rows.map(r=>`<div class="hrow" data-tip="${esc(r.tip)}"><span class="nm">${esc(r.name)}</span>
   <span class="htrack">${r.parts.filter(p=>p.v>0).map(p=>`<i style="width:${(p.v/max*100).toFixed(1)}%;background:${p.c}"></i>`).join('')}</span><b>${r.right}</b></div>`).join('')}</div>`}
+function kpiSheet(){
+  const t=new Date(),ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+  const first=new Date(t.getFullYear(),t.getMonth(),1),pf=new Date(t.getFullYear(),t.getMonth()-1,1),pl=new Date(t.getFullYear(),t.getMonth(),0);
+  const sh=openSheet(`<div class="eyebrow">รายงานสำหรับผู้บริหาร</div><h2>รายงาน KPI</h2>
+    <div class="rng" role="group" aria-label="ช่วงที่ใช้บ่อย"><button type="button" data-r="m">เดือนนี้</button><button type="button" data-r="pm">เดือนก่อน</button><button type="button" data-r="30">30 วัน</button></div>
+    <div class="field"><label for="kp-f">ตั้งแต่วันที่</label><input class="input" type="date" id="kp-f" value="${ymd(first)}"></div>
+    <div class="field"><label for="kp-t">ถึงวันที่</label><input class="input" type="date" id="kp-t" value="${ymd(t)}"></div>
+    <div id="kp-err"></div>
+    <button class="btn btn-block" id="kp-go">สร้างรายงาน</button>
+    <p class="small muted" style="margin:0">รายงานไม่มี HN หรือชื่อผู้ป่วย · กด "พิมพ์ / บันทึก PDF" ในหน้ารายงาน แล้วเลือก "บันทึกเป็น PDF"</p>
+    <button class="btn btn-soft btn-block" data-close>ปิด</button>`);
+  const F=sh.el.querySelector('#kp-f'),T=sh.el.querySelector('#kp-t');
+  sh.el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=b.dataset.r;if(r==='m'){F.value=ymd(first);T.value=ymd(t)}else if(r==='pm'){F.value=ymd(pf);T.value=ymd(pl)}else{F.value=ymd(new Date(t-29*864e5));T.value=ymd(t)}});
+  sh.el.querySelector('#kp-go').onclick=async e=>{const b=e.currentTarget;
+    const w=window.open('','_blank');if(w)w.document.write('<p style="font-family:sans-serif;padding:24px">กำลังสร้างรายงาน…</p>');
+    busy(b,true,'กำลังสร้าง…');
+    try{const d=await run('apiLabKpi',labPin,F.value,T.value);busy(b,false);
+      const html=kpiHtml(d);if(w){w.document.open();w.document.write(html);w.document.close()}else{const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));location.href=u}}
+    catch(err){busy(b,false);if(w)w.close();sh.el.querySelector('#kp-err').innerHTML=errBox(err.message)}};
+}
+function kpiHtml(d){
+  const n=x=>x==null?'–':Number(x).toLocaleString('th-TH'),m=x=>x==null?'–':(Math.round(x*10)/10).toLocaleString('th-TH'),pc=(a,b)=>b?(Math.round(a/b*1000)/10)+'%':'–';
+  const th=s=>{const [y,mo,dd]=String(s).split('-');return `${+dd} ${['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'].at(+mo-1)} ${+y+543}`};
+  const st={};(d.stages||[]).forEach(x=>st[x.key]=x);
+  const SN={find:'สั่ง → แลปพบสไลด์ / ส่งกระสวย',tube:'ส่งกระสวย → ถึงเคาน์เตอร์ OPD',wait:'พร้อมรับ → เจ้าหน้าที่รับสไลด์',total:'รวม: สั่ง → รับสไลด์'};
+  const bar=(v,max,c)=>`<div class="b"><i style="width:${max?Math.max(2,v/max*100):0}%;background:${c}"></i></div>`;
+  const hmax=Math.max(1,...d.hours.map(h=>h.n)),wmax=Math.max(1,...d.wards.map(w=>w.n)),dmax=Math.max(1,...d.days.map(x=>x.n));
+  const W=680,H=150,dl=d.days.length,bw=dl?Math.min(28,Math.max(2,(W-40)/dl-2)):0;
+  const dayChart=dl?`<svg viewBox="0 0 ${W} ${H+24}" width="100%" role="img" aria-label="จำนวนต่อวัน">${d.days.map((x,i)=>{const h=x.n/dmax*H,xx=30+i*((W-40)/dl);return `<rect x="${xx}" y="${H-h}" width="${bw}" height="${h}" fill="#009688"/>${x.nf?`<rect x="${xx}" y="${H-x.nf/dmax*H}" width="${bw}" height="${x.nf/dmax*H}" fill="#c0392b"/>`:''}`}).join('')}
+    <line x1="28" x2="${W}" y1="${H}" y2="${H}" stroke="#999"/><text x="24" y="10" font-size="10" text-anchor="end" fill="#666">${dmax}</text>
+    <text x="30" y="${H+16}" font-size="10" fill="#666">${th(d.days[0].d)}</text><text x="${W}" y="${H+16}" font-size="10" text-anchor="end" fill="#666">${th(d.days.at(-1).d)}</text></svg>`:'<p class="muted">ไม่มีข้อมูล</p>';
+  return `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>รายงาน KPI ตาม Slide CBC ${th(d.from)} – ${th(d.to)}</title>
+<style>body{font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;color:#1d2a2a;max-width:800px;margin:0 auto;padding:24px;font-size:14px;line-height:1.5}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:22px 0 8px;border-bottom:2px solid #009688;padding-bottom:4px}.muted{color:#667}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.k div{border:1px solid #d5e3e1;border-radius:8px;padding:8px 10px}.k b{display:block;font-size:22px}.k span{font-size:12px;color:#556}
+table{width:100%;border-collapse:collapse}td,th{padding:5px 6px;border-bottom:1px solid #e3eceb;text-align:left;font-size:13px}th{background:#eef6f5}td.r,th.r{text-align:right}
+.b{background:#eef2f2;height:10px;border-radius:5px;overflow:hidden;min-width:80px}.b i{display:block;height:100%}
+.hrs{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:end;height:90px}.hrs div{background:#009688;border-radius:2px 2px 0 0}.hl{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;font-size:9px;color:#667;text-align:center}
+.tools{display:flex;gap:8px;margin-bottom:16px}.tools button{font:inherit;padding:8px 16px;border-radius:8px;border:0;background:#009688;color:#fff;cursor:pointer}.tools button.s{background:#e0eceb;color:#1d2a2a}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px;text-align:center}.sign div{border-top:1px dotted #888;padding-top:6px}
+@media print{.tools{display:none}body{padding:0}h2{break-after:avoid}table,.k{break-inside:avoid}}@page{size:A4;margin:14mm}</style></head><body>
+<div class="tools"><button onclick="print()">🖨️ พิมพ์ / บันทึก PDF</button><button class="s" onclick="close()">ปิด</button></div>
+<h1>รายงานผลการดำเนินงาน ระบบตาม Slide CBC</h1>
+<div class="muted">ห้องปฏิบัติการเทคนิคการแพทย์ โรงพยาบาลธรรมศาสตร์ · ช่วง ${th(d.from)} – ${th(d.to)} · ออกรายงาน ${esc(d.generated)} น.</div>
+<h2>สรุปภาพรวม</h2>
+<div class="k"><div><span>สั่งตามสไลด์</span><b>${n(d.total)}</b><span>IPD ${n(d.ipd)} · OPD ${n(d.opd)} · VIP ${n(d.vip||0)}</span></div>
+<div><span>รับสไลด์แล้ว</span><b>${pc(d.picked,d.total)}</b><span>${n(d.picked)} รายการ</span></div>
+<div><span>หาสไลด์ไม่เจอ</span><b>${pc(d.nf,d.total)}</b><span>${n(d.nf)} รายการ</span></div>
+<div><span>เวลารวมกลาง (มัธยฐาน)</span><b>${m(st.total&&st.total.med)}<small style="font-size:12px"> นาที</small></b><span>90% เสร็จภายใน ${m(st.total&&st.total.p90)} นาที</span></div></div>
+<p class="muted" style="margin:8px 0 0">ค้างอยู่ ${n(d.open)} · ส่งกระสวย ${n(d.tube)} · กดรับงานโดยเจ้าหน้าที่ ${n(d.claimed)} · สแกน Slide include ${n(d.include)} สไลด์ · ใช้กระดาษ 0 แผ่นสำหรับรายการในระบบ</p>
+<h2>เวลาแต่ละช่วง (นาที)</h2>
+<table><tr><th>ช่วง</th><th class="r">จำนวน</th><th class="r">มัธยฐาน</th><th class="r">90% ภายใน</th><th class="r">เฉลี่ย</th></tr>
+${['find','tube','wait','total'].map(k=>{const x=st[k]||{};return `<tr${k==='total'?' style="font-weight:600"':''}><td>${SN[k]}</td><td class="r">${n(x.n)}</td><td class="r">${m(x.med)}</td><td class="r">${m(x.p90)}</td><td class="r">${m(x.avg)}</td></tr>`}).join('')}</table>
+<p class="muted" style="margin:6px 0 0">มัธยฐาน = ครึ่งหนึ่งของรายการเสร็จเร็วกว่านี้ · ไม่นับรายการที่ยกเลิก</p>
+<h2>แยก IPD / OPD / VIP</h2>
+<table><tr><th>ประเภท</th><th class="r">จำนวน</th><th class="r">เวลารวมกลาง (นาที)</th></tr>${d.bySite.map(x=>`<tr><td>Slide ${x.site.toUpperCase()}</td><td class="r">${n(x.n)}</td><td class="r">${m(x.med)}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">ไม่มีข้อมูล</td></tr>'}</table>
+<h2>จำนวนต่อวัน <span class="muted" style="font-weight:400;font-size:12px">■ เขียว = ทั้งหมด · ■ แดง = หาไม่เจอ</span></h2>${dayChart}
+<h2>ช่วงเวลาที่สั่งมากที่สุด (ตามชั่วโมง)</h2>
+<div class="hrs">${d.hours.map(h=>`<div style="height:${h.n/hmax*100}%" title="${h.h}:00 · ${h.n}"></div>`).join('')}</div>
+<div class="hl">${d.hours.map(h=>`<span>${h.h}</span>`).join('')}</div>
+<h2>วอร์ดที่สั่งมากที่สุด (สูงสุด 15 วอร์ด)</h2>
+<table><tr><th>วอร์ด</th><th class="r">จำนวน</th><th></th><th class="r">หาไม่เจอ</th><th class="r">เวลารวมกลาง (นาที)</th></tr>
+${d.wards.map(w=>`<tr><td>${esc(w.ward)}</td><td class="r">${n(w.n)}</td><td>${bar(w.n,wmax,'#009688')}</td><td class="r">${n(w.nf)}</td><td class="r">${m(w.med)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">ไม่มีข้อมูล</td></tr>'}</table>
+<h2>สาเหตุที่หาสไลด์ไม่เจอ</h2>
+<table><tr><th>สาเหตุ</th><th class="r">จำนวน</th></tr>${d.nfReasons.map(x=>`<tr><td>${esc(x.why||'ไม่ระบุ')}</td><td class="r">${n(x.n)}</td></tr>`).join('')||'<tr><td colspan="2" class="muted">ไม่มี</td></tr>'}</table>
+<div class="sign"><div>ผู้จัดทำรายงาน</div><div>ผู้ตรวจสอบ / หัวหน้างาน</div></div>
+</body></html>`;
+}
 function renderStats(){
   const d=statData;
   const head=`${labTabs()}<div class="toolbar"><div class="rng" role="group" aria-label="ช่วงเวลา">${[7,30,90].map(n=>`<button data-d="${n}" aria-pressed="${statDays===n}">${n} วัน</button>`).join('')}</div>
-    <button class="btn btn-ghost" id="st-refresh">รีเฟรช</button>${d&&!d.__err?`<span class="small muted">${dLong(d.from)} – ${dLong(d.to)} · อัปเดต ${esc(d.updated.slice(-5))} น.</span>`:''}</div>`;
+    <button class="btn btn-ghost" id="st-refresh">รีเฟรช</button><button class="btn btn-soft" id="st-kpi">📄 รายงาน KPI (PDF)</button>${d&&!d.__err?`<span class="small muted">${dLong(d.from)} – ${dLong(d.to)} · อัปเดต ${esc(d.updated.slice(-5))} น.</span>`:''}</div>`;
   if(!d){app.innerHTML=`<div class="wide" aria-busy="true">${head}<div class="kpis">${'<div class="sk sk-kpi"></div>'.repeat(4)}</div><div class="sk sk-chart"></div><div class="charts"><div class="sk sk-chart"></div><div class="sk sk-chart"></div></div></div>`;return bindStats()}
   if(d.__err){app.innerHTML=`<div class="wide">${head}${errBox(d.__err)}</div>`;return bindStats()}
   const k=d.kpi,C1='var(--c-req)',C2='var(--c-inc)';
@@ -2575,7 +2757,7 @@ function renderStats(){
   vbars($('#pl-hour'),d.hourly.map((v,h)=>({label:String(h).padStart(2,'0')+'น.',tip:`${String(h).padStart(2,'0')}.00–${String(h).padStart(2,'0')}.59 น.\nสั่งตาม ${nf(v)} ใบ`,parts:[{v,c:C1}]})),
     {every:3,narrowEvery:2,peak:true,aria:'จำนวนส่งใบตามแยกตามชั่วโมง',h:190});
 }
-function bindStats(){
+function bindStats(){const kb=$('#st-kpi');if(kb)kb.onclick=kpiSheet;
   bindTabs();
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{statDays=Number(b.dataset.d);loadStats()});
   const r=$('#st-refresh');if(r)r.onclick=()=>loadStats(true);
@@ -2667,7 +2849,7 @@ function openMenu(){
     </div>
     ${ME?`<button class="btn btn-block logout-btn" id="m-logout">${icOut}ออกจากระบบ (Log out)</button>`:''}
     ${isLabDev()?`<button class="btn btn-block logout-btn" id="m-lablogout">${icOut}ออกจากโปรไฟล์ ${profName()}</button>`:''}
-    ${isOpdDev()?`<button class="btn btn-block logout-btn" id="m-opdlogout">${icOut}ออกจากโปรไฟล์ OPD</button>`:''}
+    ${isOpdDev()?`<button class="btn btn-block logout-btn" id="m-opdlogout">${icOut}ออกจากโปรไฟล์ ${ctrNm()}</button>`:''}
     <button class="btn btn-soft btn-block" data-close>ปิด</button>`);
   const el=sh.el;
   el.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>setFS(b.dataset.fs));
@@ -2786,7 +2968,7 @@ function drawHemaSess(){const b=$('#h-sess');if(!b)return;b.innerHTML=hemaSessHt
 let hemaBusy=Promise.resolve(),hemaLT=null;
 function hemaOne(code){ // บันทึกทีละแผ่น (เรียงคิว ไม่ยิงซ้อน)
   const job=hemaBusy.then(async()=>{const t=new Date(),time=p2(t.getHours())+':'+p2(t.getMinutes())+':'+p2(t.getSeconds());
-    if(!/^\d{10}$/.test(code)){const it={sample:code,ok:false,msg:'ไม่ใช่ Sample No. 10 หลัก',time};hemaSess.unshift(it);drawHemaSess();return it}
+    {const se=sampleErr(code);if(se){const it={sample:code,ok:false,msg:se,time};hemaSess.unshift(it);drawHemaSess();buzz();return it}}
     if(hemaSess.some(x=>x.ok&&x.sample===code)){return {ok:true,msg:'สแกนแผ่นนี้ไปแล้ว'}}
     try{const r=await run('apiHematoReady',labPin,{sample:code,specDate:hemaDate,site:hemaSite,by:store.get('cbcHemaBy')||labBy()||''});
       const msg=(hemaSite==='opd'?'OPD · ':'IPD · ')+(r.newly?`พร้อมรับ · ตรงกับออร์เดอร์ ${r.newly} ใบ (แจ้งวอร์ดแล้ว)`:r.again?'แจ้งพร้อมไว้แล้ว':'พร้อมรับ');
@@ -2891,10 +3073,10 @@ async function navTo(t){adminPin='';
 document.querySelectorAll('[data-tab-nav]').forEach(b=>b.onclick=()=>navTo(b.dataset.tabNav));
 setInterval(()=>{if(mode==='lab'&&labPin&&labTab==='list'&&document.activeElement&&document.activeElement.id!=='lab-q')reloadLab()},60000);
 
-run('apiInit',store.get(TOKEN_KEY)).then(d=>{WARDS=d.wards;ME=d.me;LATE_MIN=d.lateMin;MAINT=d.maint==='on';OPD_OPEN=!!d.opdOpen;OPD_HOURS=d.opdHours||null;if(d.fest){store.set('cbcFest',d.fest);applyFest(d.fest)}view=ME?'home':'register';
+run('apiInit',store.get(TOKEN_KEY)).then(d=>{WARDS=d.wards;ME=d.me;LATE_MIN=d.lateMin;setMode(d.maint);NETFAIL=0;OPD_OPEN=!!d.opdOpen;OPD_HOURS=d.opdHours||null;VIP_OPEN=!!d.vipOpen;VIP_HOURS=d.vipHours||null;if(d.fest){store.set('cbcFest',d.fest);applyFest(d.fest)}view=ME?'home':'register';
   try{if(new URLSearchParams(location.search).has('hemato')){mode='lab';labTab='hema'}}catch(e){}render();
   if(ME&&store.get(NOTIF_KEY)==='1')pushSubscribe('me',true).catch(()=>{});if(labPin&&store.get('cbcLabPush')==='1')pushSubscribe('lab',true).catch(()=>{})})
-  .catch(err=>{app.innerHTML=`<div class="col"><div class="alert bad">โหลดไม่สำเร็จ: ${esc(err.message)}</div></div>`});
+  .catch(err=>{if(/ตั้งค่า|ติดตั้ง|คีย์/.test(err.message))app.innerHTML=`<div class="col"><div class="alert bad">โหลดไม่สำเร็จ: ${esc(err.message)}</div></div>`;else vDown(err.message)});
 })();
 </script>
 </body>
