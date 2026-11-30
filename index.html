@@ -2267,6 +2267,62 @@ function renderLab(){
 const icBell='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
 const icHist='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>';
 const icMicro='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2zM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>';
+
+/* ---------- สติกเกอร์ออร์เดอร์ (เครื่องพิมพ์สติกเกอร์ม้วน เช่น Zebra GC420t · 101.6 × 20 มม.) ---------- */
+const C128=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
+function code128(txt){txt=String(txt);let codes;
+  if(/^\d+$/.test(txt)&&txt.length%2===0){codes=[105];for(let i=0;i<txt.length;i+=2)codes.push(+txt.slice(i,i+2))}
+  else{codes=[104];for(const ch of txt){const c=ch.charCodeAt(0)-32;codes.push(c>=0&&c<95?c:0)}}
+  let sum=codes[0];for(let i=1;i<codes.length;i++)sum+=codes[i]*i;codes.push(sum%103,106);
+  return codes.map(c=>C128.at(c)).join('')}
+function barSvg(txt,mm,hmm){const pat=code128(txt);let x=10,bars='';const total=[...pat].reduce((a,b)=>a+ +b,0)+20;
+  [...pat].forEach((w,i)=>{w=+w;if(i%2===0)bars+=`<rect x="${x}" y="0" width="${w}" height="100"/>`;x+=w});
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} 100" preserveAspectRatio="none" style="width:${(total*mm).toFixed(2)}mm;height:${hmm}mm;display:block" shape-rendering="crispEdges">${bars}</svg>`}
+const LBL_AUTO='cbcLblAuto',LBL_DONE='cbcLblDone';
+const lblAuto=()=>store.get(LBL_AUTO)==='1';
+function lblDone(){let o={};try{o=JSON.parse(store.get(LBL_DONE)||'{}')}catch(e){}return o}
+function lblMark(rows){const o=lblDone(),now=Date.now();rows.forEach(r=>o[r.row]=now);for(const k in o)if(now-o[k]>3*864e5)delete o[k];store.set(LBL_DONE,JSON.stringify(o))}
+function lblDate(r){const m=String(r.specAt||r.reqAt||'').match(/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})/);return m?`${m[1]}/${m[2]}/${String(+m[3]+543).slice(-2)} ${m[4]}`:''}
+const lblNick=r=>{const n=String(r.reqName||''),m=n.match(/\(([^)]+)\)\s*$/);return (m?m[1]:n.split(' ')[0]).replace(/^(นาย|นางสาว|นาง|น\.ส\.)\s*/,'').trim()};
+function lblHtml(rows){
+  const one=r=>{const code=r.sample||String(r.row);return `<div class="lb"><div class="lf">
+      <div class="l1"><b>HN ${esc(r.hn)}</b><span>${esc(lblDate(r))}</span></div>
+      <div class="bc">${barSvg(code,0.375,9)}</div><div class="bt"><span class="dg">${esc(code)}</span><span class="l2">${esc(r.ward)} · ${esc(SITE_TH[r.site]||'IPD')}</span></div></div>
+    <div class="rt"><div class="t">CBC</div><div class="nk">${esc(lblNick(r))}</div></div></div>`};
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>สติกเกอร์</title><style>
+@page{size:101.6mm 20mm;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}
+.lb{width:101.6mm;height:20mm;padding:1.2mm 2.5mm 1mm 3mm;display:flex;align-items:stretch;gap:2mm;overflow:hidden;page-break-after:always;break-after:page;font-family:Tahoma,"Leelawadee UI",Arial,sans-serif}
+.lb:last-child{page-break-after:auto;break-after:auto}.lf{flex:1;min-width:0;display:flex;flex-direction:column}
+.l1{display:flex;gap:3mm;align-items:baseline;white-space:nowrap;font-size:3.1mm;line-height:1.15}.l1 b{font-size:3.6mm}
+.bc{margin-top:.6mm}.bt{display:flex;align-items:baseline;gap:3mm;margin-top:.3mm;min-width:0}
+.dg{flex:none;font:2.6mm/1.1 Consolas,"Courier New",monospace;letter-spacing:.5mm}.l2{font-size:3mm;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rt{flex:none;width:21mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-left:.3mm solid #000;padding-left:1.5mm}
+.t{font-weight:800;font-size:6.2mm;line-height:1}.nk{font-size:3.1mm;margin-top:1.2mm;max-width:19mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style></head><body>${rows.map(one).join('')}</body></html>`}
+function printLabels(rows){if(!rows||!rows.length)return;
+  const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('พิมพ์สติกเกอร์ไม่สำเร็จ: '+e.message)}setTimeout(()=>f.remove(),60000)};
+  f.srcdoc=lblHtml(rows);document.body.appendChild(f)}
+function lblAutoRun(d){if(!lblAuto()||!d||!d.wait)return;const done=lblDone(),nw=d.wait.filter(r=>!done[r.row]);if(!nw.length)return;
+  lblMark(nw);printLabels(nw.slice().sort((a,b)=>a.reqTs-b.reqTs));toast(nw.length===1?`🖨️ พิมพ์สติกเกอร์ HN ${nw[0].hn}`:`🖨️ พิมพ์สติกเกอร์ ${nw.length} ใบ`)}
+function lblSheet(){
+  const sh=openSheet(`<div class="eyebrow">เครื่องนี้ · สติกเกอร์ออร์เดอร์</div><h2>พิมพ์สติกเกอร์อัตโนมัติ</h2>
+    <p class="small muted" style="margin:0">เปิดแล้ว เมื่อมีออร์เดอร์ใหม่เข้าคิว HEMATO (ไม่รวมงาน VIP) เครื่องนี้พิมพ์สติกเกอร์ 1 ใบต่อออร์เดอร์ให้เอง · ออร์เดอร์ที่ค้างอยู่ก่อนเปิดจะไม่พิมพ์ (กดปุ่ม 🖨️ ที่การ์ดได้) · เปิดเฉพาะเครื่องที่ต่อเครื่องพิมพ์สติกเกอร์ เครื่องเดียวพอ</p>
+    <button class="btn btn-block ${lblAuto()?'btn-soft':'btn-teal'}" id="lb-tg">${lblAuto()?'ปิดการพิมพ์อัตโนมัติ':'เปิดการพิมพ์อัตโนมัติ'}</button>
+    <button class="btn btn-ghost btn-block" id="lb-test">🖨️ พิมพ์สติกเกอร์ทดสอบ 1 ใบ</button>
+    <details class="small"><summary style="cursor:pointer;font-weight:600">ตั้งค่าคอมครั้งแรก (ให้พิมพ์โดยไม่ต้องกด)</summary><ol style="padding-left:1.2em;line-height:1.7;margin:8px 0 0">
+      <li>เปิดแอปใน Chrome ปกติ กด "พิมพ์สติกเกอร์ทดสอบ" → ปลายทางเลือก <b>เครื่อง Zebra</b> · ขนาดกระดาษ <b>101.6 × 20 มม.</b> (หรือ 4 × 0.79 นิ้ว) · ระยะขอบ <b>ไม่มี</b> · ไม่ติ๊ก "ส่วนหัวและส่วนท้าย" → พิมพ์ ดูว่าออกพอดีสติกเกอร์</li>
+      <li>สร้างไอคอนใหม่บนเดสก์ท็อป: คลิกขวา → ใหม่ → ทางลัด → วาง<br><code style="word-break:break-all">"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --kiosk-printing --user-data-dir=C:\\cbc-print ${esc(location.origin+location.pathname)}</code><br>ตั้งชื่อ "ตามสไลด์ (พิมพ์อัตโนมัติ)"</li>
+      <li>เปิดจากไอคอนนี้ เข้าโปรไฟล์ HEMATO แล้วทำข้อ 1 อีกครั้งในหน้าต่างนี้ 1 ครั้ง (Chrome จะจำเครื่อง Zebra) จากนั้นจะพิมพ์ออกเองโดยไม่มีหน้าต่างถาม</li>
+      <li>Word และโปรแกรมอื่นยังพิมพ์ไปเครื่องเดิมตามปกติ ไม่ต้องเปลี่ยนเครื่องพิมพ์หลักของ Windows</li></ol></details>
+    <button class="btn btn-soft btn-block" data-close>ปิด</button>`);
+  sh.el.querySelector('#lb-tg').onclick=()=>{if(lblAuto()){store.set(LBL_AUTO,'0');toast('ปิดพิมพ์สติกเกอร์อัตโนมัติแล้ว')}
+    else{store.set(LBL_AUTO,'1');if(qData&&qData.wait)lblMark(qData.wait);toast('เปิดพิมพ์สติกเกอร์อัตโนมัติแล้ว 🖨️ ออร์เดอร์ใหม่จะพิมพ์ออกเอง')}
+    sh.close();const b=$('#q-lbl');if(b)b.innerHTML=lblBtnTxt()};
+  sh.el.querySelector('#lb-test').onclick=()=>{const t=new Date(),p=n=>String(n).padStart(2,'0');
+    printLabels([{row:0,sample:p(t.getDate())+p(t.getMonth()+1)+'020001',hn:'0000000',ward:'ทดสอบ',site:'ipd',reqName:'ทดสอบ ระบบ (ทดสอบ)',specAt:`${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()} ${p(t.getHours())}:${p(t.getMinutes())}`}])};
+}
+const lblBtnTxt=()=>lblAuto()?'🖨️ สติกเกอร์อัตโนมัติ: เปิด':'🖨️ สติกเกอร์อัตโนมัติ: ปิด';
 let qData=null,qKnown=null,qLoading=false;
 const labBy=()=>store.get('cbcLabBy')||'';
 async function loadQueue(){if(qLoading)return;qLoading=true;
@@ -2274,7 +2330,7 @@ async function loadQueue(){if(qLoading)return;qLoading=true;
     const mine=r=>true;
     if(qKnown){const nw=d.wait.filter(r=>!qKnown.has(r.row)&&mine(r));if(nw.length){alarm();
       toast(nw.length===1?`ออร์เดอร์ใหม่ HN ${nw[0].hn} · ${nw[0].ward}`:`ออร์เดอร์ใหม่ ${nw.length} รายการ`)}}
-    qKnown=new Set(ids);qData=d;if(d.who&&d.who!==store.get(LABWHO_KEY)){store.set(LABWHO_KEY,d.who)}}
+    qKnown=new Set(ids);qData=d;if(d.who&&d.who!==store.get(LABWHO_KEY)){store.set(LABWHO_KEY,d.who)}lblAutoRun(d)}
   catch(err){if(!labPin)return;qData={__err:err.message}}finally{qLoading=false}
   if(mode==='lab'&&labTab==='queue')drawQueue()}
 function renderQueue(){
@@ -2283,9 +2339,10 @@ function renderQueue(){
    <div class="toolbar q-tools"><div class="field" style="margin:0;min-width:260px;flex:1"><label for="q-by">ชื่อผู้ปฏิบัติงาน (บันทึกในประวัติ)</label><input class="input" id="q-by" value="${esc(labBy())}" placeholder="เช่น ชื่อเล่น" maxlength="60"></div>
      <button class="btn btn-ghost" id="q-push">${lp?'🔔 แจ้งเตือนเครื่องนี้: เปิด':'🔕 แจ้งเตือนเครื่องนี้: ปิด'}</button>
      <button class="btn btn-ghost" id="q-hema">🔬 สแกน include พร้อมรับ</button>
+     <button class="btn btn-ghost" id="q-lbl">${lblBtnTxt()}</button>
      <button class="btn btn-ghost" id="q-re">รีเฟรช</button><span class="small muted">อัปเดตเองทุก 15 วินาที มีเสียงเมื่อมีออร์เดอร์ใหม่</span></div>
    <div id="q-body" class="qboard"><div class="sk" style="height:140px"></div></div></div>`;
-  bindTabs();$('#q-re').onclick=loadQueue;$('#q-hema').onclick=()=>{labTab='hema';renderLab()};$('#q-by').oninput=e=>{store.set('cbcLabBy',e.target.value.trim());e.target.classList.remove('need')};
+  bindTabs();$('#q-re').onclick=loadQueue;$('#q-lbl').onclick=lblSheet;$('#q-hema').onclick=()=>{labTab='hema';renderLab()};$('#q-by').oninput=e=>{store.set('cbcLabBy',e.target.value.trim());e.target.classList.remove('need')};
   $('#q-push').onclick=async e=>{const b=e.currentTarget;
     if(store.get('cbcLabPush')==='1'){store.set('cbcLabPush','0');pushOff('lab');b.textContent='🔕 แจ้งเตือนเครื่องนี้: ปิด';return}
     try{await pushSubscribe('lab');store.set('cbcLabPush','1');b.textContent='🔔 แจ้งเตือนเครื่องนี้: เปิด';toast('เครื่องนี้จะเด้งแจ้งเตือนเมื่อมีออร์เดอร์ใหม่')}catch(err){toast(err.message)}};
@@ -2300,7 +2357,7 @@ function qCard(r,kind){const m=mins(r.reqTs),late=kind==='wait'&&m>=30;
     <div class="small muted">สั่งโดย ${esc(r.reqName)} · ${esc(String(r.reqAt).slice(-5))} น.</div>
     ${kind==='ready'?`<div class="small muted">ยืนยันโดย ${esc(r.readyBy)}</div>`:''}${kind==='sent'?`<div class="small muted">ส่งโดย ${esc(r.sentBy)} · รอ${esc(PICK_TH[r.pickup]||'เคาน์เตอร์')} สแกนรับ</div>`:''}${kind==='nf'?`<div class="small nf-why">${esc(r.nfReason)} · ${esc(r.nfBy)}</div>`:''}
     <div class="qa">${kind==='wait'?`<button class="btn btn-teal" data-qf="${r.row}">${r.queue==='hema'?'พบสไลด์ · ส่ง':'พบสไลด์ · สแกน'}</button><button class="btn btn-ghost" data-qn="${r.row}">หาไม่เจอ</button>`
-      :`<button class="btn btn-ghost" data-qb="${r.row}">ย้อนเป็นรอหา</button>`}</div></div>`}
+      :`<button class="btn btn-ghost" data-qb="${r.row}">ย้อนเป็นรอหา</button>`}<button class="btn btn-ghost" data-ql="${r.row}" title="พิมพ์สติกเกอร์ออร์เดอร์นี้" aria-label="พิมพ์สติกเกอร์ HN ${esc(r.hn)}">🖨️ สติกเกอร์</button></div></div>`}
 function drawQueue(){const box=$('#q-body');if(!box)return;
   if(!qData)return;if(qData.__err){box.innerHTML=errBox(qData.__err);return}
   const d=qData,sec=(t,n,cls,html,empty)=>`<div class="section-h"><h3>${t} <span class="qbadge ${cls}">${n}</span></h3></div><div class="qgrid">${n?html:`<div class="small muted" style="padding:8px 2px">${empty}</div>`}</div>`;
@@ -2316,6 +2373,7 @@ function drawQueue(){const box=$('#q-body');if(!box)return;
   box.querySelectorAll('[data-qf]').forEach(b=>b.onclick=()=>{if(needBy())qFound(d.wait.find(r=>String(r.row)===b.dataset.qf))});
   const qb=app.querySelector('.ltabs [data-tab="queue"] .qbadge');if(qb)qb.textContent=mine.length;
   box.querySelectorAll('[data-qn]').forEach(b=>b.onclick=()=>{if(needBy())qNotFound(d.wait.find(r=>String(r.row)===b.dataset.qn))});
+  box.querySelectorAll('[data-ql]').forEach(b=>b.onclick=()=>{const r=[].concat(d.wait,d.ready,d.sent,d.nf).find(x=>String(x.row)===b.dataset.ql);if(r){lblMark([r]);printLabels([r]);toast(`🖨️ พิมพ์สติกเกอร์ HN ${r.hn}`)}});
   box.querySelectorAll('[data-qb]').forEach(b=>b.onclick=async()=>{if(!needBy())return;b.disabled=true;
     try{await run('apiLabBack',labPin,+b.dataset.qb,{by:labBy()});toast('ย้อนเป็นรอหาแล้ว');loadQueue()}catch(err){b.disabled=false;toast(err.message)}});
 }
