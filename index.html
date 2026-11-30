@@ -2284,20 +2284,25 @@ function lblDone(){let o={};try{o=JSON.parse(store.get(LBL_DONE)||'{}')}catch(e)
 function lblMark(rows){const o=lblDone(),now=Date.now();rows.forEach(r=>o[r.row]=now);for(const k in o)if(now-o[k]>3*864e5)delete o[k];store.set(LBL_DONE,JSON.stringify(o))}
 function lblDate(r){const m=String(r.specAt||r.reqAt||'').match(/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})/);return m?`${m[1]}/${m[2]}/${String(+m[3]+543).slice(-2)} ${m[4]}`:''}
 const lblNick=r=>{const n=String(r.reqName||''),m=n.match(/\(([^)]+)\)\s*$/);return (m?m[1]:n.split(' ')[0]).replace(/^(นาย|นางสาว|นาง|น\.ส\.)\s*/,'').trim()};
+const LBL_SIZE='cbcLblSize';
+function lblSize(){const v=String(store.get(LBL_SIZE)||'101.6x38').split('x').map(Number);return {w:v[0]>=40&&v[0]<=120?v[0]:101.6,h:v[1]>=15&&v[1]<=80?v[1]:38}}
 function lblHtml(rows){
+  const {w,h}=lblSize(),k=Math.min(h/20,1.5),mod=k>=1.3?0.5:0.375,rw=k>=1.3?25:21,bh=Math.max(6.5,h*0.36);
   const one=r=>{const code=r.sample||String(r.row);return `<div class="lb"><div class="lf">
       <div class="l1"><b>HN ${esc(r.hn)}</b><span>${esc(lblDate(r))}</span></div>
-      <div class="bc">${barSvg(code,0.375,9)}</div><div class="bt"><span class="dg">${esc(code)}</span><span class="l2">${esc(r.ward)} · ${esc(SITE_TH[r.site]||'IPD')}</span></div></div>
+      <div class="bc">${barSvg(code,mod,bh.toFixed(1))}</div>
+      <div class="bt"><span class="dg">${esc(code)}</span><span class="l2">${esc(SITE_TH[r.site]||'IPD')} · ${esc(r.ward)}</span></div></div>
     <div class="rt"><div class="t">CBC</div><div class="nk">${esc(lblNick(r))}</div></div></div>`};
+  const f=x=>(x*k).toFixed(2)+'mm';
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>สติกเกอร์</title><style>
-@page{size:101.6mm 20mm;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}
-.lb{width:101.6mm;height:20mm;padding:1.2mm 2.5mm 1mm 3mm;display:flex;align-items:stretch;gap:2mm;overflow:hidden;page-break-after:always;break-after:page;font-family:Tahoma,"Leelawadee UI",Arial,sans-serif}
-.lb:last-child{page-break-after:auto;break-after:auto}.lf{flex:1;min-width:0;display:flex;flex-direction:column}
-.l1{display:flex;gap:3mm;align-items:baseline;white-space:nowrap;font-size:3.1mm;line-height:1.15}.l1 b{font-size:3.6mm}
-.bc{margin-top:.6mm}.bt{display:flex;align-items:baseline;gap:3mm;margin-top:.3mm;min-width:0}
-.dg{flex:none;font:2.6mm/1.1 Consolas,"Courier New",monospace;letter-spacing:.5mm}.l2{font-size:3mm;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.rt{flex:none;width:21mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-left:.3mm solid #000;padding-left:1.5mm}
-.t{font-weight:800;font-size:6.2mm;line-height:1}.nk{font-size:3.1mm;margin-top:1.2mm;max-width:19mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@page{size:${w}mm ${h}mm;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}
+.lb{width:${w}mm;height:${h}mm;padding:${f(1.3)} ${f(2)} ${f(1.1)} ${f(2.6)};display:flex;align-items:stretch;gap:${f(2)};overflow:hidden;page-break-after:always;break-after:page;font-family:Tahoma,"Leelawadee UI",Arial,sans-serif}
+.lb:last-child{page-break-after:auto;break-after:auto}.lf{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.l1{display:flex;gap:${f(2.4)};align-items:baseline;white-space:nowrap;overflow:hidden;font-size:${f(3.1)};line-height:1.3}.l1 b{font-size:${f(3.9)}}
+.bc{margin:${f(0.5)} 0 ${f(0.4)}}.bt{display:flex;align-items:baseline;gap:${f(2.6)};min-width:0;line-height:1.3}
+.dg{flex:none;font:600 ${f(2.7)}/1.3 Consolas,"Courier New",monospace;letter-spacing:.4mm}.l2{font-size:${f(3)};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rt{flex:none;width:${rw.toFixed(1)}mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-left:.35mm solid #000;padding-left:${f(1.2)}}
+.t{font-weight:800;font-size:${f(6.2)};line-height:1.1}.nk{font-size:${f(3.2)};line-height:1.3;margin-top:${f(1.4)};max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>${rows.map(one).join('')}</body></html>`}
 function printLabels(rows){if(!rows||!rows.length)return;
   const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
@@ -2309,9 +2314,12 @@ function lblSheet(){
   const sh=openSheet(`<div class="eyebrow">เครื่องนี้ · สติกเกอร์ออร์เดอร์</div><h2>พิมพ์สติกเกอร์อัตโนมัติ</h2>
     <p class="small muted" style="margin:0">เปิดแล้ว เมื่อมีออร์เดอร์ใหม่เข้าคิว HEMATO (ไม่รวมงาน VIP) เครื่องนี้พิมพ์สติกเกอร์ 1 ใบต่อออร์เดอร์ให้เอง · ออร์เดอร์ที่ค้างอยู่ก่อนเปิดจะไม่พิมพ์ (กดปุ่ม 🖨️ ที่การ์ดได้) · เปิดเฉพาะเครื่องที่ต่อเครื่องพิมพ์สติกเกอร์ เครื่องเดียวพอ</p>
     <button class="btn btn-block ${lblAuto()?'btn-soft':'btn-teal'}" id="lb-tg">${lblAuto()?'ปิดการพิมพ์อัตโนมัติ':'เปิดการพิมพ์อัตโนมัติ'}</button>
+    <div class="field" style="margin:0"><span class="lab">ขนาดสติกเกอร์ (วัดจากม้วนจริง กว้าง × สูง มม.)</span>
+      <div class="rng" role="group" aria-label="ขนาดสติกเกอร์">${['101.6x38','101.6x25','101.6x20'].map(v=>`<button type="button" data-ls="${v}" aria-pressed="${lblSize().w+'x'+lblSize().h===v}">${v.replace('x',' × ')}</button>`).join('')}</div>
+      <div class="row2" style="margin-top:6px"><input class="input mono" id="lb-w" inputmode="decimal" value="${lblSize().w}" aria-label="กว้าง มม."><input class="input mono" id="lb-h" inputmode="decimal" value="${lblSize().h}" aria-label="สูง มม."></div></div>
     <button class="btn btn-ghost btn-block" id="lb-test">🖨️ พิมพ์สติกเกอร์ทดสอบ 1 ใบ</button>
     <details class="small"><summary style="cursor:pointer;font-weight:600">ตั้งค่าคอมครั้งแรก (ให้พิมพ์โดยไม่ต้องกด)</summary><ol style="padding-left:1.2em;line-height:1.7;margin:8px 0 0">
-      <li>เปิดแอปใน Chrome ปกติ กด "พิมพ์สติกเกอร์ทดสอบ" → ปลายทางเลือก <b>เครื่อง Zebra</b> · ขนาดกระดาษ <b>101.6 × 20 มม.</b> (หรือ 4 × 0.79 นิ้ว) · ระยะขอบ <b>ไม่มี</b> · ไม่ติ๊ก "ส่วนหัวและส่วนท้าย" → พิมพ์ ดูว่าออกพอดีสติกเกอร์</li>
+      <li>เปิดแอปใน Chrome ปกติ กด "พิมพ์สติกเกอร์ทดสอบ" → ปลายทางเลือก <b>เครื่อง Zebra</b> · ขนาดกระดาษ <b>ตรงกับขนาดที่ตั้งด้านบน</b> (ตั้งใน "การกำหนดลักษณะการพิมพ์" ของเครื่อง Zebra ใน Windows ด้วย) · มาตราส่วน <b>100%</b> หรือ "ขนาดจริง" · ระยะขอบ <b>ไม่มี</b> · ไม่ติ๊ก "ส่วนหัวและส่วนท้าย" → พิมพ์ ดูว่าออกพอดีสติกเกอร์</li>
       <li>สร้างไอคอนใหม่บนเดสก์ท็อป: คลิกขวา → ใหม่ → ทางลัด → วาง<br><code style="word-break:break-all">"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --kiosk-printing --user-data-dir=C:\\cbc-print ${esc(location.origin+location.pathname)}</code><br>ตั้งชื่อ "ตามสไลด์ (พิมพ์อัตโนมัติ)"</li>
       <li>เปิดจากไอคอนนี้ เข้าโปรไฟล์ HEMATO แล้วทำข้อ 1 อีกครั้งในหน้าต่างนี้ 1 ครั้ง (Chrome จะจำเครื่อง Zebra) จากนั้นจะพิมพ์ออกเองโดยไม่มีหน้าต่างถาม</li>
       <li>Word และโปรแกรมอื่นยังพิมพ์ไปเครื่องเดิมตามปกติ ไม่ต้องเปลี่ยนเครื่องพิมพ์หลักของ Windows</li></ol></details>
@@ -2319,7 +2327,10 @@ function lblSheet(){
   sh.el.querySelector('#lb-tg').onclick=()=>{if(lblAuto()){store.set(LBL_AUTO,'0');toast('ปิดพิมพ์สติกเกอร์อัตโนมัติแล้ว')}
     else{store.set(LBL_AUTO,'1');if(qData&&qData.wait)lblMark(qData.wait);toast('เปิดพิมพ์สติกเกอร์อัตโนมัติแล้ว 🖨️ ออร์เดอร์ใหม่จะพิมพ์ออกเอง')}
     sh.close();const b=$('#q-lbl');if(b)b.innerHTML=lblBtnTxt()};
-  sh.el.querySelector('#lb-test').onclick=()=>{const t=new Date(),p=n=>String(n).padStart(2,'0');
+  const saveSize=()=>{const w=+sh.el.querySelector('#lb-w').value,h=+sh.el.querySelector('#lb-h').value;if(w>=40&&w<=120&&h>=15&&h<=80)store.set(LBL_SIZE,w+'x'+h);sh.el.querySelectorAll('[data-ls]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ls===lblSize().w+'x'+lblSize().h))};
+  sh.el.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const [w,h]=b.dataset.ls.split('x');sh.el.querySelector('#lb-w').value=w;sh.el.querySelector('#lb-h').value=h;saveSize()});
+  ['#lb-w','#lb-h'].forEach(q=>sh.el.querySelector(q).onchange=saveSize);
+  sh.el.querySelector('#lb-test').onclick=()=>{saveSize();const t=new Date(),p=n=>String(n).padStart(2,'0');
     printLabels([{row:0,sample:p(t.getDate())+p(t.getMonth()+1)+'020001',hn:'0000000',ward:'ทดสอบ',site:'ipd',reqName:'ทดสอบ ระบบ (ทดสอบ)',specAt:`${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()} ${p(t.getHours())}:${p(t.getMinutes())}`}])};
 }
 const lblBtnTxt=()=>lblAuto()?'🖨️ สติกเกอร์อัตโนมัติ: เปิด':'🖨️ สติกเกอร์อัตโนมัติ: ปิด';
