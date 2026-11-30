@@ -737,7 +737,7 @@ const RPC={apiInit:['api_init','p_token'],apiRegister:['api_register','d'],apiLo
   apiIncludeCheck:['api_include_check','p_token','d'],apiInclude:['api_include','p_token','d'],apiSearch:['api_search','p_token','q'],
   apiLabList:['api_lab_list','p_pin'],apiLabStats:['api_lab_stats','p_pin','p_days'],apiSetPhoto:['api_set_photo','p_token','p_id','p_path'],apiUndo:['api_undo','p_token','p_id','p_kind'],
   apiLabFix:['api_lab_fix','p_pin','p_id','p_action','p_reason'],apiLabStaff:['api_lab_staff','p_pin'],apiLabStaffSet:['api_lab_staff_set','p_pin','p_staff','p_state'],
-  apiLabBackups:['api_lab_backups','p_pin'],apiAdminWards:['api_admin_wards','p_pin'],apiLabFestSet:['api_lab_fest_set','p_pin','p_fest'],apiLabMaintSet:['api_lab_maint_set','p_pin','p_on'],apiLabModeSet:['api_lab_mode_set','p_pin','p_mode'],apiLabKpi:['api_lab_kpi','p_pin','p_from','p_to'],apiVipList:['api_vip_list','p_pin'],apiVipArrive:['api_vip_arrive','p_pin','d'],apiVipAct:['api_vip_act','p_pin','p_row','d'],apiHematoReady:['api_hemato_ready','p_pin','d'],apiHematoList:['api_hemato_list','p_pin'],apiHematoUndo:['api_hemato_undo','p_pin','p_ready'],apiSetRole:['api_set_role','p_token','p_role'],apiClaim:['api_claim','p_token','p_rows','p_on'],apiWardPorters:['api_ward_porters','p_token','p_ward'],apiTimeline:['api_rec_timeline','p_token','p_row'],apiSetWard:['api_set_ward','p_token','p_ward'],apiSetPwards:['api_set_pwards','p_token','p_wards'],apiPushSub:['api_push_sub','p_token','sub'],apiLabPushSub:['api_lab_push_sub','p_pin','sub','p_on'],apiPushUnsub:['api_push_unsub','p_endpoint'],apiLabQueue:['api_lab_queue','p_pin'],apiLabReady:['api_lab_ready','p_pin','p_row','d'],apiLabNf:['api_lab_nf','p_pin','p_row','d'],apiLabBack:['api_lab_back','p_pin','p_row','d'],apiPickFind:['api_pick_find','p_token','p_sample','p_at'],apiOpdList:['api_opd_list','p_pin'],apiOpdArrive:['api_opd_arrive','p_pin','d'],apiAdminOpd:['api_admin_opd','p_pin','p_data'],apiPickList:['api_pick_list','p_token'],apiLabAudit:['api_lab_audit','p_pin','q','p_days'],apiAdminWardSave:['api_admin_ward_save','p_pin','p_action','p_name','p_new'],apiLabPurge:['api_lab_purge','p_pin','p_month','p_confirm']};
+  apiLabBackups:['api_lab_backups','p_pin'],apiAdminWards:['api_admin_wards','p_pin'],apiLabFestSet:['api_lab_fest_set','p_pin','p_fest'],apiLabMaintSet:['api_lab_maint_set','p_pin','p_on'],apiLabModeSet:['api_lab_mode_set','p_pin','p_mode'],apiLabKpi:['api_lab_kpi','p_pin','p_from','p_to'],apiLabReject:['api_lab_reject','p_pin','p_row','d'],apiVipList:['api_vip_list','p_pin'],apiVipArrive:['api_vip_arrive','p_pin','d'],apiVipAct:['api_vip_act','p_pin','p_row','d'],apiHematoReady:['api_hemato_ready','p_pin','d'],apiHematoList:['api_hemato_list','p_pin'],apiHematoUndo:['api_hemato_undo','p_pin','p_ready'],apiSetRole:['api_set_role','p_token','p_role'],apiClaim:['api_claim','p_token','p_rows','p_on'],apiWardPorters:['api_ward_porters','p_token','p_ward'],apiTimeline:['api_rec_timeline','p_token','p_row'],apiSetWard:['api_set_ward','p_token','p_ward'],apiSetPwards:['api_set_pwards','p_token','p_wards'],apiPushSub:['api_push_sub','p_token','sub'],apiLabPushSub:['api_lab_push_sub','p_pin','sub','p_on'],apiPushUnsub:['api_push_unsub','p_endpoint'],apiLabQueue:['api_lab_queue','p_pin'],apiLabReady:['api_lab_ready','p_pin','p_row','d'],apiLabNf:['api_lab_nf','p_pin','p_row','d'],apiLabBack:['api_lab_back','p_pin','p_row','d'],apiPickFind:['api_pick_find','p_token','p_sample','p_at'],apiOpdList:['api_opd_list','p_pin'],apiOpdArrive:['api_opd_arrive','p_pin','d'],apiAdminOpd:['api_admin_opd','p_pin','p_data'],apiPickList:['api_pick_list','p_token'],apiLabAudit:['api_lab_audit','p_pin','q','p_days'],apiAdminWardSave:['api_admin_ward_save','p_pin','p_action','p_name','p_new'],apiLabPurge:['api_lab_purge','p_pin','p_month','p_confirm']};
 /* คีย์แบบใหม่ (sb_publishable_…) ส่งใน apikey อย่างเดียว คีย์ anon แบบเดิม (eyJ…) ส่งใน Authorization ด้วย */
 const supaHead=extra=>Object.assign({apikey:SUPA_KEY},/^eyJ/.test(SUPA_KEY)?{Authorization:'Bearer '+SUPA_KEY}:{},extra||{});
 let NETFAIL=0;
@@ -793,7 +793,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pill=(st,r)=>{const k=r&&r.state?r.state:st;return k==='sent'?`<span class="pill st-in">🚀 ส่งกระสวยไป ${r&&r.pickup==='vip'?'VIP':'OPD'}</span>`:k==='ready'?`<span class="pill st-ready">✅ พร้อมรับ${r&&r.pickup==='opd'?' (OPD)':r&&r.pickup==='vip'?' (VIP)':''}</span>`:k==='nf'?'<span class="pill st-nf">❌ หาไม่เจอ</span>':k==='wait'?`<span class="pill st-in">⏳ ${r&&r.queue==='vip'?'รอ VIP หา':'รอแลปหา'}</span>`:`<span class="pill st-${st}">${STATUS[st]||st}</span>`};
+const pill=(st,r)=>{const k=r&&r.state?r.state:st;return k==='sent'?`<span class="pill st-in">🚀 ส่งกระสวยไป ${r&&r.pickup==='vip'?'VIP':'OPD'}</span>`:k==='ready'?`<span class="pill st-ready">✅ พร้อมรับ${r&&r.pickup==='opd'?' (OPD)':r&&r.pickup==='vip'?' (VIP)':''}</span>`:k==='nf'?'<span class="pill st-nf">❌ หาไม่เจอ</span>':k==='rejected'?'<span class="pill st-nf">⛔ แลปปฏิเสธ</span>':k==='wait'?`<span class="pill st-in">⏳ ${r&&r.queue==='vip'?'รอ VIP หา':'รอแลปหา'}</span>`:`<span class="pill st-${st}">${STATUS[st]||st}</span>`};
 const dur=m=>m<60?`${m} นาที`:`${Math.floor(m/60)} ชม.${m%60?` ${m%60} นาที`:''}`;
 const ago=ts=>dur(Math.max(0,Math.round((Date.now()-ts)/60000)));
 function toast(msg){if(Date.now()-(run.errAt||0)<2000)buzz();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
@@ -1307,7 +1307,7 @@ const FAQ=[
  {g:'การตาม Slide',q:'สั่งตามแล้ว ต้องรอนานเท่าไร',a:'ไม่ต้องกะเวลาเองแล้วครับ เมื่อแลปพบสไลด์ แอปจะขึ้น ✅ พร้อมรับ และเด้งแจ้งเตือน (ถ้าเปิดสวิตช์แจ้งเตือนไว้)\nหากรอนานแล้วยังขึ้น "แลปกำลังหา" สอบถามได้ที่ '+CALL+' ครับ',n:[4,13]},
  {g:'การตาม Slide',q:'ตามได้ถึงกี่โมง',a:'ใช้กติกาเดียวกันทุกวอร์ด ทั้งผู้ป่วยในและผู้ป่วยนอก นับจากวันเวลาส่งตรวจ CBC ครับ\n\n• ส่งตรวจถึง 20:00 น.\n  ตามได้ 08:00–22:00 น. ของวันที่ส่งตรวจ\n\n• ส่งตรวจหลัง 20:00 น.\n  ตามได้ 20:00–22:00 น. ของวันที่ส่งตรวจ\n  และ 08:00–14:00 น. ของวันถัดไป\n\n• Slide include ตามได้ภายใน 5 วันหลังส่งตรวจ\n\nหากพ้นกำหนดจะไม่สามารถติดตาม Slide ได้ เมื่อกรอกวันเวลาส่งตรวจแล้ว แอปจะบอกให้ทันทีครับ',n:[10,11]},
  {g:'การตาม Slide',q:'Slide include คืออะไร',a:'Slide include คือสไลด์ผู้ป่วยเด็ก และสไลด์ที่แพทย์ขอไว้ ไม่ต้องสั่งตามครับ\nห้อง Hemato จะสแกนว่าพร้อมรับไว้ให้ เจ้าหน้าที่รับสไลด์สแกนบาร์โค้ดบนสไลด์ในหน้า "สแกนรับสไลด์" แล้วเลือกวอร์ดได้เลย\n\nถ้าสแกนแล้วขึ้นว่า Hemato ยังไม่ได้สแกน แจ้งเจ้าหน้าที่ Hemato ก่อนครับ หากสงสัย สอบถามได้ที่ '+CALL+' ครับ',n:[17,1,13]},
- {g:'การใช้งานแอป',q:'ไม่มี Sample No. สั่งตามได้ไหม',a:'ได้ครับ กรอก HN วันเวลาส่งตรวจ วอร์ด และเหตุผลก็สั่งได้\nแลปจะสแกน Sample No. จากสไลด์ตอนพบให้เองครับ',n:[7,8]},
+ {g:'การใช้งานแอป',q:'ไม่มี Sample No. สั่งตามได้ไหม',a:'ต้องกรอก Sample No. ทุกครั้งครับ\nหาไม่เจอ ดูได้ในหน้าผลแลปของผู้ป่วย (เลข 10 หลัก)\nถ้าข้อมูลไม่ถูกต้อง แลปอาจปฏิเสธออร์เดอร์ แล้วต้องสั่งใหม่ครับ',n:[7,8]},
  {g:'การใช้งานแอป',q:'ดูวันเวลาส่งตรวจจากไหน',a:'ดูได้จากระบบของโรงพยาบาล หรือสติกเกอร์บนหลอดเลือดครับ\nกรุณากรอกให้ตรง เพราะแลปใช้วันเวลานี้หาสไลด์ครับ',n:[6,4]},
  {g:'การใช้งานแอป',q:'สแกนบาร์โค้ดไม่ติด ทำอย่างไร',a:'ลองวิธีนี้ครับ\n• วางบาร์โค้ดแนวนอนให้เต็มกรอบ ห่างประมาณ 10–15 ซม. แล้วถือนิ่งๆ\n• ถ้าบาร์โค้ดบนสไลด์เล็ก ให้เลื่อนแถบซูมแล้วถอยมือถือออกมาเล็กน้อย กล้องจะโฟกัสชัดขึ้น\n• ถ้ามืด กดปุ่มไฟฉาย\n• เช็ดเลนส์กล้องให้สะอาด และระวังแสงสะท้อนบนสติกเกอร์\n• ถ้ายังไม่ได้ กด "📷 ถ่ายรูปบาร์โค้ด" หรือปิดกล้องแล้วพิมพ์เลขเองได้ครับ\n\niPhone: ถือห่างประมาณ 15–20 ซม. เพราะกล้อง iPhone โฟกัสใกล้มากไม่ได้ ถ้าอ่านไม่ติดใน 5–10 วินาที กด "📷 ถ่ายรูปบาร์โค้ด" จะอ่านได้ง่ายกว่า (ให้บาร์โค้ดอยู่กลางภาพ)\n\nหากกล้องไม่เปิดเลย Android ให้เปิดด้วย Chrome, iPhone ให้เปิดด้วย Safari แล้วกดอนุญาตให้ใช้กล้องนะครับ',n:[6]},
  {g:'การใช้งานแอป',q:'เปิดแจ้งเตือนเด้งอย่างไร',a:'พยาบาล: ที่หน้าแรก ใต้การ์ด "ออร์เดอร์ตามสไลด์ของฉัน" กดสวิตช์ "แจ้งเตือนเด้ง" แล้วกดอนุญาตครับ\n• Android: ใช้ Chrome ได้เลย\n• iPhone: ต้องติดตั้งแอปบนหน้าจอโฮมก่อน (ปุ่มแชร์ → เพิ่มไปยังหน้าจอโฮม) แล้วเปิดจากไอคอน จึงจะเปิดแจ้งเตือนได้\nเปิดครั้งเดียว ใช้ได้ตลอด แม้ปิดแอปอยู่ครับ',n:[2]},
@@ -1569,7 +1569,7 @@ function drawOpd(){const box=$('#opd-body');if(!box||!opdData)return;
     <div class="small"><b>${esc(r.ward)}</b> · ส่งตรวจ ${esc(r.specAt||'–')}</div><div class="small">Sample: <span class="mono">${r.sample?esc(r.sample):'<span class="muted">ไม่ระบุ</span>'}</span></div>
     ${r.reason?`<div class="small q-why">เหตุผล: ${esc(r.reason)}</div>`:''}<div class="small muted">สั่งโดย ${esc(r.reqName)} · ${esc(String(r.reqAt).slice(-5))} น.</div>
     ${nf?`<div class="small nf-why">${esc(r.nfReason)} · ${esc(r.nfBy)}</div>`:''}
-    <div class="qa">${nf?`<button class="btn btn-ghost" data-vb="${r.row}">ย้อนเป็นรอหา</button>`:`<button class="btn btn-teal" data-vf="${r.row}">พบสไลด์ · สแกน</button><button class="btn btn-ghost" data-vn="${r.row}">หาไม่เจอ</button>`}</div></div>`};
+    <div class="qa">${nf?`<button class="btn btn-ghost" data-vb="${r.row}">ย้อนเป็นรอหา</button>`:`<button class="btn btn-teal" data-vf="${r.row}">พบสไลด์ · สแกน</button><button class="btn btn-ghost" data-vn="${r.row}">หาไม่เจอ</button><button class="btn btn-ghost" data-vr="${r.row}" style="color:var(--bad)">ปฏิเสธ</button>`}</div></div>`};
   const incH=sec('🧪 Slide include OPD / VIP (ตะกร้าเดียวกัน ที่เคาน์เตอร์ OPD)',d.inc.length,'inc',d.inc.map(x=>`<div class="qc inc"><div class="qh"><b class="mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)}</b></div><div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')}</div></div>`).join(''),'ไม่มี');
   box.innerHTML=(CTR==='vip'?sec('🔔 คิวหาสไลด์ (Slide VIP + Slide OPD นอกเวลา)',vq.length,'',vq.map(r=>qcard(r)).join(''),'ไม่มีออร์เดอร์ค้าง 👍')
       +sec('✅ พบแล้ว · นำไปไว้เคาน์เตอร์ OPD รอมารับ',d.ready.length,'ok',d.ready.map(r=>card(r,'ready')).join(''),'ไม่มี')+incH
@@ -1581,6 +1581,7 @@ function drawOpd(){const box=$('#opd-body');if(!box||!opdData)return;
   const need=()=>{if(opdBy())return true;toast('กรอกชื่อผู้รับที่เคาน์เตอร์ก่อน');const i=$('#opd-by');if(i)i.focus();return false};
   box.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{if(need())vipFound(vq.find(r=>String(r.row)===b.dataset.vf))});
   box.querySelectorAll('[data-vn]').forEach(b=>b.onclick=()=>{if(need())vipNotFound(vq.find(r=>String(r.row)===b.dataset.vn))});
+  box.querySelectorAll('[data-vr]').forEach(b=>b.onclick=()=>{if(need())rejectSheet(vq.find(r=>String(r.row)===b.dataset.vr),opdPin,'vip',opdBy(),loadOpd)});
   box.querySelectorAll('[data-vb]').forEach(b=>b.onclick=async()=>{if(!need())return;b.disabled=true;
     try{await run('apiVipAct',opdPin,+b.dataset.vb,{act:'back',by:opdBy()});toast('ย้อนเป็นรอหาแล้ว');loadOpd()}catch(err){b.disabled=false;toast(err.message)}});
 }
@@ -1720,16 +1721,16 @@ const NOTIF_KEY='cbcNotif',SEEN_KEY='cbcSeenState';
 const notifOn=()=>store.get(NOTIF_KEY)==='1'&&'Notification' in window&&Notification.permission==='granted';
 const mins=ts=>Math.max(0,Math.round((Date.now()-ts)/60000));
 function liveHtml(rows){
-  const open=rows.filter(r=>!r.include&&r.reqTs&&(r.state==='wait'||r.state==='sent'||r.state==='ready'||(r.state==='nf'&&r.reqTs>Date.now()-86400000)||(r.state==='out'&&r.recvTs>Date.now()-7200000)));if(!open.length)return '';
-  const ord={ready:0,nf:1,sent:2,wait:3,out:4};
+  const open=rows.filter(r=>!r.include&&r.reqTs&&(r.state==='wait'||r.state==='sent'||r.state==='ready'||((r.state==='nf'||r.state==='rejected')&&r.reqTs>Date.now()-86400000)||(r.state==='out'&&r.recvTs>Date.now()-7200000)));if(!open.length)return '';
+  const ord={ready:0,rejected:1,nf:1,sent:2,wait:3,out:4};
   return `<div class="live-h"><div class="ttl"><span class="pulse"></span><h3>ออร์เดอร์ตามสไลด์ของฉัน · ${open.length} รายการ</h3></div></div>
-  ${open.sort((a,b)=>ord[a.state]-ord[b.state]||b.reqTs-a.reqTs).map(r=>`<div class="lr ${r.state==='ready'?'ready':r.state==='nf'?'nf':''}" data-tl="${r.row}" role="button" tabindex="0">
-      <span class="ring2 st-${r.state}" style="--p:100"><span>${r.state==='out'?'📦':r.state==='ready'?'✓':r.state==='nf'?'✕':r.state==='sent'?'🚀':mins(r.reqTs)+'<small>นาที</small>'}</span></span>
+  ${open.sort((a,b)=>ord[a.state]-ord[b.state]||b.reqTs-a.reqTs).map(r=>`<div class="lr ${r.state==='ready'?'ready':r.state==='nf'||r.state==='rejected'?'nf':''}" data-tl="${r.row}" role="button" tabindex="0">
+      <span class="ring2 st-${r.state}" style="--p:100"><span>${r.state==='out'?'📦':r.state==='ready'?'✓':r.state==='nf'||r.state==='rejected'?'✕':r.state==='sent'?'🚀':mins(r.reqTs)+'<small>นาที</small>'}</span></span>
       <span class="meta"><b>HN ${esc(r.hn)} ${siteTag(r.site)}</b><span class="small muted">${esc(r.ward)} · สั่ง ${esc(String(r.reqAt).slice(-5))} น.${r.reason?' · '+esc(r.reason):''}</span>
-      ${r.state==='nf'?`<span class="small nf-why">เหตุผล: ${esc(r.nfReason)}</span>`:''}</span>
+      ${r.state==='nf'?`<span class="small nf-why">เหตุผล: ${esc(r.nfReason)}</span>`:''}${r.state==='rejected'?`<span class="small nf-why">แลปปฏิเสธ: ${esc(r.rejReason)} · ตรวจข้อมูลแล้วสั่งใหม่</span>`:''}</span>
       <span class="state">${r.state==='out'?`<b>📦 รับไปแล้ว</b><small class="muted">โดย ${esc(r.recvName.split(' ')[0])} · ${esc(String(r.recvAt).slice(-5))} น.</small>`
         :r.state==='ready'&&r.claimName?`<b class="hema-ok">🚶 ${esc(r.claimName)} กำลังไปรับ</b><small class="muted">ที่${PICK_TH[r.pickup]||'แลป IPD'}</small>`
-        :r.state==='ready'?`<b class="hema-ok">✅ พร้อมรับ</b><small class="muted">รับที่${PICK_TH[r.pickup]||'แลป IPD'}</small>`:r.state==='sent'?'<b>🚀 อยู่ในกระสวย</b><small class="muted">กำลังส่งไป OPD</small>':r.state==='nf'?'<b class="nf-t">❌ หาไม่เจอ</b><small class="muted">โทร 9121</small>':'แลปกำลังหา'}</span></div>`).join('')}
+        :r.state==='ready'?`<b class="hema-ok">✅ พร้อมรับ</b><small class="muted">รับที่${PICK_TH[r.pickup]||'แลป IPD'}</small>`:r.state==='sent'?'<b>🚀 อยู่ในกระสวย</b><small class="muted">กำลังส่งไป OPD</small>':r.state==='rejected'?'<b class="nf-t">⛔ แลปปฏิเสธ</b><small class="muted">สั่งใหม่ได้</small>':r.state==='nf'?'<b class="nf-t">❌ หาไม่เจอ</b><small class="muted">โทร 9121</small>':'แลปกำลังหา'}</span></div>`).join('')}
   <div class="notif"><button class="switch" id="nt-sw" role="switch" aria-checked="${notifOn()}" aria-label="แจ้งเตือนเด้งบนมือถือ"></button>แจ้งเตือนเด้งเมื่อแลปพบสไลด์ (แม้ปิดแอปอยู่)</div>`;
 }
 function drawLive(){
@@ -1867,7 +1868,8 @@ function vIn(){
         <div id="q-site-msg"></div></div>
       ${hnField('q-hn','1. HN')}
       ${dtField('q','2. วันที่ส่งตรวจ')}
-      ${scanField('q-sample','3. Sample No. <span class="opt">(ถ้ามี)</span>')}
+      ${scanField('q-sample','3. Sample No.')}
+      <div class="small muted" style="margin-top:-6px">หา Sample No. ไม่เจอ? ดูได้ใน<b>หน้าผลแลป</b>ของผู้ป่วย (เลข 10 หลัก เช่น 3011020311)</div>
       <div id="dup"></div>
       ${wardCombo('q-ward',ME.ward||store.get(WARD_KEY)||'','4. วอร์ด')}
       <div id="q-rule"></div><div id="q-wp"></div>
@@ -1904,7 +1906,8 @@ function vIn(){
   showRule();
   sIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#q-ward').focus()}});
   const submit=async(force,b)=>{$('#err').innerHTML='';
-    {const sv=sIn.value.trim(),se=sv?sampleErr(sv):'';if(se){$('#err').innerHTML=errBox(se+' (ถ้าไม่ทราบ เว้นว่างได้)');sIn.focus();return}}
+    {const sv=sIn.value.trim();if(!sv){$('#err').innerHTML=errBox('กรอก Sample No. ก่อน · หาไม่เจอ ดูได้ในหน้าผลแลปของผู้ป่วย');sIn.focus();return}
+     const se=sampleErr(sv);if(se){$('#err').innerHTML=errBox(se);sIn.focus();return}}
     {const iso=dateFromSample(sIn.value.trim()),dv=(getSpec('q')||'').slice(0,10);
      if(iso&&dv&&dv!==iso&&dv!==isoPrev(iso)){$('#err').innerHTML=errBox(`วันที่ส่งตรวจ (${thDate(dv)}) ไม่ตรงกับ Sample No. (ทำสไลด์วันที่ ${thDate(iso)}) ต้องเป็นวันที่ ${thDate(iso)} หรือ ${thDate(isoPrev(iso))} ตรวจวันที่หรือ Sample No. อีกครั้ง`);$('#q-date').scrollIntoView({behavior:'smooth',block:'center'});return}}
     if(!site){$('#err').innerHTML=errBox('เลือกว่าเป็น Slide IPD, Slide OPD หรือ Slide VIP');app.querySelector('.site-pick').scrollIntoView({behavior:'smooth',block:'center'});return}
@@ -2369,7 +2372,7 @@ function qCard(r,kind){const m=mins(r.reqTs),late=kind==='wait'&&m>=30;
     <div class="small muted">สั่งโดย ${esc(r.reqName)} · ${esc(String(r.reqAt).slice(-5))} น.</div>
     ${kind==='ready'?`<div class="small muted">ยืนยันโดย ${esc(r.readyBy)}</div>`:''}${kind==='sent'?`<div class="small muted">ส่งโดย ${esc(r.sentBy)} · รอ${esc(PICK_TH[r.pickup]||'เคาน์เตอร์')} สแกนรับ</div>`:''}${kind==='nf'?`<div class="small nf-why">${esc(r.nfReason)} · ${esc(r.nfBy)}</div>`:''}
     <div class="qa">${kind==='wait'?`<button class="btn btn-teal" data-qf="${r.row}">${r.queue==='hema'?'พบสไลด์ · ส่ง':'พบสไลด์ · สแกน'}</button><button class="btn btn-ghost" data-qn="${r.row}">หาไม่เจอ</button>`
-      :`<button class="btn btn-ghost" data-qb="${r.row}">ย้อนเป็นรอหา</button>`}<button class="btn btn-ghost" data-ql="${r.row}" title="พิมพ์สติกเกอร์ออร์เดอร์นี้" aria-label="พิมพ์สติกเกอร์ HN ${esc(r.hn)}">🖨️ สติกเกอร์</button></div></div>`}
+      :`<button class="btn btn-ghost" data-qb="${r.row}">ย้อนเป็นรอหา</button>`}${kind==='wait'?`<button class="btn btn-ghost" data-qr="${r.row}" style="color:var(--bad)">ปฏิเสธ</button>`:''}<button class="btn btn-ghost" data-ql="${r.row}" title="พิมพ์สติกเกอร์ออร์เดอร์นี้" aria-label="พิมพ์สติกเกอร์ HN ${esc(r.hn)}">🖨️ สติกเกอร์</button></div></div>`}
 function drawQueue(){const box=$('#q-body');if(!box)return;
   if(!qData)return;if(qData.__err){box.innerHTML=errBox(qData.__err);return}
   const d=qData,sec=(t,n,cls,html,empty)=>`<div class="section-h"><h3>${t} <span class="qbadge ${cls}">${n}</span></h3></div><div class="qgrid">${n?html:`<div class="small muted" style="padding:8px 2px">${empty}</div>`}</div>`;
@@ -2385,11 +2388,24 @@ function drawQueue(){const box=$('#q-body');if(!box)return;
   box.querySelectorAll('[data-qf]').forEach(b=>b.onclick=()=>{if(needBy())qFound(d.wait.find(r=>String(r.row)===b.dataset.qf))});
   const qb=app.querySelector('.ltabs [data-tab="queue"] .qbadge');if(qb)qb.textContent=mine.length;
   box.querySelectorAll('[data-qn]').forEach(b=>b.onclick=()=>{if(needBy())qNotFound(d.wait.find(r=>String(r.row)===b.dataset.qn))});
+  box.querySelectorAll('[data-qr]').forEach(b=>b.onclick=()=>{if(needBy())rejectSheet(d.wait.find(r=>String(r.row)===b.dataset.qr),labPin,'',labBy(),loadQueue)});
   box.querySelectorAll('[data-ql]').forEach(b=>b.onclick=()=>{const r=[].concat(d.wait,d.ready,d.sent,d.nf).find(x=>String(x.row)===b.dataset.ql);if(r){lblMark([r]);printLabels([r]);toast(`🖨️ พิมพ์สติกเกอร์ HN ${r.hn}`)}});
   box.querySelectorAll('[data-qb]').forEach(b=>b.onclick=async()=>{if(!needBy())return;b.disabled=true;
     try{await run('apiLabBack',labPin,+b.dataset.qb,{by:labBy()});toast('ย้อนเป็นรอหาแล้ว');loadQueue()}catch(err){b.disabled=false;toast(err.message)}});
 }
 const ctrOk=r=>!qData||qData.opdOpen;
+function rejectSheet(r,pin,ctr,by,done){if(!r)return;
+  const R=['ข้อมูลไม่ถูกต้อง / ไม่ครบ','Sample No. ไม่ตรงกับ HN','สั่งซ้ำ','ไม่ใช่สไลด์ CBC','เกินระยะเก็บสไลด์'];
+  const sh=openSheet(`<div class="eyebrow">ปฏิเสธออร์เดอร์ · ${esc(r.ward)}</div><h2 class="mono">HN ${esc(r.hn)}</h2>
+    <div class="small muted">Sample ${esc(r.sample||'–')} · สั่งโดย ${esc(r.reqName)}</div>
+    <div class="rng" role="group" aria-label="เหตุผล">${R.map(x=>`<button type="button" data-r="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <div class="field"><label for="rj-r">เหตุผล (พยาบาลจะเห็นข้อความนี้)</label><input class="input" id="rj-r" maxlength="200"></div><div id="rj-err"></div>
+    <button class="btn btn-block" id="rj-go" style="background:var(--bad);color:#fff">ยืนยันปฏิเสธ · แจ้งพยาบาลผู้สั่ง</button><button class="btn btn-soft btn-block" data-close>ยกเลิก</button>`);
+  const el=sh.el;el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{el.querySelector('#rj-r').value=b.dataset.r});
+  el.querySelector('#rj-go').onclick=async e=>{const b=e.currentTarget,why=el.querySelector('#rj-r').value.trim();if(!why){buzz();return el.querySelector('#rj-err').innerHTML=errBox('ระบุเหตุผลที่ปฏิเสธ')}
+    busy(b,true,'กำลังบันทึก…');try{await run('apiLabReject',pin,r.row,{reason:why,by,ctr});sh.close();flushPush();toast(`ปฏิเสธออร์เดอร์ HN ${r.hn} แล้ว · แจ้งพยาบาลแล้ว`);done()}
+    catch(err){busy(b,false);el.querySelector('#rj-err').innerHTML=errBox(err.message)}};
+}
 function qFound(r){if(!r)return;
   const sh=openSheet(`<div class="eyebrow">พบสไลด์ · ${esc(r.ward)}</div><h2 class="mono">HN ${esc(r.hn)}</h2>
     <form id="qf" class="form" novalidate>${scanField('qf-s','Sample No. บนสไลด์ (สแกนบาร์โค้ด)')}
@@ -2807,7 +2823,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:5px 6px;border-bottom:1p
 <div><span>รับสไลด์แล้ว</span><b>${pc(d.picked,d.total)}</b><span>${n(d.picked)} รายการ</span></div>
 <div><span>หาสไลด์ไม่เจอ</span><b>${pc(d.nf,d.total)}</b><span>${n(d.nf)} รายการ</span></div>
 <div><span>เวลารวมกลาง (มัธยฐาน)</span><b>${m(st.total&&st.total.med)}<small style="font-size:12px"> นาที</small></b><span>90% เสร็จภายใน ${m(st.total&&st.total.p90)} นาที</span></div></div>
-<p class="muted" style="margin:8px 0 0">ค้างอยู่ ${n(d.open)} · ส่งกระสวย ${n(d.tube)} · กดรับงานโดยเจ้าหน้าที่ ${n(d.claimed)} · สแกน Slide include ${n(d.include)} สไลด์ · ใช้กระดาษ 0 แผ่นสำหรับรายการในระบบ</p>
+<p class="muted" style="margin:8px 0 0">แลปปฏิเสธ (ข้อมูลไม่ถูกต้อง) ${n(d.rejected||0)} · ค้างอยู่ ${n(d.open)} · ส่งกระสวย ${n(d.tube)} · กดรับงานโดยเจ้าหน้าที่ ${n(d.claimed)} · สแกน Slide include ${n(d.include)} สไลด์ · ใช้กระดาษ 0 แผ่นสำหรับรายการในระบบ</p>
 <h2>เวลาแต่ละช่วง (นาที)</h2>
 <table><tr><th>ช่วง</th><th class="r">จำนวน</th><th class="r">มัธยฐาน</th><th class="r">90% ภายใน</th><th class="r">เฉลี่ย</th></tr>
 ${['find','tube','wait','total'].map(k=>{const x=st[k]||{};return `<tr${k==='total'?' style="font-weight:600"':''}><td>${SN[k]}</td><td class="r">${n(x.n)}</td><td class="r">${m(x.med)}</td><td class="r">${m(x.p90)}</td><td class="r">${m(x.avg)}</td></tr>`}).join('')}</table>
