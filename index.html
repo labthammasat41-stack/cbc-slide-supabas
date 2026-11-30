@@ -743,7 +743,7 @@ const supaHead=extra=>Object.assign({apikey:SUPA_KEY},/^eyJ/.test(SUPA_KEY)?{Aut
 let NETFAIL=0;
 function netFail(bad){NETFAIL=bad?NETFAIL+1:0;let b=document.getElementById('down-bar');
   if(NETFAIL>=3){if(!b){b=document.createElement('div');b.id='down-bar';b.className='down-bar';b.setAttribute('role','alert');document.body.appendChild(b)}
-    b.innerHTML=navigator.onLine===false?'📶 ไม่มีอินเทอร์เน็ต · ตรวจ Wi-Fi หรือเน็ตมือถือ แล้วลองใหม่':'📶 เชื่อมต่อไม่ได้ · ตรวจ Wi-Fi หรือเน็ตมือถือ แล้วลองใหม่ · ถ้าต่อเน็ตได้แต่ยังไม่หาย โทร 8133';try{buzz()}catch(e){}}
+    b.innerHTML=navigator.onLine===false?'📶 ไม่มีอินเทอร์เน็ต · ตรวจ Wi-Fi หรือเน็ตมือถือ แล้วลองใหม่':'📶 เชื่อมต่อไม่ได้ · ตรวจ Wi-Fi หรือเน็ตมือถือ แล้วลองใหม่ · ถ้าต่อเน็ตได้แต่ยังไม่หาย โทร 9121';try{buzz()}catch(e){}}
   else if(!bad&&b)b.remove()}
 async function rpc(fn,args){
   const [name,...keys]=RPC[fn];const body={};keys.forEach((k,i)=>{body[k]=args[i]===undefined?null:args[i]});
@@ -1277,7 +1277,7 @@ function showHelp(){
       <li>กด <b>ส่งออร์เดอร์ตามสไลด์</b> ออร์เดอร์จะขึ้นที่แลปทันที</li>
       <li>เปิดสวิตช์ <b>แจ้งเตือนเด้ง</b> ที่หน้าแรกไว้ เมื่อแลปพบสไลด์จะเด้งบอก แล้วให้เจ้าหน้าที่รับสไลด์ไปรับ</li>
       <li><b>แพทย์/พยาบาลมารับเองที่แลป</b> (ไม่ได้สั่งไว้ก่อน): กด <b>สั่งตามสไลด์</b> ที่แลปได้เลย รอแลปกดพบ แล้วกด <b>สแกนรับสไลด์ที่แลป</b> สแกนบาร์โค้ดบนสไลด์ก่อนนำไป</li></ol>
-      <div class="small muted">ถ้าแลปหาไม่เจอ จะขึ้น ❌ พร้อมเหตุผล สอบถามได้ที่ 8133 · iPhone ต้องติดตั้งแอปบนหน้าจอโฮมก่อนจึงจะได้แจ้งเตือนเด้ง</div></section>
+      <div class="small muted">ถ้าแลปหาไม่เจอ จะขึ้น ❌ พร้อมเหตุผล สอบถามได้ที่ 9121 · iPhone ต้องติดตั้งแอปบนหน้าจอโฮมก่อนจึงจะได้แจ้งเตือนเด้ง</div></section>
     <section class="help-sec"><h3><span class="dot" style="background:var(--blue)"></span>2. เจ้าหน้าที่รับสไลด์: สแกนรับที่แลป</h3>
       <ol><li>เริ่มงานแต่ละวัน เลือก<b>วอร์ดที่เดินส่งงานวันนี้</b> (เลือกได้หลายวอร์ด เปลี่ยนได้ที่ เมนู)</li>
       <li>เมื่อแลปพบสไลด์ของวอร์ดนั้น แอปจะ<b>ดังและเด้งแจ้งเตือน</b> หน้าแรกบอกว่าพร้อมรับกี่ใบ</li>
@@ -1300,7 +1300,7 @@ function showHelp(){
   $('#see-guide').onclick=()=>{document.querySelector('.modal').remove();showGuide()};
 }
 /* ---------- ผู้ช่วยน้องสไลด์ (กดเลือกคำถาม ไม่ใช้ AI) ---------- */
-const CALL='<span class="call">8133</span>';
+const CALL='<span class="call">9121</span>';
 const FAQ=[
  {g:'การตาม Slide',q:'ตาม Slide ต้องทำอะไรบ้าง',a:'ขั้นตอนใหม่ (ไม่ใช้กระดาษ) มีดังนี้ครับ\n1. พยาบาลกด "สั่งตามสไลด์" จากวอร์ด กรอก HN วันเวลาส่งตรวจ วอร์ด และเหตุผล\n2. ออร์เดอร์ขึ้นที่แลปทันที แลปหาสไลด์แล้วกด "พบสไลด์"\n3. แอปขึ้น ✅ พร้อมรับ และเด้งแจ้งเตือน\n4. เจ้าหน้าที่รับสไลด์มารับที่แลป สแกนบาร์โค้ดบนสไลด์ทุกแผ่นก่อนนำออกไปครับ',n:[18,2,3]},
  {g:'การตาม Slide',q:'แลปหาสไลด์ไม่เจอ ทำอย่างไร',a:'ถ้าแลปหาไม่เจอ หน้าแรกจะขึ้น ❌ หาไม่เจอ พร้อมเหตุผลที่แลปแจ้งไว้ครับ\nสอบถามรายละเอียดได้ที่ '+CALL+' ครับ',n:[3,6,7]},
@@ -1330,7 +1330,7 @@ function openAssistant(){
   const chat=$('#chat'),chips=$('#chips');
   const ask=i=>{const f=FAQ[i];
     chat.insertAdjacentHTML('beforeend',`<div class="msg me"><div class="txt">${esc(f.q)}</div></div>
-      <div class="msg"><div class="av">${botSvg()}</div><div class="txt">${esc(f.a).replace(/&lt;span class=&quot;call&quot;&gt;8133&lt;\/span&gt;/g,CALL)}${f.go?'<div class="go"><button class="btn btn-blue" data-go="search">เปิดหน้าค้นหาสถานะสไลด์</button></div>':''}</div></div>`);
+      <div class="msg"><div class="av">${botSvg()}</div><div class="txt">${esc(f.a).replace(/&lt;span class=&quot;call&quot;&gt;9121&lt;\/span&gt;/g,CALL)}${f.go?'<div class="go"><button class="btn btn-blue" data-go="search">เปิดหน้าค้นหาสถานะสไลด์</button></div>':''}</div></div>`);
     chat.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{document.querySelector('.modal').remove();mode='ward';view='search';render()});
     const next=(f.n||[]).map(x=>x-1).filter(x=>x!==i);
     chips.innerHTML=(next.length?'<div class="chips"><h4>คำถามที่เกี่ยวข้อง</h4></div>'+chipsHtml(next):'')+'<div class="chips" style="margin-top:6px"><button class="chip" data-all="1">ดูคำถามทั้งหมด</button></div>';
@@ -1628,7 +1628,7 @@ function vDown(msg){
     <h2 style="text-align:center;margin:0">${off?'ไม่มีอินเทอร์เน็ต 📶':'เชื่อมต่อไม่ได้ 📶'}</h2>
     <div class="alert warn" style="text-align:center;line-height:1.7">${off?'มือถือเครื่องนี้ไม่ได้ต่ออินเทอร์เน็ต':'ตอนนี้ต่อเข้าระบบไม่ได้'}<br><b>ตรวจ Wi-Fi หรือเน็ตมือถือ แล้วลองใหม่ครับ</b></div>
     <ol class="paper-steps"><li>ดูว่าเปิด <b>Wi-Fi</b> หรือ <b>เน็ตมือถือ</b> อยู่ และสัญญาณไม่หลุด</li><li>ลองเปิดเว็บอื่น ถ้าเปิดไม่ได้ แปลว่าเน็ตของเครื่องมีปัญหา</li><li>ต่อเน็ตได้แล้ว กด <b>ลองเชื่อมต่อใหม่</b> (แอปลองใหม่เองทุก 1 นาที)</li></ol>
-    <div class="alert info" style="text-align:center">ถ้าต่อเน็ตได้แต่ยังเข้าไม่ได้ โทรห้องปฏิบัติการ <b>8133</b><br><span class="small">ถ้าระบบมีปัญหาจริง ผู้ดูแลจะประกาศให้ใช้ใบตามสไลด์ (กระดาษ) ในแอปเอง</span></div>
+    <div class="alert info" style="text-align:center">ถ้าต่อเน็ตได้แต่ยังเข้าไม่ได้ โทรห้องปฏิบัติการ <b>9121</b><br><span class="small">ถ้าระบบมีปัญหาจริง ผู้ดูแลจะประกาศให้ใช้ใบตามสไลด์ (กระดาษ) ในแอปเอง</span></div>
     <button class="btn btn-block" id="dn-re">ลองเชื่อมต่อใหม่</button></section></div>`;
   $('#dn-re').onclick=()=>location.reload();
   clearTimeout(window.__dnT);window.__dnT=setTimeout(()=>location.reload(),60000);
@@ -1640,7 +1640,7 @@ function vMaint(){
     <h2 style="text-align:center;margin:0">งดใช้แอปชั่วคราว 📝</h2>
     <div class="alert warn" style="text-align:center;line-height:1.7">ห้องปฏิบัติการประกาศ<br><b>ให้ใช้ใบตามสไลด์ (กระดาษ) แบบเดิม</b></div>
     ${PAPER_STEPS}
-    <div class="alert info" style="text-align:center">สอบถามห้องปฏิบัติการ <b>8133</b></div>
+    <div class="alert info" style="text-align:center">สอบถามห้องปฏิบัติการ <b>9121</b></div>
     <button class="btn btn-soft btn-block" id="mt-re">ลองเปิดใหม่</button>
     <button class="linkbtn" id="mt-lab" style="align-self:center;font-size:.82rem">สำหรับเจ้าหน้าที่ห้องปฏิบัติการ</button></section></div>`;
     $('#mt-re').onclick=()=>location.reload();
@@ -1650,7 +1650,7 @@ function vMaint(){
     <div class="eyebrow" style="text-align:center">ตาม Slide CBC</div>
     <h2 style="text-align:center;margin:0">แอปอยู่ระหว่างการพัฒนา 🚧</h2>
     <p style="text-align:center;margin:0;line-height:1.7">ขณะนี้ยังไม่เปิดให้ใช้งานครับ<br>หากเปิดใช้งานแล้ว ห้องปฏิบัติการจะแจ้งให้ทราบอีกครั้ง</p>
-    <div class="alert info" style="text-align:center">ระหว่างนี้ ติดตามสไลด์ตามขั้นตอนเดิมได้เลยครับ<br>สอบถามได้ที่ห้องปฏิบัติการ <b>8133</b></div>
+    <div class="alert info" style="text-align:center">ระหว่างนี้ ติดตามสไลด์ตามขั้นตอนเดิมได้เลยครับ<br>สอบถามได้ที่ห้องปฏิบัติการ <b>9121</b></div>
     <button class="btn btn-soft btn-block" id="mt-re">ลองเปิดใหม่</button>
     <button class="linkbtn" id="mt-lab" style="align-self:center;font-size:.82rem">สำหรับเจ้าหน้าที่ห้องปฏิบัติการ</button></section></div>`;
   $('#mt-re').onclick=()=>location.reload();
@@ -1729,7 +1729,7 @@ function liveHtml(rows){
       ${r.state==='nf'?`<span class="small nf-why">เหตุผล: ${esc(r.nfReason)}</span>`:''}</span>
       <span class="state">${r.state==='out'?`<b>📦 รับไปแล้ว</b><small class="muted">โดย ${esc(r.recvName.split(' ')[0])} · ${esc(String(r.recvAt).slice(-5))} น.</small>`
         :r.state==='ready'&&r.claimName?`<b class="hema-ok">🚶 ${esc(r.claimName)} กำลังไปรับ</b><small class="muted">ที่${PICK_TH[r.pickup]||'แลป IPD'}</small>`
-        :r.state==='ready'?`<b class="hema-ok">✅ พร้อมรับ</b><small class="muted">รับที่${PICK_TH[r.pickup]||'แลป IPD'}</small>`:r.state==='sent'?'<b>🚀 อยู่ในกระสวย</b><small class="muted">กำลังส่งไป OPD</small>':r.state==='nf'?'<b class="nf-t">❌ หาไม่เจอ</b><small class="muted">โทร 8133</small>':'แลปกำลังหา'}</span></div>`).join('')}
+        :r.state==='ready'?`<b class="hema-ok">✅ พร้อมรับ</b><small class="muted">รับที่${PICK_TH[r.pickup]||'แลป IPD'}</small>`:r.state==='sent'?'<b>🚀 อยู่ในกระสวย</b><small class="muted">กำลังส่งไป OPD</small>':r.state==='nf'?'<b class="nf-t">❌ หาไม่เจอ</b><small class="muted">โทร 9121</small>':'แลปกำลังหา'}</span></div>`).join('')}
   <div class="notif"><button class="switch" id="nt-sw" role="switch" aria-checked="${notifOn()}" aria-label="แจ้งเตือนเด้งบนมือถือ"></button>แจ้งเตือนเด้งเมื่อแลปพบสไลด์ (แม้ปิดแอปอยู่)</div>`;
 }
 function drawLive(){
@@ -1999,7 +1999,7 @@ function vInc(){
       <dt>วอร์ด</dt><dd>${esc(r.ward)}</dd><dt>วันเวลาส่งตรวจ</dt><dd>${esc(r.specAt||'–')}</dd>
       <dt>สั่งตามโดย</dt><dd>${esc(r.reqName)} · ${esc(r.reqAt)}</dd></dl>
       <button type="button" class="btn btn-blue btn-block" id="to-out">ไปที่บันทึกรับสไลด์ (สีฟ้า)</button>
-      <div class="small">หากแน่ใจว่าเป็นสไลด์ของการส่งตรวจคนละครั้ง กรุณาสอบถามห้องปฏิบัติการที่ <span class="call">8133</span> ครับ</div></div>`;
+      <div class="small">หากแน่ใจว่าเป็นสไลด์ของการส่งตรวจคนละครั้ง กรุณาสอบถามห้องปฏิบัติการที่ <span class="call">9121</span> ครับ</div></div>`;
     $('#to-out').onclick=()=>{carryOut={sample:$('#i-sample').value.trim(),hn:r.hn,specAt:r.specAt};view='checkout';render()};
     w.scrollIntoView({behavior:'smooth',block:'center'});
     if(navigator.vibrate)navigator.vibrate([120,80,120]);return true};
@@ -2046,7 +2046,7 @@ function vSearch(){
     searchQ=q;busy(b,true,'กำลังค้นหา…');
     try{const rows=await run('apiSearch',store.get(TOKEN_KEY),q);
       box.innerHTML=rows.length?`<div class="small muted">พบ ${rows.length} รายการ</div>`+rows.map(card).join(''):
-        `<div class="empty"><div class="art sm">${artSearch}</div></div><div class="alert warn">ไม่พบข้อมูลของ ${esc(q)} ใน 7 วันล่าสุด\n• ถ้าเป็น Slide include แปลว่ายังไม่มีใครบันทึกรับ ลองหาในตะกร้าอีกครั้ง\n• หากยังไม่พบ สอบถามได้ที่ 8133</div>`;
+        `<div class="empty"><div class="art sm">${artSearch}</div></div><div class="alert warn">ไม่พบข้อมูลของ ${esc(q)} ใน 7 วันล่าสุด\n• ถ้าเป็น Slide include แปลว่ายังไม่มีใครบันทึกรับ ลองหาในตะกร้าอีกครั้ง\n• หากยังไม่พบ สอบถามได้ที่ 9121</div>`;
       box.scrollIntoView({behavior:'smooth',block:'start'})}
     catch(err){$('#err').innerHTML=errBox(err.message)}
     busy(b,false)};
@@ -2153,7 +2153,7 @@ function bindRoleWard(box,id){bindCombo(id);const t=()=>{const r=(document.query
   document.querySelectorAll('input[name=role]').forEach(x=>x.addEventListener('change',t));t()}
 function vRole(){
   app.innerHTML=`<div class="col"><section class="panel"><div class="eyebrow">${ME.role?'บทบาทของฉัน':'ระบบใหม่: ไม่ใช้กระดาษ'}</div><h2>เลือกบทบาทของคุณ</h2>
-    <p class="small muted" style="margin:4px 0 10px">เลือกได้ครั้งเดียว แต่ละบทบาทจะเห็นปุ่มไม่เหมือนกัน หากเลือกผิด ติดต่อห้องปฏิบัติการ 8133</p>
+    <p class="small muted" style="margin:4px 0 10px">เลือกได้ครั้งเดียว แต่ละบทบาทจะเห็นปุ่มไม่เหมือนกัน หากเลือกผิด ติดต่อห้องปฏิบัติการ 9121</p>
     <form id="f" class="form" novalidate>${rolePick(ME.role||'')}<div id="v-wbox" ${ME.role==='nurse'?'':'hidden'}>${wardCombo('v-ward',ME.ward||'','วอร์ดของคุณ')}</div><div id="err"></div>
     <button class="btn btn-teal btn-block" type="submit">บันทึกบทบาท</button></form>
     </section></div>`;
