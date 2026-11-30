@@ -1563,27 +1563,24 @@ function vOpd(){
 function ciSheet(){
   const days=[0,1,2].map(i=>{const t=new Date(Date.now()-i*864e5);return {v:t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate()),l:['วันนี้','เมื่อวาน','2 วันก่อน'][i]}});
   const sh=openSheet(`<div class="eyebrow">Slide include · ตะกร้า OPD / VIP</div><h2>สแกน include ลงตะกร้า</h2>
-    <p class="small muted" style="margin:0">ผู้สแกน: <b>${esc(opdBy())}</b> · เลือกวันที่ส่งตรวจครั้งเดียว แล้วสแกน Sample No. รัว ๆ ได้เลย ไม่ต้องใส่ HN</p>
-    <div class="field" style="margin:0"><span class="lab">1. วันที่ส่งตรวจ</span><div class="rng" role="group" aria-label="วันที่ส่งตรวจ">${days.map(x=>`<button type="button" data-cid="${x.v}" aria-pressed="${ciDate===x.v}">${x.l}</button>`).join('')}</div>
-      <div id="ci-dmsg" class="small muted" style="margin-top:4px">${ciDate?'วันที่ส่งตรวจ '+esc(thDate(ciDate)):'ยังไม่ได้เลือกวันที่ส่งตรวจ'}</div></div>
-    <span class="lab">2. สแกน Sample No.</span>
+    <p class="small muted" style="margin:0">ผู้สแกน: <b>${esc(opdBy())}</b> · สแกน Sample No. รัว ๆ ได้เลย ไม่ต้องใส่ HN · วันที่ส่งตรวจอ่านจาก Sample No. ให้เอง</p>
+    <span class="lab">สแกน Sample No.</span>
     <button class="btn btn-block hema-shot" id="ci-cam" style="background:var(--violet);color:#fff">${icCam}สแกนต่อเนื่องด้วยกล้อง</button>
     <div class="field" style="margin:0"><label for="ci-usb">หรือใช้เครื่องสแกน / พิมพ์ แล้วกด Enter</label><input class="input mono" id="ci-usb" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="ยิงบาร์โค้ด include"></div>
     <div id="ci-sess"></div>
     <button class="btn btn-soft btn-block" data-close>ปิด</button>`);
   const el=sh.el;drawCiSess();
-  el.querySelectorAll('[data-cid]').forEach(b=>b.onclick=()=>{ciDate=b.dataset.cid;el.querySelectorAll('[data-cid]').forEach(x=>x.setAttribute('aria-pressed',x===b));el.querySelector('#ci-dmsg').textContent='วันที่ส่งตรวจ '+thDate(ciDate);el.querySelector('#ci-usb').focus()});
-  const ok=()=>{if(!ciDate){toast('เลือกวันที่ส่งตรวจก่อนสแกน include');errBeep();return false}return true};
+  const ok=()=>true;
   el.querySelector('#ci-cam').onclick=()=>{if(ok())openScanner(ciOne,'สแกน Slide include (ตะกร้า OPD / VIP)',{keep:true})};
   const cu=el.querySelector('#ci-usb');cu.oninput=()=>{cu.value=cu.value.replace(/\D/g,'')};
   cu.onkeydown=async e=>{if(e.key!=='Enter')return;e.preventDefault();const v=cu.value;cu.value='';if(!v||!ok())return;const r=await ciOne(v);r.ok?beep():errBeep()};
-  if(ciDate&&innerWidth>=1024)setTimeout(()=>cu.focus(),50);
+  if(innerWidth>=1024)setTimeout(()=>cu.focus(),50);
 }
 let ciDate='',ciSess=[];
 async function ciOne(code){const t=new Date(),time=p2(t.getHours())+':'+p2(t.getMinutes());
   {const se=sampleErr(code);if(se){ciSess.unshift({s:code,ok:false,m:se,time});drawCiSess();buzz();return {ok:false,msg:se}}}
   if(ciSess.some(x=>x.ok&&x.s===code))return {ok:true,msg:'สแกนแผ่นนี้ไปแล้ว'};
-  try{const r=await run('apiHematoReady',opdPin,{sample:code,specDate:ciDate,site:'opd',ctr:CTR,by:opdBy()});
+  try{const r=await run('apiHematoReady',opdPin,{sample:code,specDate:dateFromSample(code),site:'opd',ctr:CTR,by:opdBy()});
     const m=r.newly?`ลงตะกร้าแล้ว · ตรงกับออร์เดอร์ ${r.newly} ใบ (แจ้งวอร์ดแล้ว)`:r.again?'อยู่ในตะกร้าแล้ว':'ลงตะกร้าแล้ว · พร้อมให้ตาม';
     if(r.newly)flushPush();ciSess.unshift({s:code,ok:true,m,time,id:r.ready.id});drawCiSess();loadOpd();return {ok:true,msg:m}}
   catch(err){ciSess.unshift({s:code,ok:false,m:err.message,time});drawCiSess();return {ok:false,msg:err.message}}}
@@ -1614,7 +1611,7 @@ function drawOpd(){const box=$('#opd-body');if(!box||!opdData)return;
     <div class="small"><b>${esc(r.ward)}</b> · ส่งตรวจ ${esc(r.specAt||'–')}</div><div class="small">Sample: <span class="mono">${r.sample?esc(r.sample):'<span class="muted">ไม่ระบุ</span>'}</span></div>
     ${r.reason?`<div class="small q-why">เหตุผล: ${esc(r.reason)}</div>`:''}<div class="small muted">สั่งโดย ${esc(r.reqName)} · ${esc(String(r.reqAt).slice(-5))} น.</div>
     ${nf?`<div class="small nf-why">${esc(r.nfReason)} · ${esc(r.nfBy)}</div>`:''}
-    <div class="qa">${nf?`<button class="btn btn-ghost" data-vb="${r.row}">ย้อนเป็นรอหา</button>`:`<button class="btn btn-teal" data-vf="${r.row}">พบสไลด์ · สแกน</button><button class="btn btn-ghost" data-vn="${r.row}">หาไม่เจอ</button><button class="btn btn-ghost" data-vr="${r.row}" style="color:var(--bad)">ปฏิเสธ</button>`}</div></div>`};
+    <div class="qa">${nf?`<button class="btn btn-ghost" data-vb="${r.row}">ย้อนเป็นรอหา</button>`:`<button class="btn btn-teal" data-vf="${r.row}">พบสไลด์ · สแกน</button><button class="btn btn-ghost" data-vr="${r.row}" style="color:var(--bad)">ปฏิเสธ</button>`}</div></div>`};
   const incH=sec('🧪 Slide include OPD / VIP (ตะกร้าเดียวกัน ที่เคาน์เตอร์ OPD)',d.inc.length,'inc',d.inc.map(x=>`<div class="qc inc"><div class="qh"><b class="mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)}</b></div><div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')}</div></div>`).join(''),'ไม่มี');
   box.innerHTML=(CTR==='vip'?sec('🔔 คิวหาสไลด์ (Slide VIP + Slide OPD นอกเวลา)',vq.length,'',vq.map(r=>qcard(r)).join(''),'ไม่มีออร์เดอร์ค้าง 👍')
       +sec('✅ พบแล้ว · นำไปไว้เคาน์เตอร์ OPD รอมารับ',d.ready.length,'ok',d.ready.map(r=>card(r,'ready')).join(''),'ไม่มี')+incH
@@ -2418,7 +2415,7 @@ function qCard(r,kind){const m=mins(r.reqTs),late=kind==='wait'&&m>=30;
     ${r.reason?`<div class="small q-why">เหตุผล: ${esc(r.reason)}</div>`:''}
     <div class="small muted">สั่งโดย ${esc(r.reqName)} · ${esc(String(r.reqAt).slice(-5))} น.</div>
     ${kind==='ready'?`<div class="small muted">ยืนยันโดย ${esc(r.readyBy)}</div>`:''}${kind==='sent'?`<div class="small muted">ส่งโดย ${esc(r.sentBy)} · รอ${esc(PICK_TH[r.pickup]||'เคาน์เตอร์')} สแกนรับ</div>`:''}${kind==='nf'?`<div class="small nf-why">${esc(r.nfReason)} · ${esc(r.nfBy)}</div>`:''}
-    <div class="qa">${kind==='wait'?`<button class="btn btn-teal" data-qf="${r.row}">${r.queue==='hema'?'พบสไลด์ · ส่ง':'พบสไลด์ · สแกน'}</button><button class="btn btn-ghost" data-qn="${r.row}">หาไม่เจอ</button>`
+    <div class="qa">${kind==='wait'?`<button class="btn btn-teal" data-qf="${r.row}">${r.queue==='hema'?'พบสไลด์ · ส่ง':'พบสไลด์ · สแกน'}</button>`
       :`<button class="btn btn-ghost" data-qb="${r.row}">ย้อนเป็นรอหา</button>`}${kind==='wait'?`<button class="btn btn-ghost" data-qr="${r.row}" style="color:var(--bad)">ปฏิเสธ</button>`:''}<button class="btn btn-ghost" data-ql="${r.row}" title="พิมพ์สติกเกอร์ออร์เดอร์นี้" aria-label="พิมพ์สติกเกอร์ HN ${esc(r.hn)}">🖨️ สติกเกอร์</button></div></div>`}
 function drawQueue(){const box=$('#q-body');if(!box)return;
   if(!qData)return;if(qData.__err){box.innerHTML=errBox(qData.__err);return}
@@ -2442,7 +2439,7 @@ function drawQueue(){const box=$('#q-body');if(!box)return;
 }
 const ctrOk=r=>!qData||qData.opdOpen;
 function rejectSheet(r,pin,ctr,by,done){if(!r)return;
-  const R=['ข้อมูลไม่ถูกต้อง / ไม่ครบ','Sample No. ไม่ตรงกับ HN','สั่งซ้ำ','ไม่ใช่สไลด์ CBC','เกินระยะเก็บสไลด์'];
+  const R=['ข้อมูลไม่ถูกต้อง / ไม่ครบ','Sample No. ไม่ตรงกับ HN','หาสไลด์ไม่พบ','สั่งซ้ำ','ไม่ใช่สไลด์ CBC','เกินระยะเก็บสไลด์'];
   const sh=openSheet(`<div class="eyebrow">ปฏิเสธออร์เดอร์ · ${esc(r.ward)}</div><h2 class="mono">HN ${esc(r.hn)}</h2>
     <div class="small muted">Sample ${esc(r.sample||'–')} · สั่งโดย ${esc(r.reqName)}</div>
     <div class="rng" role="group" aria-label="เหตุผล">${R.map(x=>`<button type="button" data-r="${esc(x)}">${esc(x)}</button>`).join('')}</div>
@@ -3130,36 +3127,29 @@ function renderHema(){
   const chips=[[dd(0),'วันนี้'],[dd(1),'เมื่อวาน'],[dd(2),'2 วันก่อน'],[dd(3),'3 วันก่อน']];
   app.innerHTML=`<div class="wide">${labTabs()}<div class="hema-grid">
     <section class="panel hema"><div><div class="eyebrow">Include / ห้อง Hemato</div><h2 style="margin:2px 0 0">สแกนสไลด์ include พร้อมรับ</h2>
-      <p class="small muted" style="margin:4px 0 0">เลือกวันที่ส่งตรวจครั้งเดียว แล้วสแกน Sample No. รัว ๆ ได้เลย ไม่ต้องใส่ HN</p></div>
+      <p class="small muted" style="margin:4px 0 0">สแกน Sample No. รัว ๆ ได้เลย ไม่ต้องใส่ HN · วันที่ส่งตรวจอ่านจาก Sample No. ให้เอง</p></div>
     <div class="field"><label for="h-by">ชื่อผู้สแกน <span class="opt">(จำไว้ในเครื่องนี้)</span></label><input class="input" id="h-by" value="${esc(by)}" placeholder="เช่น ชื่อเล่น" maxlength="60"></div>
-    <div class="field"><span class="lab">1. วันที่ส่งตรวจ</span>
-      <div class="hd-chips">${chips.map(([v,l])=>`<button type="button" class="daychip" data-hd="${v}" aria-pressed="${hemaDate===v}">${l}<small>${thDate(v)}</small></button>`).join('')}</div>
-      <input class="input" id="h-date" type="date" max="${today}" value="${esc(hemaDate)}" aria-label="หรือเลือกวันอื่น"></div>
-    <div id="h-dmsg"></div>
-    <div class="field" style="margin:0"><span class="lab">2. สไลด์ของ</span><div class="site-pick sm" role="group">
+    <div class="field" style="margin:0"><span class="lab">1. สไลด์ของ</span><div class="site-pick sm" role="group">
       <button type="button" data-hs="ipd" aria-pressed="${hemaSite==='ipd'}"><b>IPD</b></button><button type="button" data-hs="opd" aria-pressed="${hemaSite==='opd'}"><b>OPD / VIP</b><small>ตะกร้าเดียวกัน</small></button></div></div>
-    <span class="lab" style="font-weight:700">3. สแกน Sample No.</span>
+    <span class="lab" style="font-weight:700">2. สแกน Sample No.</span>
     <button class="btn btn-teal btn-block hema-shot" id="h-rapid">${icCam}สแกนต่อเนื่องด้วยกล้อง</button>
     <div class="field" style="margin:0"><label for="h-usb">หรือใช้เครื่องสแกน / พิมพ์ แล้วกด Enter</label>
       <input class="input mono" id="h-usb" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="คลิกที่ช่องนี้ แล้วยิงบาร์โค้ดได้เลย"></div>
-    <div class="small muted">ระบบตรวจให้ว่า Sample No. ตรงกับวันส่งตรวจที่เลือก (วันเดียวกันหรือวันถัดไป) · สแกนซ้ำแผ่นเดิมไม่บันทึกซ้ำ</div></section>
+    <div class="small muted">วันที่ส่งตรวจ = วัน/เดือนใน Sample No. (2 หลักแรก = วัน, 2 หลักถัดไป = เดือน) · สแกนซ้ำแผ่นเดิมไม่บันทึกซ้ำ</div></section>
     <div class="hema-side"><div class="section-h" style="margin-top:0"><h3>สแกนรอบนี้ · <span id="h-n">${hemaSess.filter(x=>x.ok).length}</span> แผ่น</h3></div>
     <section class="panel" id="h-sess">${hemaSessHtml()}</section>
     <div class="section-h"><h3>แจ้งพร้อมแล้ว (2 วันล่าสุด)</h3><button class="linkbtn" id="h-ref">รีเฟรช</button></div>
     <section class="panel" id="h-list"><div class="sk" style="height:80px"></div></section></div></div></div>`;
   bindTabs();
   $('#h-by').oninput=e=>store.set('cbcHemaBy',e.target.value.trim());
-  const setD=v=>{hemaDate=v;$('#h-date').value=v;app.querySelectorAll('[data-hd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hd===v));$('#h-dmsg').innerHTML=v?`<div class="flag ok">วันที่ส่งตรวจ: ${thDate(v)}</div>`:''};
-  app.querySelectorAll('[data-hd]').forEach(b=>b.onclick=()=>setD(b.dataset.hd));
   app.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{hemaSite=b.dataset.hs;store.set('cbcHemaSite',hemaSite);app.querySelectorAll('[data-hs]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  $('#h-date').onchange=e=>setD(e.target.value);if(hemaDate)setD(hemaDate);
-  const need=()=>{if(!hemaDate){$('#h-dmsg').innerHTML=errBox('เลือกวันที่ส่งตรวจก่อนสแกน');errBeep();return false}if(!hemaSite){toast('เลือกว่าเป็นสไลด์ IPD หรือ OPD ก่อน');errBeep();return false}if(!$('#h-by').value.trim()){toast('กรอกชื่อผู้สแกนก่อนครับ');$('#h-by').focus();return false}return true};
-  $('#h-rapid').onclick=()=>{if(need())openScanner(hemaOne,'สแกนต่อเนื่อง · '+thDate(hemaDate),{keep:true})};
+  const need=()=>{if(!hemaSite){toast('เลือกว่าเป็นสไลด์ IPD หรือ OPD ก่อน');errBeep();return false}if(!$('#h-by').value.trim()){toast('กรอกชื่อผู้สแกนก่อนครับ');$('#h-by').focus();return false}return true};
+  $('#h-rapid').onclick=()=>{if(need())openScanner(hemaOne,'สแกนต่อเนื่อง · Slide include',{keep:true})};
   const u=$('#h-usb');u.onkeydown=async e=>{if(e.key!=='Enter')return;e.preventDefault();const v=u.value.replace(/\D/g,'');u.value='';if(!v)return;if(!need())return;
     const r=await hemaOne(v);r.ok?beep():errBeep()};
   u.oninput=()=>{u.value=u.value.replace(/\D/g,'')};
   $('#h-ref').onclick=loadHema;if(hemaItems)drawHemaList();loadHema();
-  if(innerWidth>=1024)setTimeout(()=>{if(hemaDate)u.focus()},50);
+  if(innerWidth>=1024)setTimeout(()=>u.focus(),50);
 }
 let hemaDate='',hemaSess=[],hemaSite=store.get('cbcHemaSite')||'';
 function hemaSessHtml(){return hemaSess.length?`<div class="mylist">${hemaSess.slice(0,40).map(x=>`<div class="it ${x.ok?'out':'in'}"><div style="min-width:0"><div class="mono" style="font-weight:600">${esc(x.sample)}</div><div class="small ${x.ok?'muted':'nf-why'}">${esc(x.msg)} · ${esc(x.time)}</div></div>${x.ok&&x.id?`<button class="linkbtn" data-hsu="${x.id}" style="font-size:.82rem">ยกเลิก</button>`:''}</div>`).join('')}</div>`:'<div class="small muted" style="text-align:center;padding:12px">ยังไม่ได้สแกน</div>'}
@@ -3170,7 +3160,7 @@ function hemaOne(code){ // บันทึกทีละแผ่น (เรี
   const job=hemaBusy.then(async()=>{const t=new Date(),time=p2(t.getHours())+':'+p2(t.getMinutes())+':'+p2(t.getSeconds());
     {const se=sampleErr(code);if(se){const it={sample:code,ok:false,msg:se,time};hemaSess.unshift(it);drawHemaSess();buzz();return it}}
     if(hemaSess.some(x=>x.ok&&x.sample===code)){return {ok:true,msg:'สแกนแผ่นนี้ไปแล้ว'}}
-    try{const r=await run('apiHematoReady',labPin,{sample:code,specDate:hemaDate,site:hemaSite,by:store.get('cbcHemaBy')||labBy()||''});
+    try{const r=await run('apiHematoReady',labPin,{sample:code,specDate:dateFromSample(code),site:hemaSite,by:store.get('cbcHemaBy')||labBy()||''});
       const msg=(hemaSite==='opd'?'OPD/VIP · ':'IPD · ')+(r.newly?`พร้อมรับ · ตรงกับออร์เดอร์ ${r.newly} ใบ (แจ้งวอร์ดแล้ว)`:r.again?'แจ้งพร้อมไว้แล้ว':'พร้อมรับ');
       if(r.newly)flushPush();const it={sample:code,ok:true,msg,time,id:r.ready.id};hemaSess.unshift(it);drawHemaSess();clearTimeout(hemaLT);hemaLT=setTimeout(loadHema,900);return it}
     catch(err){if(hemaErr(err))return {ok:false,msg:err.message};const it={sample:code,ok:false,msg:err.message,time};hemaSess.unshift(it);drawHemaSess();return it}});
