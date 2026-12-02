@@ -2345,9 +2345,9 @@ function lblSize(){const v=String(store.get(LBL_SIZE)||'101.6x38').split('x').ma
 function lblHtmlSmall(rows,w,h){const k=Math.max(0.9,Math.min(h/22,w/50,1.4)),f=x=>(x*k).toFixed(2)+'mm',dot=25.4/LBL_PRNS[lblPrn()].dpi,bh=Math.max(4.5,h*0.34),side=Math.max(4.5,5.2*k);
   const fit=code=>{const n=[...code128(code)].reduce((a,b)=>a+ +b,0)+20,avail=w-3.4-side;let m=Math.round(0.375/dot);while(m>2&&n*m*dot>avail)m--;return m*dot};
   const one=r=>{const code=r.sample||String(r.row);return `<div class="lb"><div class="mn"><div class="in">
-      <div class="r1"><b class="sn">${esc(code)}</b><span class="dt">${esc(lblDate(r).replace(/^(\d{2}\/\d{2})\/\d{2} /,'$1 '))} · <b>${esc(lblNick(r))}</b></span></div>
+      <div class="r1"><b class="sn">${esc(code)}</b><span class="wd">${esc(SITE_TH[r.site]||'IPD')} · ${esc(r.ward)}</span></div>
       <div class="bc">${barSvg(code,fit(code),bh.toFixed(1))}</div>
-      <div class="r3"><b class="hn">HN ${esc(r.hn)}</b><span class="wd">${esc(SITE_TH[r.site]||'IPD')} · ${esc(r.ward)}</span></div></div></div>
+      <div class="r3"><b class="hn">HN ${esc(r.hn)}</b><span class="dt">${esc(lblDate(r))}</span></div></div></div>
     <div class="sd"><span>CBC</span></div></div>`};
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>สติกเกอร์</title><style>
 @page{size:${w}mm ${h}mm;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}
@@ -2357,7 +2357,7 @@ function lblHtmlSmall(rows,w,h){const k=Math.max(0.9,Math.min(h/22,w/50,1.4)),f=
 .in{height:100%;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(${lblOff()}mm)}
 .r1,.r3{display:flex;justify-content:space-between;align-items:baseline;gap:1.2mm;white-space:nowrap;min-width:0}
 .sn{font:700 ${f(3.3)}/1.15 Consolas,"Courier New",monospace;letter-spacing:0;flex:none}
-.dt{font-size:${f(2.6)};line-height:1.15;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dt{font-size:${f(2.75)};line-height:1.15;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .hn{font-size:${f(3.2)};line-height:1.2;font-weight:800;flex:none}
 .wd{font-size:${f(2.85)};line-height:1.3;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:right}
 .bc svg{margin:0 auto}
