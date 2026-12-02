@@ -510,6 +510,9 @@ tbody tr:hover{background:var(--surface-2)}
 .ltabs button svg{width:20px;height:20px}
 .ltabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1),0 0 0 1px var(--line)}
 .rng{display:flex;gap:4px;flex-wrap:wrap;align-items:center;background:var(--surface-3);border-radius:999px;padding:4px}
+.inc-tools{display:flex;flex-direction:column;gap:8px}.inc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.inc-row .lab{min-width:92px;font-weight:600;margin:0}
+.inc-all{display:flex;gap:6px;align-items:center;font-weight:600;cursor:pointer}.inc-ck{display:flex;align-items:center;padding-right:8px}.inc-ck input,.inc-all input{width:20px;height:20px}
+.mylist .it.inc{grid-template-columns:14px auto 1fr auto}.inc-act{display:flex;flex-direction:column;align-items:center;gap:4px}.inc-act .btn{min-height:40px;padding:6px 12px}
 .rng button{border:0;background:none;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer;color:var(--muted)}
 .rng button[aria-pressed="true"]{background:var(--surface);color:var(--teal);box-shadow:var(--shadow-1)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -745,7 +748,7 @@ const RPC={apiInit:['api_init','p_token'],apiRegister:['api_register','d'],apiLo
   apiIncludeCheck:['api_include_check','p_token','d'],apiInclude:['api_include','p_token','d'],apiSearch:['api_search','p_token','q'],
   apiLabList:['api_lab_list','p_pin'],apiLabStats:['api_lab_stats','p_pin','p_days'],apiSetPhoto:['api_set_photo','p_token','p_id','p_path'],apiUndo:['api_undo','p_token','p_id','p_kind'],
   apiLabFix:['api_lab_fix','p_pin','p_id','p_action','p_reason'],apiLabStaff:['api_lab_staff','p_pin'],apiLabStaffSet:['api_lab_staff_set','p_pin','p_staff','p_state'],
-  apiLabBackups:['api_lab_backups','p_pin'],apiAdminWards:['api_admin_wards','p_pin'],apiLabFestSet:['api_lab_fest_set','p_pin','p_fest'],apiLabMaintSet:['api_lab_maint_set','p_pin','p_on'],apiLabModeSet:['api_lab_mode_set','p_pin','p_mode'],apiLabKpi:['api_lab_kpi','p_pin','p_from','p_to'],apiLabReject:['api_lab_reject','p_pin','p_row','d'],apiLabSearch:['api_lab_search','p_pin','p_ctr','q'],apiFbSend:['api_fb_send','p_token','p_msg'],apiFbMine:['api_fb_mine','p_token'],apiFbUnread:['api_fb_unread','p_token'],apiFbList:['api_fb_list','p_pin'],apiFbThread:['api_fb_thread','p_pin','p_staff'],apiFbReply:['api_fb_reply','p_pin','p_staff','p_msg'],apiVipList:['api_vip_list','p_pin'],apiVipArrive:['api_vip_arrive','p_pin','d'],apiVipAct:['api_vip_act','p_pin','p_row','d'],apiHematoReady:['api_hemato_ready','p_pin','d'],apiHematoList:['api_hemato_list','p_pin'],apiHematoUndo:['api_hemato_undo','p_pin','p_ready'],apiSetRole:['api_set_role','p_token','p_role'],apiClaim:['api_claim','p_token','p_rows','p_on'],apiWardPorters:['api_ward_porters','p_token','p_ward'],apiTimeline:['api_rec_timeline','p_token','p_row'],apiSetWard:['api_set_ward','p_token','p_ward'],apiSetPwards:['api_set_pwards','p_token','p_wards'],apiPushSub:['api_push_sub','p_token','sub'],apiLabPushSub:['api_lab_push_sub','p_pin','sub','p_on'],apiPushUnsub:['api_push_unsub','p_endpoint'],apiLabQueue:['api_lab_queue','p_pin'],apiLabReady:['api_lab_ready','p_pin','p_row','d'],apiLabNf:['api_lab_nf','p_pin','p_row','d'],apiLabBack:['api_lab_back','p_pin','p_row','d'],apiPickFind:['api_pick_find','p_token','p_sample','p_at'],apiOpdList:['api_opd_list','p_pin'],apiOpdArrive:['api_opd_arrive','p_pin','d'],apiAdminOpd:['api_admin_opd','p_pin','p_data'],apiPickList:['api_pick_list','p_token'],apiLabAudit:['api_lab_audit','p_pin','q','p_days'],apiAdminWardSave:['api_admin_ward_save','p_pin','p_action','p_name','p_new'],apiLabPurge:['api_lab_purge','p_pin','p_month','p_confirm']};
+  apiLabBackups:['api_lab_backups','p_pin'],apiAdminWards:['api_admin_wards','p_pin'],apiLabFestSet:['api_lab_fest_set','p_pin','p_fest'],apiLabMaintSet:['api_lab_maint_set','p_pin','p_on'],apiLabModeSet:['api_lab_mode_set','p_pin','p_mode'],apiLabKpi:['api_lab_kpi','p_pin','p_from','p_to'],apiLabReject:['api_lab_reject','p_pin','p_row','d'],apiLabSearch:['api_lab_search','p_pin','p_ctr','q'],apiFbSend:['api_fb_send','p_token','p_msg'],apiFbMine:['api_fb_mine','p_token'],apiFbUnread:['api_fb_unread','p_token'],apiFbList:['api_fb_list','p_pin'],apiFbThread:['api_fb_thread','p_pin','p_staff'],apiFbReply:['api_fb_reply','p_pin','p_staff','p_msg'],apiVipList:['api_vip_list','p_pin'],apiVipArrive:['api_vip_arrive','p_pin','d'],apiVipAct:['api_vip_act','p_pin','p_row','d'],apiHematoReady:['api_hemato_ready','p_pin','d'],apiHematoList:['api_hemato_list','p_pin'],apiHematoDay:['api_hemato_day','p_pin','p_day'],apiHematoUndo:['api_hemato_undo','p_pin','p_ready'],apiSetRole:['api_set_role','p_token','p_role'],apiClaim:['api_claim','p_token','p_rows','p_on'],apiWardPorters:['api_ward_porters','p_token','p_ward'],apiTimeline:['api_rec_timeline','p_token','p_row'],apiSetWard:['api_set_ward','p_token','p_ward'],apiSetPwards:['api_set_pwards','p_token','p_wards'],apiPushSub:['api_push_sub','p_token','sub'],apiLabPushSub:['api_lab_push_sub','p_pin','sub','p_on'],apiPushUnsub:['api_push_unsub','p_endpoint'],apiLabQueue:['api_lab_queue','p_pin'],apiLabReady:['api_lab_ready','p_pin','p_row','d'],apiLabNf:['api_lab_nf','p_pin','p_row','d'],apiLabBack:['api_lab_back','p_pin','p_row','d'],apiPickFind:['api_pick_find','p_token','p_sample','p_at'],apiOpdList:['api_opd_list','p_pin'],apiOpdArrive:['api_opd_arrive','p_pin','d'],apiAdminOpd:['api_admin_opd','p_pin','p_data'],apiPickList:['api_pick_list','p_token'],apiLabAudit:['api_lab_audit','p_pin','q','p_days'],apiAdminWardSave:['api_admin_ward_save','p_pin','p_action','p_name','p_new'],apiLabPurge:['api_lab_purge','p_pin','p_month','p_confirm']};
 /* คีย์แบบใหม่ (sb_publishable_…) ส่งใน apikey อย่างเดียว คีย์ anon แบบเดิม (eyJ…) ส่งใน Authorization ด้วย */
 const supaHead=extra=>Object.assign({apikey:SUPA_KEY},/^eyJ/.test(SUPA_KEY)?{Authorization:'Bearer '+SUPA_KEY}:{},extra||{});
 let NETFAIL=0;
@@ -2332,7 +2335,7 @@ const LBL_AUTO='cbcLblAuto',LBL_DONE='cbcLblDone';
 const lblAuto=()=>store.get(LBL_AUTO)==='1';
 function lblDone(){let o={};try{o=JSON.parse(store.get(LBL_DONE)||'{}')}catch(e){}return o}
 function lblMark(rows){const o=lblDone(),now=Date.now();rows.forEach(r=>o[r.row]=now);for(const k in o)if(now-o[k]>3*864e5)delete o[k];store.set(LBL_DONE,JSON.stringify(o))}
-function lblDate(r){const m=String(r.specAt||r.reqAt||'').match(/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})/);return m?`${m[1]}/${m[2]}/${String(+m[3]+543).slice(-2)} ${m[4]}`:''}
+function lblDate(r){const m=String(r.specAt||r.reqAt||'').match(/^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}:\d{2}))?/);return m?`${m[1]}/${m[2]}/${String(+m[3]+543).slice(-2)}${m[4]&&!r.dOnly?' '+m[4]:''}`:''}
 const lblNick=r=>{const n=String(r.reqName||''),m=n.match(/\(([^)]+)\)\s*$/);return (m?m[1]:n.split(' ')[0]).replace(/^(นาย|นางสาว|นาง|น\.ส\.)\s*/,'').trim()};
 const LBL_SIZE='cbcLblSize',LBL_PRN='cbcLblPrn',LBL_OFF='cbcLblOff';
 const lblOff=()=>{const v=+store.get(LBL_OFF);return v>=-5&&v<=5?v:0};
@@ -2347,10 +2350,10 @@ function lblHtmlSmall(rows,w,h){const k=Math.max(0.9,Math.min(h/22,w/50,1.4)),f=
   /* วอร์ดยาว: ย่อตัวหนังสือลงเองให้เห็นเต็ม (ไม่เล็กกว่า 2.0 มม.) */
   const wfs=t=>{const n=t.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g,'').length,room=w-4-3.3*k*6.1;return Math.max(1.9,Math.min(2.9*k,room/(n*0.62))).toFixed(2)+'mm'};
   const one=r=>{const code=r.sample||String(r.row),wt=String(r.ward||'');return `<div class="lb"><div class="in">
-      <div class="r1"><b class="sn">${esc(code)}</b><span class="wd" style="font-size:${wfs(wt)}">${esc(wt)}</span></div>
+      <div class="r1"><b class="sn">${esc(code)}</b>${wt?`<span class="wd" style="font-size:${wfs(wt)}">${esc(wt)}</span>`:''}</div>
       <div class="bd"><div class="sd sl"><span>${esc(SITE_TH[r.site]||'IPD')}</span></div><div class="bc">${barSvg(code,fit(code),bh.toFixed(1))}</div>
       <div class="sd"><span>CBC</span></div></div>
-      <div class="r3"><b class="hn">HN ${esc(r.hn)}</b><span class="dt">${esc(lblDate(r))}</span></div></div></div>`};
+      <div class="r3">${r.hn?`<b class="hn">HN ${esc(r.hn)}</b>`:'<span></span>'}<span class="dt">${esc(lblDate(r))}</span></div></div></div>`};
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>สติกเกอร์</title><style>
 @page{size:${w}mm ${h}mm;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}
 .lb{width:${w}mm;height:${h}mm;overflow:hidden;padding:${f(1.3)} 1.2mm ${f(1.3)} 1.8mm;page-break-after:always;break-after:page;font-family:Tahoma,"Leelawadee UI",Arial,sans-serif}
@@ -2373,9 +2376,9 @@ function lblHtml(rows){
   if(lblSize().w<75)return lblHtmlSmall(rows,lblSize().w,lblSize().h);
   const {w,h}=lblSize(),k=Math.min(h/20,1.5),mod=lblMod(k>=1.3),rw=k>=1.3?25:21,bh=Math.max(6.5,h*0.36);
   const one=r=>{const code=r.sample||String(r.row);return `<div class="lb"><div class="lf">
-      <div class="l1"><b>HN ${esc(r.hn)}</b><span>${esc(lblDate(r))}</span></div>
+      <div class="l1">${r.hn?`<b>HN ${esc(r.hn)}</b>`:''}<span>${esc(lblDate(r))}</span></div>
       <div class="bc">${barSvg(code,mod,bh.toFixed(1))}</div>
-      <div class="bt"><span class="dg">${esc(code)}</span><span class="l2">${esc(SITE_TH[r.site]||'IPD')} · ${esc(r.ward)}</span></div></div>
+      <div class="bt"><span class="dg">${esc(code)}</span><span class="l2">${esc(SITE_TH[r.site]||'IPD')}${r.ward?' · '+esc(r.ward):''}</span></div></div>
     <div class="rt"><div class="t">CBC</div><div class="nk">${esc(lblNick(r))}</div></div></div>`};
   const f=x=>(x*k).toFixed(2)+'mm';
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>สติกเกอร์</title><style>
@@ -3206,7 +3209,8 @@ let hematoPin='',hemaItems=null;
 function openHemato(){mode='lab';labTab='hema';render()}
 function lockHemato(msg){lockLab(msg)}
 const hemaErr=err=>{if(/PIN ไม่ถูกต้อง|ยังไม่ได้ตั้ง PIN|ใส่ PIN ผิด/.test(err.message)){lockLab(err.message);return true}return false};
-async function loadHema(){hematoPin=labPin;try{const d=await run('apiHematoList',hematoPin);hemaItems=d.items}catch(err){if(hemaErr(err))return;hemaItems={__err:err.message}}if(mode==='lab'&&labTab==='hema')drawHemaList()}
+let incDay='';const incOpt=(k,d)=>store.get('cbcInc'+k)||d;
+async function loadHema(){hematoPin=labPin;if(!incDay)incDay=isoDate(new Date());try{const d=await run('apiHematoDay',hematoPin,incDay);hemaItems=d.items}catch(err){if(hemaErr(err))return;hemaItems={__err:err.message}}if(mode==='lab'&&labTab==='hema')drawHemaList()}
 function renderHema(){
   hematoPin=labPin;const by=store.get('cbcHemaBy')||labBy()||'';
   const today=isoDate(new Date()),dd=n=>{const x=new Date();x.setDate(x.getDate()-n);return isoDate(x)};
@@ -3224,7 +3228,8 @@ function renderHema(){
     <div class="small muted">วันที่ส่งตรวจ = วัน/เดือนใน Sample No. (2 หลักแรก = วัน, 2 หลักถัดไป = เดือน) · สแกนซ้ำแผ่นเดิมไม่บันทึกซ้ำ</div></section>
     <div class="hema-side"><div class="section-h" style="margin-top:0"><h3>สแกนรอบนี้ · <span id="h-n">${hemaSess.filter(x=>x.ok).length}</span> แผ่น</h3></div>
     <section class="panel" id="h-sess">${hemaSessHtml()}</section>
-    <div class="section-h"><h3>แจ้งพร้อมแล้ว (2 วันล่าสุด)</h3><button class="linkbtn" id="h-ref">รีเฟรช</button></div>
+    <div class="section-h"><h3>รายการ Slide include</h3><button class="linkbtn" id="h-ref">รีเฟรช</button></div>
+    <section class="panel inc-tools">${incToolsHtml()}</section>
     <section class="panel" id="h-list"><div class="sk" style="height:80px"></div></section></div></div></div>`;
   bindTabs();
   $('#h-by').oninput=e=>store.set('cbcHemaBy',e.target.value.trim());
@@ -3234,7 +3239,7 @@ function renderHema(){
   const u=$('#h-usb');u.onkeydown=async e=>{if(e.key!=='Enter')return;e.preventDefault();const v=u.value.replace(/\D/g,'');u.value='';if(!v)return;if(!need())return;
     const r=await hemaOne(v);r.ok?beep():errBeep()};
   u.oninput=()=>{u.value=u.value.replace(/\D/g,'')};
-  $('#h-ref').onclick=loadHema;if(hemaItems)drawHemaList();loadHema();
+  $('#h-ref').onclick=loadHema;bindIncTools();if(hemaItems)drawHemaList();loadHema();
   if(innerWidth>=1024)setTimeout(()=>u.focus(),50);
 }
 let hemaDate='',hemaSess=[],hemaSite=store.get('cbcHemaSite')||'';
@@ -3253,15 +3258,54 @@ function hemaOne(code){ // บันทึกทีละแผ่น (เรี
   hemaBusy=job.catch(()=>{});return job;
 }
 function onKeepClose(){if(mode==='lab'&&labTab==='hema'){loadHema();const u=$('#h-usb');if(u&&innerWidth>=1024)u.focus()}}
+/* ---------- รายการ Slide include: เลือกวัน · กรองสถานะ · แยก IPD/OPD/VIP · เรียง · พิมพ์สติกเกอร์ ---------- */
+const incKind=x=>x.site==='ipd'?'ipd':/^VIP:/.test(x.readyBy||'')?'vip':'opd';
+let incSel=new Set();
+function incToolsHtml(){const day=incDay||isoDate(new Date()),dd=n=>{const x=new Date();x.setDate(x.getDate()-n);return isoDate(x)};
+  const seg=(k,def,opts)=>`<div class="rng" role="group">${opts.map(([v,l])=>`<button type="button" data-inc-${k}="${v}" aria-pressed="${incOpt(k,def)===v}">${l}</button>`).join('')}</div>`;
+  return `<div class="inc-row"><span class="lab">วันที่ส่งตรวจ</span><input type="date" class="input" id="hl-day" value="${day}" max="${dd(0)}" min="${dd(60)}" style="max-width:180px">
+      <button type="button" class="chip" data-inc-day="${dd(0)}">วันนี้</button><button type="button" class="chip" data-inc-day="${dd(1)}">เมื่อวาน</button></div>
+    <div class="inc-row"><span class="lab">สถานะ</span>${seg('St','all',[['all','ทั้งหมด'],['ready','ยังไม่เอาไป'],['picked','เอาไปแล้ว']])}</div>
+    <div class="inc-row"><span class="lab">แยก</span>${seg('Site','all',[['all','ทั้งหมด'],['ipd','IPD'],['opd','OPD'],['vip','VIP']])}</div>
+    <div class="inc-row"><span class="lab">เรียง</span>${seg('Sort','time',[['time','ตามเวลา (เก่า→ใหม่)'],['sample','ตามเลข Sample (น้อย→มาก)']])}</div>
+    <div class="inc-row"><label class="inc-all"><input type="checkbox" id="hl-all"> เลือกทั้งหมด</label>
+      <button type="button" class="btn btn-ghost" id="hl-psel">🖨️ พิมพ์ที่เลือก (<span id="hl-nsel">0</span>)</button>
+      <button type="button" class="btn btn-ghost" id="hl-pall">🖨️ พิมพ์ทั้งหมดที่แสดง (<span id="hl-nall">0</span>)</button></div>`}
+function bindIncTools(){const t=app.querySelector('.inc-tools');if(!t)return;
+  const setDay=v=>{if(!v)return;incDay=v;incSel.clear();t.querySelector('#hl-day').value=v;hemaItems=null;drawHemaList();loadHema()};
+  t.querySelector('#hl-day').onchange=e=>setDay(e.target.value);
+  t.querySelectorAll('[data-inc-day]').forEach(b=>b.onclick=()=>setDay(b.dataset.incDay));
+  ['St','Site','Sort'].forEach(k=>t.querySelectorAll(`[data-inc-${k.toLowerCase()}]`).forEach(b=>b.onclick=()=>{
+    store.set('cbcInc'+k,b.getAttribute('data-inc-'+k.toLowerCase()));t.querySelectorAll(`[data-inc-${k.toLowerCase()}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));incSel.clear();drawHemaList()}));
+  t.querySelector('#hl-all').onchange=e=>{incSel=e.target.checked?new Set(incShown().map(x=>x.id)):new Set();drawHemaList()};
+  t.querySelector('#hl-psel').onclick=()=>{const L=incShown().filter(x=>incSel.has(x.id));if(!L.length)return toast('ยังไม่ได้เลือกรายการ');incPrint(L)};
+  t.querySelector('#hl-pall').onclick=()=>{const L=incShown();if(!L.length)return toast('ไม่มีรายการให้พิมพ์');incPrint(L)};
+}
+function incShown(){if(!Array.isArray(hemaItems))return [];const st=incOpt('St','all'),si=incOpt('Site','all'),so=incOpt('Sort','time');
+  const key=x=>{const m=String(x.specAt||x.readyAt||'').match(/^(\d{2})\/(\d{2})\/(\d{4}) ?(\d{2}:\d{2})?/);return m?m[3]+m[2]+m[1]+(m[4]||''):''};
+  return hemaItems.filter(x=>(st==='all'||x.status===st)&&(si==='all'||incKind(x)===si))
+    .sort((a,b)=>so==='sample'?String(a.sample).localeCompare(String(b.sample))||a.id-b.id:key(a).localeCompare(key(b))||a.id-b.id)}
+function incPrint(L){const rows=L.map(x=>({row:x.id,sample:x.sample,hn:x.hn||'',ward:x.wards||'',site:incKind(x),specAt:x.specAt||x.specDate||'',dOnly:true,reqName:''}));
+  printLabels(rows);toast(rows.length===1?`🖨️ พิมพ์สติกเกอร์ ${rows[0].sample}`:`🖨️ พิมพ์สติกเกอร์ ${rows.length} ใบ`)}
 function drawHemaList(){const box=$('#h-list');if(!box)return;
   if(!hemaItems){box.innerHTML='<div class="sk" style="height:80px"></div>';return}
   if(hemaItems.__err){box.innerHTML=errBox(hemaItems.__err);return}
-  box.innerHTML=hemaItems.length?`<div class="mylist">${hemaItems.map(x=>`<div class="it ${x.status==='picked'?'out':'in'}"><div style="min-width:0">
-      <div class="mono" style="font-weight:600">${esc(x.sample)}${x.hn?' · HN '+esc(x.hn):''}</div>
-      <div class="small muted">ส่งตรวจ ${esc(x.specDate||x.specAt||'–')} · แจ้งพร้อม ${esc(x.readyAt.slice(-5))}${x.readyBy?' โดย '+esc(x.readyBy):''}</div>
-      <div class="small">${x.status==='picked'?'✅ รับสไลด์ไปแล้ว':x.matched?`🔔 ตรงกับออร์เดอร์ ${x.matched} ใบ${x.wards?' ('+esc(x.wards)+')':''}`:'🧪 Include พร้อมรับ · เจ้าหน้าที่รับสไลด์สแกนรับที่แลปได้เลย'}</div></div>
-      ${x.status==='ready'?`<button class="linkbtn" data-hundo="${x.id}" style="font-size:.82rem">ยกเลิก</button>`:''}</div>`).join('')}</div>`
-    :'<div class="small muted" style="text-align:center;padding:14px">ยังไม่มีรายการ</div>';
+  const L=incShown(),all=hemaItems.length,np=hemaItems.filter(x=>x.status==='picked').length;
+  const ns=$('#hl-nsel'),na=$('#hl-nall'),ca=$('#hl-all');
+  incSel=new Set([...incSel].filter(id=>L.some(x=>x.id===id)));
+  if(na)na.textContent=L.length;if(ns)ns.textContent=incSel.size;if(ca)ca.checked=L.length>0&&incSel.size===L.length;
+  box.innerHTML=`<div class="small muted" style="margin:0 0 6px">วันที่เลือก: ทั้งหมด ${all} แผ่น · ยังไม่เอาไป ${all-np} · เอาไปแล้ว ${np} · แสดง ${L.length}</div>`+(L.length?`<div class="mylist">${L.map(x=>`<div class="it inc ${x.status==='picked'?'out':'in'}">
+      <label class="inc-ck"><input type="checkbox" data-isel="${x.id}" ${incSel.has(x.id)?'checked':''} aria-label="เลือก ${esc(x.sample)}"></label>
+      <div style="min-width:0;flex:1">
+      <div class="mono" style="font-weight:600">${esc(x.sample)} ${siteTag(incKind(x))}${x.hn?' · HN '+esc(x.hn):''}</div>
+      <div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')} · แจ้งพร้อม ${esc(String(x.readyAt).slice(-5))}${x.readyBy?' โดย '+esc(x.readyBy):''}</div>
+      <div class="small">${x.status==='picked'?'✅ เอาไปแล้ว':x.matched?`🔔 ตรงกับออร์เดอร์ ${x.matched} ใบ${x.wards?' ('+esc(x.wards)+')':''}`:'🧪 ยังไม่เอาไป · รอเจ้าหน้าที่รับสไลด์'}</div></div>
+      <div class="inc-act"><button class="btn btn-ghost" data-iprint="${x.id}" title="พิมพ์สติกเกอร์">🖨️</button>
+      ${x.status==='ready'?`<button class="linkbtn" data-hundo="${x.id}" style="font-size:.82rem">ยกเลิก</button>`:''}</div></div>`).join('')}</div>`
+    :'<div class="small muted" style="text-align:center;padding:14px">ไม่มีรายการตามที่เลือก</div>');
+  box.querySelectorAll('[data-isel]').forEach(c=>c.onchange=()=>{const id=+c.dataset.isel;c.checked?incSel.add(id):incSel.delete(id);
+    const n=$('#hl-nsel');if(n)n.textContent=incSel.size;const a=$('#hl-all');if(a)a.checked=L.length>0&&incSel.size===L.length});
+  box.querySelectorAll('[data-iprint]').forEach(b=>b.onclick=()=>{const x=L.find(y=>String(y.id)===b.dataset.iprint);if(x)incPrint([x])});
   box.querySelectorAll('[data-hundo]').forEach(b=>b.onclick=async()=>{b.disabled=true;
     try{await run('apiHematoUndo',hematoPin,+b.dataset.hundo);toast('ยกเลิกการแจ้งพร้อมแล้ว');loadHema()}catch(err){b.disabled=false;if(!hemaErr(err))toast(err.message)}});
 }
