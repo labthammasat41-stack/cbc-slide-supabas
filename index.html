@@ -2335,7 +2335,7 @@ function lblMark(rows){const o=lblDone(),now=Date.now();rows.forEach(r=>o[r.row]
 function lblDate(r){const m=String(r.specAt||r.reqAt||'').match(/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})/);return m?`${m[1]}/${m[2]}/${String(+m[3]+543).slice(-2)} ${m[4]}`:''}
 const lblNick=r=>{const n=String(r.reqName||''),m=n.match(/\(([^)]+)\)\s*$/);return (m?m[1]:n.split(' ')[0]).replace(/^(นาย|นางสาว|นาง|น\.ส\.)\s*/,'').trim()};
 const LBL_SIZE='cbcLblSize',LBL_PRN='cbcLblPrn';
-const LBL_PRNS={zebra:{name:'Zebra GC420t',dpi:203},tlp:{name:'Zebra TLP 2844',dpi:203,size:'50x25'},hprt:{name:'HPRT HT300',dpi:300}};
+const LBL_PRNS={zebra:{name:'Zebra GC420t',dpi:203},tlp:{name:'Zebra TLP 2844',dpi:203},hprt:{name:'HPRT HT300',dpi:300}};
 const lblPrn=()=>LBL_PRNS[store.get(LBL_PRN)]?store.get(LBL_PRN):'zebra';
 /* ความกว้างแท่งบาร์โค้ด 1 หน่วย ให้ลงตัวกับจุดของหัวพิมพ์ (กันแท่งเพี้ยน สแกนไม่ติด) */
 function lblMod(big){const dot=25.4/LBL_PRNS[lblPrn()].dpi,want=big?0.5:0.375;return Math.max(2,Math.round(want/dot))*dot}
@@ -2418,7 +2418,6 @@ function lblSheet(){
   sh.el.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{store.set(LBL_PRN,b.dataset.lp);sh.el.querySelectorAll('[data-lp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lp===lblPrn()));
     const P=LBL_PRNS[lblPrn()];let m='ตั้งเป็น '+P.name+' แล้ว';
     if(P.size&&lblSize().w>=75){const [w,h]=P.size.split('x');sh.el.querySelector('#lb-w').value=w;sh.el.querySelector('#lb-h').value=h;saveSize();m+=` · ขนาด ${w} × ${h} มม. (วัดม้วนจริงแล้วแก้ได้)`}
-    else if(!P.size&&lblSize().w<75){sh.el.querySelector('#lb-w').value=101.6;sh.el.querySelector('#lb-h').value=38;saveSize()}
     toast(m)});
   sh.el.querySelector('#lb-test').onclick=()=>{saveSize();const t=new Date(),p=n=>String(n).padStart(2,'0');
     printLabels([{row:0,sample:p(t.getDate())+p(t.getMonth()+1)+'020001',hn:'0000000',ward:'ทดสอบ',site:'ipd',reqName:'ทดสอบ ระบบ (ทดสอบ)',specAt:`${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()} ${p(t.getHours())}:${p(t.getMinutes())}`}])};
