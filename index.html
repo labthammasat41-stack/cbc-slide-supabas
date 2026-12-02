@@ -2334,27 +2334,29 @@ function lblDone(){let o={};try{o=JSON.parse(store.get(LBL_DONE)||'{}')}catch(e)
 function lblMark(rows){const o=lblDone(),now=Date.now();rows.forEach(r=>o[r.row]=now);for(const k in o)if(now-o[k]>3*864e5)delete o[k];store.set(LBL_DONE,JSON.stringify(o))}
 function lblDate(r){const m=String(r.specAt||r.reqAt||'').match(/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})/);return m?`${m[1]}/${m[2]}/${String(+m[3]+543).slice(-2)} ${m[4]}`:''}
 const lblNick=r=>{const n=String(r.reqName||''),m=n.match(/\(([^)]+)\)\s*$/);return (m?m[1]:n.split(' ')[0]).replace(/^(นาย|นางสาว|นาง|น\.ส\.)\s*/,'').trim()};
-const LBL_SIZE='cbcLblSize',LBL_PRN='cbcLblPrn';
+const LBL_SIZE='cbcLblSize',LBL_PRN='cbcLblPrn',LBL_OFF='cbcLblOff';
+const lblOff=()=>{const v=+store.get(LBL_OFF);return v>=-5&&v<=5?v:0};
 const LBL_PRNS={zebra:{name:'Zebra GC420t',dpi:203},tlp:{name:'Zebra TLP 2844',dpi:203},hprt:{name:'HPRT HT300',dpi:300}};
 const lblPrn=()=>LBL_PRNS[store.get(LBL_PRN)]?store.get(LBL_PRN):'zebra';
 /* ความกว้างแท่งบาร์โค้ด 1 หน่วย ให้ลงตัวกับจุดของหัวพิมพ์ (กันแท่งเพี้ยน สแกนไม่ติด) */
 function lblMod(big){const dot=25.4/LBL_PRNS[lblPrn()].dpi,want=big?0.5:0.375;return Math.max(2,Math.round(want/dot))*dot}
 function lblSize(){const v=String(store.get(LBL_SIZE)||'101.6x38').split('x').map(Number);return {w:v[0]>=40&&v[0]<=120?v[0]:101.6,h:v[1]>=15&&v[1]<=80?v[1]:38}}
 /* สติกเกอร์เล็ก (กว้างไม่ถึง 75 มม. เช่น TLP 2844 ม้วน 50 มม.): จัดเรียงแบบแถวเดียว ไม่มีคอลัมน์ขวา */
-function lblHtmlSmall(rows,w,h){const k=Math.max(1,Math.min(h/20,1.4)),f=x=>(x*k).toFixed(2)+'mm',dot=25.4/LBL_PRNS[lblPrn()].dpi,bh=Math.max(5,h*0.3);
+function lblHtmlSmall(rows,w,h){const k=Math.max(0.9,Math.min(h/22,1.4)),f=x=>(x*k).toFixed(2)+'mm',dot=25.4/LBL_PRNS[lblPrn()].dpi,bh=Math.max(4.2,h*0.24);
   const fit=code=>{const n=[...code128(code)].reduce((a,b)=>a+ +b,0)+20,avail=w-3;let m=Math.round(0.375/dot);while(m>2&&n*m*dot>avail)m--;return m*dot};
-  const one=r=>{const code=r.sample||String(r.row);return `<div class="lb">
+  const one=r=>{const code=r.sample||String(r.row);return `<div class="lb"><div class="in">
       <div class="r1"><b>HN ${esc(r.hn)}</b><b class="t">CBC</b></div>
       <div class="bc">${barSvg(code,fit(code),bh.toFixed(1))}</div>
       <div class="r2"><span class="dg">${esc(code)}</span><span>${esc(lblDate(r))}</span></div>
-      <div class="r2"><span class="wd">${esc(SITE_TH[r.site]||'IPD')} · ${esc(r.ward)}</span><span class="nk">${esc(lblNick(r))}</span></div></div>`};
+      <div class="r2"><span class="wd">${esc(SITE_TH[r.site]||'IPD')} · ${esc(r.ward)}</span><span class="nk">${esc(lblNick(r))}</span></div></div></div>`};
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>สติกเกอร์</title><style>
 @page{size:${w}mm ${h}mm;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}
-.lb{width:${w}mm;height:${h}mm;padding:${f(0.9)} 1.5mm ${f(0.7)};overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;page-break-after:always;break-after:page;font-family:Tahoma,"Leelawadee UI",Arial,sans-serif}
+.lb{width:${w}mm;height:${h}mm;padding:${f(1)} 1.8mm 0;overflow:hidden;page-break-after:always;break-after:page;font-family:Tahoma,"Leelawadee UI",Arial,sans-serif}
+.in{display:flex;flex-direction:column;gap:${f(0.5)};transform:translateY(${lblOff()}mm)}
 .lb:last-child{page-break-after:auto;break-after:auto}
 .r1,.r2{display:flex;justify-content:space-between;align-items:baseline;gap:1.5mm;white-space:nowrap;line-height:1.15;min-width:0}
-.r1 b{font-size:${f(3.3)}}.r1 .t{font-weight:800;font-size:${f(3.8)}}
-.r2{font-size:${f(2.5)}}.dg{font:600 ${f(2.5)}/1.15 Consolas,"Courier New",monospace;letter-spacing:.2mm}
+.r1 b{font-size:${f(3.2)}}.r1 .t{font-weight:800;font-size:${f(3.5)}}
+.r2{font-size:${f(2.4)};line-height:1.3}.dg{font:600 ${f(2.4)}/1.3 Consolas,"Courier New",monospace;letter-spacing:.2mm}
 .wd{overflow:hidden;text-overflow:ellipsis;min-width:0}.nk{flex:none;font-weight:600}
 .bc svg{margin:0 auto}
 </style></head><body>${rows.map(one).join('')}</body></html>`}
@@ -2370,7 +2372,7 @@ function lblHtml(rows){
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>สติกเกอร์</title><style>
 @page{size:${w}mm ${h}mm;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}
 .lb{position:relative;width:${w}mm;height:${h}mm;padding:${f(1.3)} ${f(2)} ${f(1.1)} ${f(2.6)};overflow:hidden;page-break-after:always;break-after:page;font-family:Tahoma,"Leelawadee UI",Arial,sans-serif}
-.lb:last-child{page-break-after:auto;break-after:auto}.lf{height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.lb:last-child{page-break-after:auto;break-after:auto}.lf,.rt{translate:0 ${lblOff()}mm}.lf{height:100%;display:flex;flex-direction:column;justify-content:space-between}
 .l1,.bc{margin-right:${rw}mm}
 .l1{display:flex;gap:${f(2.4)};align-items:baseline;white-space:nowrap;overflow:hidden;font-size:${f(3.1)};line-height:1.3}.l1 b{font-size:${f(3.9)}}
 .bc{margin:${f(0.5)} 0 ${f(0.4)}}.bt{display:flex;align-items:baseline;gap:${f(2.6)};min-width:0;line-height:1.3}
@@ -2394,6 +2396,7 @@ function lblSheet(){
     <div class="field" style="margin:0"><span class="lab">ขนาดสติกเกอร์ (วัดจากม้วนจริง กว้าง × สูง มม.)</span>
       <div class="rng" role="group" aria-label="ขนาดสติกเกอร์">${['101.6x38','101.6x25','101.6x20','50x25','50x20'].map(v=>`<button type="button" data-ls="${v}" aria-pressed="${lblSize().w+'x'+lblSize().h===v}">${v.replace('x',' × ')}</button>`).join('')}</div>
       <div class="row2" style="margin-top:6px"><input class="input mono" id="lb-w" inputmode="decimal" value="${lblSize().w}" aria-label="กว้าง มม."><input class="input mono" id="lb-h" inputmode="decimal" value="${lblSize().h}" aria-label="สูง มม."></div></div>
+    <div class="field" style="margin:0"><label class="lab" for="lb-off">ขยับข้อความ ขึ้น(−) / ลง(+) มม. · ใช้เมื่อพิมพ์แล้วตกขอบ</label><input class="input mono" id="lb-off" inputmode="decimal" value="${lblOff()}" style="max-width:120px"></div>
     <button class="btn btn-ghost btn-block" id="lb-test">🖨️ พิมพ์สติกเกอร์ทดสอบ 1 ใบ</button>
     <details class="small"><summary style="cursor:pointer;font-weight:600">ตั้งค่าคอมครั้งแรก (ให้พิมพ์โดยไม่ต้องกด)</summary><ol style="padding-left:1.2em;line-height:1.7;margin:8px 0 0">
       <li>เปิดแอปใน Chrome ปกติ กด "พิมพ์สติกเกอร์ทดสอบ" → ปลายทางเลือก <b>เครื่องสติกเกอร์</b> (Zebra หรือ HPRT) · ขนาดกระดาษ <b>ตรงกับขนาดที่ตั้งด้านบน</b> (ตั้งใน "การกำหนดลักษณะการพิมพ์" ของเครื่องนั้นใน Windows ด้วย) · มาตราส่วน <b>100%</b> หรือ "ขนาดจริง" · ระยะขอบ <b>ไม่มี</b> · ไม่ติ๊ก "ส่วนหัวและส่วนท้าย" → พิมพ์ ดูว่าออกพอดีสติกเกอร์</li>
@@ -2415,11 +2418,12 @@ function lblSheet(){
   const saveSize=()=>{const w=+sh.el.querySelector('#lb-w').value,h=+sh.el.querySelector('#lb-h').value;if(w>=40&&w<=120&&h>=15&&h<=80)store.set(LBL_SIZE,w+'x'+h);sh.el.querySelectorAll('[data-ls]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ls===lblSize().w+'x'+lblSize().h))};
   sh.el.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const [w,h]=b.dataset.ls.split('x');sh.el.querySelector('#lb-w').value=w;sh.el.querySelector('#lb-h').value=h;saveSize()});
   ['#lb-w','#lb-h'].forEach(q=>sh.el.querySelector(q).onchange=saveSize);
+  sh.el.querySelector('#lb-off').onchange=e=>{const v=+String(e.target.value).replace(',','.');if(v>=-5&&v<=5)store.set(LBL_OFF,String(v));else{e.target.value=lblOff();toast('ใส่ได้ −5 ถึง 5 มม.')}};
   sh.el.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{store.set(LBL_PRN,b.dataset.lp);sh.el.querySelectorAll('[data-lp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lp===lblPrn()));
     const P=LBL_PRNS[lblPrn()];let m='ตั้งเป็น '+P.name+' แล้ว';
     if(P.size&&lblSize().w>=75){const [w,h]=P.size.split('x');sh.el.querySelector('#lb-w').value=w;sh.el.querySelector('#lb-h').value=h;saveSize();m+=` · ขนาด ${w} × ${h} มม. (วัดม้วนจริงแล้วแก้ได้)`}
     toast(m)});
-  sh.el.querySelector('#lb-test').onclick=()=>{saveSize();const t=new Date(),p=n=>String(n).padStart(2,'0');
+  sh.el.querySelector('#lb-test').onclick=()=>{saveSize();sh.el.querySelector('#lb-off').onchange({target:sh.el.querySelector('#lb-off')});const t=new Date(),p=n=>String(n).padStart(2,'0');
     printLabels([{row:0,sample:p(t.getDate())+p(t.getMonth()+1)+'020001',hn:'0000000',ward:'ทดสอบ',site:'ipd',reqName:'ทดสอบ ระบบ (ทดสอบ)',specAt:`${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()} ${p(t.getHours())}:${p(t.getMinutes())}`}])};
 }
 const lblBtnTxt=()=>lblAuto()?'🖨️ สติกเกอร์อัตโนมัติ: เปิด':'🖨️ สติกเกอร์อัตโนมัติ: ปิด';
