@@ -2318,7 +2318,7 @@ const icBell='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const icHist='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>';
 const icMicro='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2zM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>';
 
-/* ---------- สติกเกอร์ออร์เดอร์ (เครื่องพิมพ์สติกเกอร์ม้วน เช่น Zebra GC420t · 101.6 × 20 มม.) ---------- */
+/* ---------- สติกเกอร์ออร์เดอร์ (เครื่องพิมพ์สติกเกอร์ม้วน: Zebra GC420t 203 dpi · HPRT HT300 300 dpi) ---------- */
 const C128=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
 function code128(txt){txt=String(txt);let codes;
   if(/^\d+$/.test(txt)&&txt.length%2===0){codes=[105];for(let i=0;i<txt.length;i+=2)codes.push(+txt.slice(i,i+2))}
@@ -2334,10 +2334,14 @@ function lblDone(){let o={};try{o=JSON.parse(store.get(LBL_DONE)||'{}')}catch(e)
 function lblMark(rows){const o=lblDone(),now=Date.now();rows.forEach(r=>o[r.row]=now);for(const k in o)if(now-o[k]>3*864e5)delete o[k];store.set(LBL_DONE,JSON.stringify(o))}
 function lblDate(r){const m=String(r.specAt||r.reqAt||'').match(/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})/);return m?`${m[1]}/${m[2]}/${String(+m[3]+543).slice(-2)} ${m[4]}`:''}
 const lblNick=r=>{const n=String(r.reqName||''),m=n.match(/\(([^)]+)\)\s*$/);return (m?m[1]:n.split(' ')[0]).replace(/^(นาย|นางสาว|นาง|น\.ส\.)\s*/,'').trim()};
-const LBL_SIZE='cbcLblSize';
+const LBL_SIZE='cbcLblSize',LBL_PRN='cbcLblPrn';
+const LBL_PRNS={zebra:{name:'Zebra GC420t',dpi:203},hprt:{name:'HPRT HT300',dpi:300}};
+const lblPrn=()=>LBL_PRNS[store.get(LBL_PRN)]?store.get(LBL_PRN):'zebra';
+/* ความกว้างแท่งบาร์โค้ด 1 หน่วย ให้ลงตัวกับจุดของหัวพิมพ์ (กันแท่งเพี้ยน สแกนไม่ติด) */
+function lblMod(big){const dot=25.4/LBL_PRNS[lblPrn()].dpi,want=big?0.5:0.375;return Math.max(2,Math.round(want/dot))*dot}
 function lblSize(){const v=String(store.get(LBL_SIZE)||'101.6x38').split('x').map(Number);return {w:v[0]>=40&&v[0]<=120?v[0]:101.6,h:v[1]>=15&&v[1]<=80?v[1]:38}}
 function lblHtml(rows){
-  const {w,h}=lblSize(),k=Math.min(h/20,1.5),mod=k>=1.3?0.5:0.375,rw=k>=1.3?25:21,bh=Math.max(6.5,h*0.36);
+  const {w,h}=lblSize(),k=Math.min(h/20,1.5),mod=lblMod(k>=1.3),rw=k>=1.3?25:21,bh=Math.max(6.5,h*0.36);
   const one=r=>{const code=r.sample||String(r.row);return `<div class="lb"><div class="lf">
       <div class="l1"><b>HN ${esc(r.hn)}</b><span>${esc(lblDate(r))}</span></div>
       <div class="bc">${barSvg(code,mod,bh.toFixed(1))}</div>
@@ -2365,17 +2369,26 @@ function lblSheet(){
   const sh=openSheet(`<div class="eyebrow">เครื่องนี้ · สติกเกอร์ออร์เดอร์</div><h2>พิมพ์สติกเกอร์อัตโนมัติ</h2>
     <p class="small muted" style="margin:0">เปิดแล้ว เมื่อมีออร์เดอร์ใหม่เข้าคิว HEMATO (ไม่รวมงาน VIP) เครื่องนี้พิมพ์สติกเกอร์ 1 ใบต่อออร์เดอร์ให้เอง · ออร์เดอร์ที่ค้างอยู่ก่อนเปิดจะไม่พิมพ์ (กดปุ่ม 🖨️ ที่การ์ดได้) · เปิดเฉพาะเครื่องที่ต่อเครื่องพิมพ์สติกเกอร์ เครื่องเดียวพอ</p>
     <button class="btn btn-block ${lblAuto()?'btn-soft':'btn-teal'}" id="lb-tg">${lblAuto()?'ปิดการพิมพ์อัตโนมัติ':'เปิดการพิมพ์อัตโนมัติ'}</button>
+    <div class="field" style="margin:0"><span class="lab">รุ่นเครื่องพิมพ์สติกเกอร์ที่ต่อกับคอมนี้</span>
+      <div class="rng" role="group" aria-label="รุ่นเครื่องพิมพ์">${Object.entries(LBL_PRNS).map(([k,v])=>`<button type="button" data-lp="${k}" aria-pressed="${lblPrn()===k}">${v.name}</button>`).join('')}</div>
+      <span class="small muted">ใช้ปรับความคมของบาร์โค้ดให้ตรงกับหัวพิมพ์ (Zebra 203 dpi · HPRT 300 dpi)</span></div>
     <div class="field" style="margin:0"><span class="lab">ขนาดสติกเกอร์ (วัดจากม้วนจริง กว้าง × สูง มม.)</span>
       <div class="rng" role="group" aria-label="ขนาดสติกเกอร์">${['101.6x38','101.6x25','101.6x20'].map(v=>`<button type="button" data-ls="${v}" aria-pressed="${lblSize().w+'x'+lblSize().h===v}">${v.replace('x',' × ')}</button>`).join('')}</div>
       <div class="row2" style="margin-top:6px"><input class="input mono" id="lb-w" inputmode="decimal" value="${lblSize().w}" aria-label="กว้าง มม."><input class="input mono" id="lb-h" inputmode="decimal" value="${lblSize().h}" aria-label="สูง มม."></div></div>
     <button class="btn btn-ghost btn-block" id="lb-test">🖨️ พิมพ์สติกเกอร์ทดสอบ 1 ใบ</button>
     <details class="small"><summary style="cursor:pointer;font-weight:600">ตั้งค่าคอมครั้งแรก (ให้พิมพ์โดยไม่ต้องกด)</summary><ol style="padding-left:1.2em;line-height:1.7;margin:8px 0 0">
-      <li>เปิดแอปใน Chrome ปกติ กด "พิมพ์สติกเกอร์ทดสอบ" → ปลายทางเลือก <b>เครื่อง Zebra</b> · ขนาดกระดาษ <b>ตรงกับขนาดที่ตั้งด้านบน</b> (ตั้งใน "การกำหนดลักษณะการพิมพ์" ของเครื่อง Zebra ใน Windows ด้วย) · มาตราส่วน <b>100%</b> หรือ "ขนาดจริง" · ระยะขอบ <b>ไม่มี</b> · ไม่ติ๊ก "ส่วนหัวและส่วนท้าย" → พิมพ์ ดูว่าออกพอดีสติกเกอร์</li>
+      <li>เปิดแอปใน Chrome ปกติ กด "พิมพ์สติกเกอร์ทดสอบ" → ปลายทางเลือก <b>เครื่องสติกเกอร์</b> (Zebra หรือ HPRT) · ขนาดกระดาษ <b>ตรงกับขนาดที่ตั้งด้านบน</b> (ตั้งใน "การกำหนดลักษณะการพิมพ์" ของเครื่องนั้นใน Windows ด้วย) · มาตราส่วน <b>100%</b> หรือ "ขนาดจริง" · ระยะขอบ <b>ไม่มี</b> · ไม่ติ๊ก "ส่วนหัวและส่วนท้าย" → พิมพ์ ดูว่าออกพอดีสติกเกอร์</li>
       <li>สร้างไอคอนใหม่บนเดสก์ท็อป: คลิกขวา → ใหม่ → ทางลัด → วาง<br><code style="word-break:break-all">"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --user-data-dir=C:\\cbc-print ${esc(location.origin+location.pathname)}</code><br>ตั้งชื่อ "ตามสไลด์ (พิมพ์อัตโนมัติ)"</li>
       <li>เปิดจากไอคอนนี้ → เข้าโปรไฟล์ HEMATO → กด "พิมพ์สติกเกอร์ทดสอบ" → เลือกเครื่องสติกเกอร์และตั้งค่าแบบข้อ 1 → พิมพ์ 1 ครั้ง (Chrome จะจำไว้) → ปิดหน้าต่างนี้</li>
       <li>คลิกขวาที่ไอคอน → คุณสมบัติ → ช่องเป้าหมาย เพิ่ม <code>--kiosk-printing</code> ต่อท้าย <code>chrome.exe"</code> (เว้นวรรค 1 ช่อง) → ตกลง</li>
       <li>ต่อไปเปิดจากไอคอนนี้ทุกครั้ง กดพิมพ์แล้วออกเครื่องสติกเกอร์ทันที ไม่มีหน้าต่างถาม</li>
       <li>Word และโปรแกรมอื่นยังพิมพ์ไปเครื่องเดิมตามปกติ ไม่ต้องเปลี่ยนเครื่องพิมพ์หลักของ Windows</li></ol></details>
+    <details class="small"><summary style="cursor:pointer;font-weight:600">เครื่อง HPRT HT300 · ตั้งไดรเวอร์ครั้งแรก</summary><ol style="padding-left:1.2em;line-height:1.7;margin:8px 0 0">
+      <li>Windows → การตั้งค่า → เครื่องพิมพ์ → <b>HPRT HT300</b> → การกำหนดลักษณะการพิมพ์ (Printing Preferences)</li>
+      <li>หน้า Page Setup / Stock: สร้างขนาดใหม่ <b>กว้าง × สูง ตามม้วนจริง</b> (เท่ากับที่ตั้งในแอป) · ชนิดกระดาษ <b>Labels with Gaps</b> (สติกเกอร์มีช่องว่างคั่น)</li>
+      <li>วิธีพิมพ์: ถ้าไม่ใส่ริบบอน เลือก <b>Direct Thermal</b> · ถ้าใส่ริบบอน เลือก <b>Thermal Transfer</b></li>
+      <li>พิมพ์จางหรือบาร์โค้ดสแกนไม่ติด → เพิ่ม <b>Darkness (ความเข้ม)</b> ทีละนิด · พิมพ์เลื่อนไม่ตรงดวง → สั่ง <b>Calibrate</b> ในไดรเวอร์ (หรือให้ช่าง Quadel ตั้งให้)</li>
+      <li>ในแอปเลือกรุ่น <b>HPRT HT300</b> ด้านบน แล้วกด "พิมพ์สติกเกอร์ทดสอบ"</li></ol></details>
     <button class="btn btn-soft btn-block" data-close>ปิด</button>`);
   sh.el.querySelector('#lb-tg').onclick=()=>{if(lblAuto()){store.set(LBL_AUTO,'0');toast('ปิดพิมพ์สติกเกอร์อัตโนมัติแล้ว')}
     else{store.set(LBL_AUTO,'1');if(qData&&qData.wait)lblMark(qData.wait);toast('เปิดพิมพ์สติกเกอร์อัตโนมัติแล้ว 🖨️ ออร์เดอร์ใหม่จะพิมพ์ออกเอง')}
@@ -2383,6 +2396,7 @@ function lblSheet(){
   const saveSize=()=>{const w=+sh.el.querySelector('#lb-w').value,h=+sh.el.querySelector('#lb-h').value;if(w>=40&&w<=120&&h>=15&&h<=80)store.set(LBL_SIZE,w+'x'+h);sh.el.querySelectorAll('[data-ls]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ls===lblSize().w+'x'+lblSize().h))};
   sh.el.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const [w,h]=b.dataset.ls.split('x');sh.el.querySelector('#lb-w').value=w;sh.el.querySelector('#lb-h').value=h;saveSize()});
   ['#lb-w','#lb-h'].forEach(q=>sh.el.querySelector(q).onchange=saveSize);
+  sh.el.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{store.set(LBL_PRN,b.dataset.lp);sh.el.querySelectorAll('[data-lp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lp===lblPrn()));toast('ตั้งเป็น '+LBL_PRNS[lblPrn()].name+' แล้ว')});
   sh.el.querySelector('#lb-test').onclick=()=>{saveSize();const t=new Date(),p=n=>String(n).padStart(2,'0');
     printLabels([{row:0,sample:p(t.getDate())+p(t.getMonth()+1)+'020001',hn:'0000000',ward:'ทดสอบ',site:'ipd',reqName:'ทดสอบ ระบบ (ทดสอบ)',specAt:`${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()} ${p(t.getHours())}:${p(t.getMinutes())}`}])};
 }
