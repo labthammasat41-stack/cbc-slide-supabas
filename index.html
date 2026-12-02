@@ -597,6 +597,7 @@ details.tbl th,details.tbl td{padding:6px 10px}
 .fbb{padding:9px 12px;border-radius:14px;line-height:1.55;white-space:normal;word-break:break-word;background:var(--surface);border:1px solid var(--line)}
 .fbm.me .fbb{background:var(--teal);color:#fff;border-color:transparent}.fbt{font-size:.72rem;color:var(--muted);margin-top:2px}
 .fb-alert{display:block;width:100%;text-align:left;cursor:pointer;border:0}.fb-th.unread b{color:var(--teal)}
+.fd-wrap{max-width:760px;margin:12px auto}.fd-f{display:flex;flex-direction:column;gap:10px}.fd-res{display:flex;flex-direction:column;gap:12px;margin-top:10px}.fcard{padding:14px}.fcard .qh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
 .notice{display:flex;flex-direction:column;gap:12px;padding:6px 4px 2px}.notice h2{margin:0;text-align:center;line-height:1.35}.notice-ic{font-size:2.6rem;text-align:center;line-height:1}
 .notice p{margin:0;line-height:1.65}.notice ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;line-height:1.6}.notice li{color:var(--ink);background:var(--surface-2);border-radius:12px;padding:9px 12px}
 .maint{align-items:stretch;gap:14px;margin-top:4vh}.maint-bot{width:120px;margin:0 auto}.maint-bot svg{width:120px;height:140px}
@@ -744,7 +745,7 @@ const RPC={apiInit:['api_init','p_token'],apiRegister:['api_register','d'],apiLo
   apiIncludeCheck:['api_include_check','p_token','d'],apiInclude:['api_include','p_token','d'],apiSearch:['api_search','p_token','q'],
   apiLabList:['api_lab_list','p_pin'],apiLabStats:['api_lab_stats','p_pin','p_days'],apiSetPhoto:['api_set_photo','p_token','p_id','p_path'],apiUndo:['api_undo','p_token','p_id','p_kind'],
   apiLabFix:['api_lab_fix','p_pin','p_id','p_action','p_reason'],apiLabStaff:['api_lab_staff','p_pin'],apiLabStaffSet:['api_lab_staff_set','p_pin','p_staff','p_state'],
-  apiLabBackups:['api_lab_backups','p_pin'],apiAdminWards:['api_admin_wards','p_pin'],apiLabFestSet:['api_lab_fest_set','p_pin','p_fest'],apiLabMaintSet:['api_lab_maint_set','p_pin','p_on'],apiLabModeSet:['api_lab_mode_set','p_pin','p_mode'],apiLabKpi:['api_lab_kpi','p_pin','p_from','p_to'],apiLabReject:['api_lab_reject','p_pin','p_row','d'],apiFbSend:['api_fb_send','p_token','p_msg'],apiFbMine:['api_fb_mine','p_token'],apiFbUnread:['api_fb_unread','p_token'],apiFbList:['api_fb_list','p_pin'],apiFbThread:['api_fb_thread','p_pin','p_staff'],apiFbReply:['api_fb_reply','p_pin','p_staff','p_msg'],apiVipList:['api_vip_list','p_pin'],apiVipArrive:['api_vip_arrive','p_pin','d'],apiVipAct:['api_vip_act','p_pin','p_row','d'],apiHematoReady:['api_hemato_ready','p_pin','d'],apiHematoList:['api_hemato_list','p_pin'],apiHematoUndo:['api_hemato_undo','p_pin','p_ready'],apiSetRole:['api_set_role','p_token','p_role'],apiClaim:['api_claim','p_token','p_rows','p_on'],apiWardPorters:['api_ward_porters','p_token','p_ward'],apiTimeline:['api_rec_timeline','p_token','p_row'],apiSetWard:['api_set_ward','p_token','p_ward'],apiSetPwards:['api_set_pwards','p_token','p_wards'],apiPushSub:['api_push_sub','p_token','sub'],apiLabPushSub:['api_lab_push_sub','p_pin','sub','p_on'],apiPushUnsub:['api_push_unsub','p_endpoint'],apiLabQueue:['api_lab_queue','p_pin'],apiLabReady:['api_lab_ready','p_pin','p_row','d'],apiLabNf:['api_lab_nf','p_pin','p_row','d'],apiLabBack:['api_lab_back','p_pin','p_row','d'],apiPickFind:['api_pick_find','p_token','p_sample','p_at'],apiOpdList:['api_opd_list','p_pin'],apiOpdArrive:['api_opd_arrive','p_pin','d'],apiAdminOpd:['api_admin_opd','p_pin','p_data'],apiPickList:['api_pick_list','p_token'],apiLabAudit:['api_lab_audit','p_pin','q','p_days'],apiAdminWardSave:['api_admin_ward_save','p_pin','p_action','p_name','p_new'],apiLabPurge:['api_lab_purge','p_pin','p_month','p_confirm']};
+  apiLabBackups:['api_lab_backups','p_pin'],apiAdminWards:['api_admin_wards','p_pin'],apiLabFestSet:['api_lab_fest_set','p_pin','p_fest'],apiLabMaintSet:['api_lab_maint_set','p_pin','p_on'],apiLabModeSet:['api_lab_mode_set','p_pin','p_mode'],apiLabKpi:['api_lab_kpi','p_pin','p_from','p_to'],apiLabReject:['api_lab_reject','p_pin','p_row','d'],apiLabSearch:['api_lab_search','p_pin','p_ctr','q'],apiFbSend:['api_fb_send','p_token','p_msg'],apiFbMine:['api_fb_mine','p_token'],apiFbUnread:['api_fb_unread','p_token'],apiFbList:['api_fb_list','p_pin'],apiFbThread:['api_fb_thread','p_pin','p_staff'],apiFbReply:['api_fb_reply','p_pin','p_staff','p_msg'],apiVipList:['api_vip_list','p_pin'],apiVipArrive:['api_vip_arrive','p_pin','d'],apiVipAct:['api_vip_act','p_pin','p_row','d'],apiHematoReady:['api_hemato_ready','p_pin','d'],apiHematoList:['api_hemato_list','p_pin'],apiHematoUndo:['api_hemato_undo','p_pin','p_ready'],apiSetRole:['api_set_role','p_token','p_role'],apiClaim:['api_claim','p_token','p_rows','p_on'],apiWardPorters:['api_ward_porters','p_token','p_ward'],apiTimeline:['api_rec_timeline','p_token','p_row'],apiSetWard:['api_set_ward','p_token','p_ward'],apiSetPwards:['api_set_pwards','p_token','p_wards'],apiPushSub:['api_push_sub','p_token','sub'],apiLabPushSub:['api_lab_push_sub','p_pin','sub','p_on'],apiPushUnsub:['api_push_unsub','p_endpoint'],apiLabQueue:['api_lab_queue','p_pin'],apiLabReady:['api_lab_ready','p_pin','p_row','d'],apiLabNf:['api_lab_nf','p_pin','p_row','d'],apiLabBack:['api_lab_back','p_pin','p_row','d'],apiPickFind:['api_pick_find','p_token','p_sample','p_at'],apiOpdList:['api_opd_list','p_pin'],apiOpdArrive:['api_opd_arrive','p_pin','d'],apiAdminOpd:['api_admin_opd','p_pin','p_data'],apiPickList:['api_pick_list','p_token'],apiLabAudit:['api_lab_audit','p_pin','q','p_days'],apiAdminWardSave:['api_admin_ward_save','p_pin','p_action','p_name','p_new'],apiLabPurge:['api_lab_purge','p_pin','p_month','p_confirm']};
 /* คีย์แบบใหม่ (sb_publishable_…) ส่งใน apikey อย่างเดียว คีย์ anon แบบเดิม (eyJ…) ส่งใน Authorization ด้วย */
 const supaHead=extra=>Object.assign({apikey:SUPA_KEY},/^eyJ/.test(SUPA_KEY)?{Authorization:'Bearer '+SUPA_KEY}:{},extra||{});
 let NETFAIL=0;
@@ -1549,7 +1550,8 @@ function vOpd(){
       <div class="field" style="margin:0"><label for="opd-usb">หรือใช้เครื่องสแกน / พิมพ์ แล้วกด Enter</label><input class="input mono" id="opd-usb" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="คลิกช่องนี้ แล้วยิงบาร์โค้ด"></div>
       <div class="small muted">${CTR==='vip'?'สแกนสไลด์ที่หาเจอ (ต้องตรงกับ Sample No. ในออร์เดอร์ ถ้าออร์เดอร์ไม่มีเลข กด "พบสไลด์" ที่การ์ดแทน) แล้วนำสไลด์ไปไว้ที่เคาน์เตอร์ OPD · ระบบแจ้งพยาบาลและเจ้าหน้าที่รับสไลด์ว่า "พร้อมรับที่เคาน์เตอร์ OPD"':'สแกนแล้ว ระบบแจ้งพยาบาลผู้สั่งและเจ้าหน้าที่รับสไลด์ของวอร์ดนั้นทันทีว่า "พร้อมรับที่เคาน์เตอร์ OPD"'}</div>
       <div id="opd-sess"></div>
-      <div class="ci-box"><button class="btn btn-block" id="ci-open" type="button" style="background:var(--violet);color:#fff">🧪 สแกน Slide include ลงตะกร้า OPD / VIP</button>
+      <div class="ci-box"><button class="btn btn-ghost btn-block" id="fd-open" type="button">🔎 ค้นหาสถานะสไลด์ (HN / Sample No.)</button>
+        <button class="btn btn-block" id="ci-open" type="button" style="background:var(--violet);color:#fff">🧪 สแกน Slide include ลงตะกร้า OPD / VIP</button>
         <div class="small muted">กดแล้วจะเปิดหน้าต่างแยกสำหรับสแกน include ไม่ปนกับการสแกนด้านบน</div></div></section>
     <div class="hema-side" id="opd-body"><div class="sk" style="height:120px"></div></div></div></div>`;
   $('#opd-out').onclick=opdLogout;$('#opd-by').oninput=e=>store.set('cbcOpdBy',e.target.value.trim());
@@ -1558,7 +1560,7 @@ function vOpd(){
   const u=$('#opd-usb');u.oninput=()=>{u.value=u.value.replace(/\D/g,'')};
   u.onkeydown=async e=>{if(e.key!=='Enter')return;e.preventDefault();const v=u.value;u.value='';if(!v||!need())return;const r=await opdOne(v);r.ok?beep():errBeep()};
   drawOpdSess();if(opdData)drawOpd();loadOpd();timers.push(setInterval(loadOpd,15000));
-  $('#ci-open').onclick=()=>{if(need())ciSheet()};
+  $('#ci-open').onclick=()=>{if(need())ciSheet()};$('#fd-open').onclick=findSheet;
 }
 function ciSheet(){
   const days=[0,1,2].map(i=>{const t=new Date(Date.now()-i*864e5);return {v:t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate()),l:['วันนี้','เมื่อวาน','2 วันก่อน'][i]}});
@@ -2282,6 +2284,7 @@ function renderLab(){
   if(labTab==='backup')return renderBackups();
   if(labTab==='wards')return renderWards();
   if(labTab==='fb')return renderFb();
+  if(labTab==='find')return renderFind();
   const c=k=>labRows.filter(r=>r.status===k).length;
   let rows=labRows.filter(r=>r.status===labFilter);
   const q=labQ.trim().toLowerCase();
@@ -2452,6 +2455,37 @@ function rejectSheet(r,pin,ctr,by,done){if(!r)return;
     busy(b,true,'กำลังบันทึก…');try{await run('apiLabReject',pin,r.row,{reason:why,by,ctr});sh.close();flushPush();toast(`ปฏิเสธออร์เดอร์ HN ${r.hn} แล้ว · แจ้งพยาบาลแล้ว`);done()}
     catch(err){busy(b,false);el.querySelector('#rj-err').innerHTML=errBox(err.message)}};
 }
+/* ---------- ค้นหาสถานะสไลด์ (HEMATO / OPD / VIP) ---------- */
+let findQ='';
+function findCard(r){
+  const tl=(r.steps||[]).map(x=>`<li><span class="tl-t">${esc(String(x.at).slice(0,16))}</span><div><b>${esc(x.action)}</b><div class="small muted">${esc(x.actor)}${x.info?' · '+esc(x.info):''}</div></div></li>`).join('');
+  const kv=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
+  return `<div class="card fcard"><div class="qh"><b class="mono">HN ${esc(r.hn)} ${siteTag(r.site)}</b>${pill(r.status,r)}</div>
+    <dl class="kv">${kv('Sample No.',`<span class="mono">${esc(r.sample||'–')}</span>`)}${kv('วอร์ด',esc(r.ward))}${kv('ส่งตรวจ',esc(r.specAt||''))}
+    ${kv('สั่งตามโดย',r.reqName?`${esc(r.reqName)}<br><span class="small muted">${esc(r.reqAt)}</span>`:'')}${kv('เหตุผล',esc(r.reason||''))}
+    ${kv('จุดรับ',esc(PICK_TH[r.pickup]||''))}${kv('พบสไลด์',r.readyAt?`${esc(r.readyAt)}<br><span class="small muted">${esc(r.readyBy)}</span>`:'')}
+    ${kv('ส่งกระสวย',r.sentAt?`${esc(r.sentAt)}<br><span class="small muted">${esc(r.sentBy)}</span>`:'')}${kv('ผู้กดรับงาน',esc(r.claimName||''))}
+    ${kv('รับสไลด์ไปโดย',r.recvName?`<b>${esc(r.recvName)}</b><br><span class="small muted">${esc(r.recvAt)}</span>`:'')}
+    ${kv('หาไม่เจอ',r.state==='nf'?`<span class="nf-why">${esc(r.nfReason)}</span>`:'')}${kv('แลปปฏิเสธ',r.state==='rejected'?`<span class="nf-why">${esc(r.rejReason)} · ${esc(r.rejBy)}</span>`:'')}</dl>
+    ${tl?`<details><summary class="small" style="cursor:pointer;font-weight:600">ลำดับขั้นตอนทั้งหมด (${(r.steps||[]).length})</summary><ol class="tl">${tl}</ol></details>`:''}</div>`}
+function findIncCard(x){return `<div class="card fcard"><div class="qh"><b class="mono">${esc(x.sample)}</b><span class="tag-inc">Include ${esc(SITE_TH[x.site]==='OPD'?'OPD/VIP':'IPD')}</span></div>
+  <dl class="kv"><dt>สแกนพร้อมรับ</dt><dd>${esc(x.readyAt)}<br><span class="small muted">${esc(x.readyBy)}</span></dd><dt>สถานะ</dt><dd>${x.status==='ready'?(x.matched?'ตรงกับออร์เดอร์แล้ว':'อยู่ในตะกร้า รอพยาบาลตาม'):x.status==='out'?'รับไปแล้ว':esc(x.status)}</dd></dl></div>`}
+function findUI(box,pin,ctr){
+  box.innerHTML=`<form id="fd-f" class="fd-f">${scanField('fd-q','ค้นหาด้วย HN หรือ Sample No.')}<button class="btn btn-teal btn-block" type="submit">🔎 ค้นหาสถานะ</button></form>
+    <div class="small muted">ค้นย้อนหลัง 30 วัน · รวมรายการที่ยกเลิก ถูกปฏิเสธ และ Slide include</div><div id="fd-err"></div><div id="fd-res" class="fd-res"></div>`;
+  bindScan('fd-q');const i=box.querySelector('#fd-q');i.value=findQ;
+  const go=async b=>{const q=i.value.trim();box.querySelector('#fd-err').innerHTML='';if(!q){buzz();return box.querySelector('#fd-err').innerHTML=errBox('กรอก HN หรือ Sample No.')}
+    findQ=q;busy(b,true,'กำลังค้นหา…');const res=box.querySelector('#fd-res');
+    try{const d=await run('apiLabSearch',pin,ctr,q);
+      res.innerHTML=(d.recs.length||d.inc.length)?`<div class="small muted">พบออร์เดอร์ ${d.recs.length} รายการ${d.inc.length?` · include ${d.inc.length} แผ่น`:''}</div>`+d.recs.map(findCard).join('')+d.inc.map(findIncCard).join('')
+        :`<div class="alert warn">ไม่พบ ${esc(q)} ใน 30 วันล่าสุด</div>`}
+    catch(err){box.querySelector('#fd-err').innerHTML=errBox(err.message)}busy(b,false)};
+  box.querySelector('#fd-f').onsubmit=e=>{e.preventDefault();go(e.target.querySelector('button[type=submit]'))};
+  if(findQ)setTimeout(()=>box.querySelector('#fd-f button[type=submit]').click(),0);else if(innerWidth>=1024)i.focus();
+}
+function renderFind(){app.innerHTML=`<div class="wide">${labTabs()}<div class="card fd-wrap"><div class="eyebrow">ห้องปฏิบัติการ</div><h2 style="margin:2px 0 8px">ค้นหาสถานะสไลด์</h2><div id="fd-box"></div></div></div>`;
+  bindTabs();findUI($('#fd-box'),labPin,'')}
+function findSheet(){const sh=openSheet(`<div class="eyebrow">${ctrNm()}</div><h2>ค้นหาสถานะสไลด์</h2><div id="fd-box"></div><button class="btn btn-soft btn-block" data-close>ปิด</button>`);findUI(sh.el.querySelector('#fd-box'),opdPin,CTR)}
 function qFound(r){if(!r)return;
   const sh=openSheet(`<div class="eyebrow">พบสไลด์ · ${esc(r.ward)}</div><h2 class="mono">HN ${esc(r.hn)}</h2>
     <form id="qf" class="form" novalidate>${scanField('qf-s','Sample No. บนสไลด์ (สแกนบาร์โค้ด)')}
@@ -2799,6 +2833,7 @@ async function photoSheet(row,who,hn){
 
 const labTabs=()=>`<div class="lab-top"><div class="ltabs" role="tablist" aria-label="มุมมองของห้องปฏิบัติการ">
   <button role="tab" data-tab="queue" aria-selected="${labTab==='queue'}">${icBell}คิวงาน${qData&&!qData.__err&&qData.wait.length?` <span class="qbadge">${qData.wait.length}</span>`:''}</button>
+  <button role="tab" data-tab="find" aria-selected="${labTab==='find'}">🔎 ค้นหาสถานะ</button>
   <button role="tab" data-tab="hema" aria-selected="${labTab==='hema'}">${icMicro}Include / Hemato</button>
   <button role="tab" data-tab="list" aria-selected="${labTab==='list'}">${icList}รายการสไลด์</button>
   <button role="tab" data-tab="stats" aria-selected="${labTab==='stats'}">${icChart}สถิติและกราฟ</button>
