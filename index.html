@@ -592,13 +592,13 @@ details.tbl th,details.tbl td{padding:6px 10px}
 .pw-it[aria-pressed="true"]{background:var(--blue-soft);font-weight:700}.pw-it .ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff;font-size:.8rem}
 .pw-it[aria-pressed="true"] .ck{background:var(--blue);border-color:var(--blue)}.pk-wh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .down-bar{position:fixed;left:0;right:0;top:0;z-index:300;background:#b3261e;color:#fff;padding:10px 14px;font-size:.92rem;text-align:center;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,.25)}.paper-steps{margin:0;padding-left:1.4em;line-height:1.75}.paper-steps li{margin:2px 0}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.fbbox{max-height:min(46vh,380px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--soft,#f2f6f6)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.fbbox{max-height:min(46vh,380px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--surface-2)}
 .fbm{display:flex;flex-direction:column;max-width:85%}.fbm.me{align-self:flex-end;align-items:flex-end}.fbm.them{align-self:flex-start}
-.fbb{padding:9px 12px;border-radius:14px;line-height:1.55;white-space:normal;word-break:break-word;background:var(--card,#fff);border:1px solid var(--line,#dde5e4)}
-.fbm.me .fbb{background:var(--teal,#0f8a7e);color:#fff;border-color:transparent}.fbt{font-size:.72rem;color:var(--muted,#667);margin-top:2px}
-.fb-alert{display:block;width:100%;text-align:left;cursor:pointer;border:0}.fb-th.unread b{color:var(--teal,#0f8a7e)}
+.fbb{padding:9px 12px;border-radius:14px;line-height:1.55;white-space:normal;word-break:break-word;background:var(--surface);border:1px solid var(--line)}
+.fbm.me .fbb{background:var(--teal);color:#fff;border-color:transparent}.fbt{font-size:.72rem;color:var(--muted);margin-top:2px}
+.fb-alert{display:block;width:100%;text-align:left;cursor:pointer;border:0}.fb-th.unread b{color:var(--teal)}
 .notice{display:flex;flex-direction:column;gap:12px;padding:6px 4px 2px}.notice h2{margin:0;text-align:center;line-height:1.35}.notice-ic{font-size:2.6rem;text-align:center;line-height:1}
-.notice p{margin:0;line-height:1.65}.notice ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;line-height:1.6}.notice li{background:var(--soft,#f2f6f6);border-radius:12px;padding:9px 12px}
+.notice p{margin:0;line-height:1.65}.notice ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;line-height:1.6}.notice li{color:var(--ink);background:var(--surface-2);border-radius:12px;padding:9px 12px}
 .maint{align-items:stretch;gap:14px;margin-top:4vh}.maint-bot{width:120px;margin:0 auto}.maint-bot svg{width:120px;height:140px}
 .logout-btn{background:var(--bad-soft);color:var(--bad);border:1.5px solid color-mix(in srgb,var(--bad) 40%,transparent);gap:8px}.logout-btn svg{width:20px;height:20px}
 @media (max-width:760px){.lab-prof{display:none}}
@@ -1257,10 +1257,10 @@ function openModal(html,cls,onClose){
 }
 const botSvg=()=>'<svg class="bot" viewBox="0 0 120 140" aria-hidden="true"><use href="'+NONG()+'"/></svg>';
 // หน้าต่างแนะนำวิธีตาม Slide (ขึ้นทุกครั้งที่เปิดแอปหลังเข้าสู่ระบบ) — น้องสไลด์ยืนอธิบาย
-/* ประกาศช่วงทดลองใช้งาน: ขึ้นก่อนหน้าต่างแนะนำ วันละครั้งต่อเครื่อง (กด "รับทราบ" หรือปิด) · ปิดประกาศ: NOTICE_ON=false */
+/* ประกาศช่วงทดลองใช้งาน: ขึ้นก่อนหน้าต่างแนะนำ ทุกครั้งที่เปิด/รีเฟรชหน้า (กด "รับทราบ" หรือปิด) · ปิดประกาศ: NOTICE_ON=false */
 const NOTICE_ON=true,NOTICE_KEY='cbcNoticeAck';
 function noticeThen(next){const today=new Date().toDateString();
-  if(!NOTICE_ON||store.get(NOTICE_KEY)===today){if(next)next();return}
+  if(!NOTICE_ON||window.__ntShown){if(next)next();return}window.__ntShown=true; // ขึ้นทุกครั้งที่เปิด/รีเฟรชหน้า
   openModal(`<div class="notice"><div class="notice-ic" aria-hidden="true">📢</div>
     <h2>ประกาศทดลองใช้งาน<br>ระบบตาม Slide CBC</h2>
     <p>ห้องปฏิบัติการเทคนิคการแพทย์เปิดให้<b>ทดลองใช้งาน</b>ระบบตามสไลด์ CBC ผ่านแอป แทนการส่งใบตามสไลด์แบบกระดาษ</p>
