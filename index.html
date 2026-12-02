@@ -964,16 +964,16 @@ const TH_MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','ม�
 /* กรอก Sample No. แบบช่วย: เลือกวันที่บนสติกเกอร์ → ได้ 4 หลักแรก (วัน+เดือน) + 02 (Hemato) อัตโนมัติ แล้วพิมพ์อีก 4 หลักท้าย */
 function bindSampleHelp(id){
   const btn=document.getElementById(id+'-help'),box=document.getElementById(id+'-sh'),main=document.getElementById(id);if(!btn)return;
-  let day=null;
+  let day=null;const ward=id==='q-sample'; // หน้าสั่งตามของพยาบาล: ไม่มีสติกเกอร์สไลด์ ดูเลขจากหน้าผลแลป
   const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return d});
   const draw=()=>{
     const pre=day?`${p2(day.getDate())}${p2(day.getMonth()+1)}02`:'';
-    box.innerHTML=`<div class="sh-warn">⚠️ เลือก<b>วันที่ที่พิมพ์อยู่บนสติกเกอร์สไลด์</b> ไม่ใช่วันนี้เสมอไป</div>
+    box.innerHTML=`<div class="sh-warn">${ward?'⚠️ เลือก<b>วันที่ส่งตรวจ</b> (ดูได้ในหน้าผลแลปของผู้ป่วย) ไม่ใช่วันนี้เสมอไป':'⚠️ เลือก<b>วันที่ที่พิมพ์อยู่บนสติกเกอร์สไลด์</b> ไม่ใช่วันนี้เสมอไป'}</div>
       <div class="sh-days">${days.map((d,i)=>`<button type="button" class="sh-day" data-i="${i}" aria-pressed="${!!day&&isoDate(day)===isoDate(d)}">${d.getDate()} ${TH_MON[d.getMonth()]}${i===0?'<small>วันนี้</small>':i===1?'<small>เมื่อวาน</small>':''}</button>`).join('')}
-        <label class="sh-day sh-other">วันอื่น<input type="date" max="${isoDate(new Date())}" aria-label="เลือกวันที่บนสติกเกอร์"></label></div>
+        <label class="sh-day sh-other">วันอื่น<input type="date" max="${isoDate(new Date())}" aria-label="${ward?'เลือกวันที่ส่งตรวจ':'เลือกวันที่บนสติกเกอร์'}"></label></div>
       <div class="sh-row"><span class="sh-pre mono" aria-label="เลข 6 หลักแรก">${pre?pre.replace(/(\d{2})(\d{2})(\d{2})/,'$1<i>$2</i>$3'):'วว ดด 02'}</span>
         <input class="input mono sh-last" inputmode="numeric" maxlength="4" placeholder="4 หลักท้าย" aria-label="เลข 4 หลักท้ายของ Sample No." ${day?'':'disabled'}></div>
-      <div class="small muted">${day?`วันที่ ${day.getDate()} ${TH_MON[day.getMonth()]} → ขึ้นต้นด้วย ${pre} · พิมพ์ 4 หลักท้ายจากสติกเกอร์`:'เลือกวันที่ก่อน แล้วพิมพ์ 4 หลักท้าย'}</div>`;
+      <div class="small muted">${day?`วันที่ ${day.getDate()} ${TH_MON[day.getMonth()]} → ขึ้นต้นด้วย ${pre} · พิมพ์ 4 หลักท้าย${ward?' (ดูในหน้าผลแลป)':'จากสติกเกอร์'}`:'เลือกวันที่ก่อน แล้วพิมพ์ 4 หลักท้าย'}</div>`;
     box.querySelectorAll('.sh-day[data-i]').forEach(b=>b.onclick=()=>{day=days[+b.dataset.i];draw();box.querySelector('.sh-last').focus()});
     const di=box.querySelector('.sh-other input');di.onchange=()=>{if(!di.value)return;const [y,m,d]=di.value.split('-').map(Number);day=new Date(y,m-1,d);draw();box.querySelector('.sh-last').focus()};
     const last=box.querySelector('.sh-last');
@@ -2368,8 +2368,10 @@ function lblSheet(){
     <button class="btn btn-ghost btn-block" id="lb-test">🖨️ พิมพ์สติกเกอร์ทดสอบ 1 ใบ</button>
     <details class="small"><summary style="cursor:pointer;font-weight:600">ตั้งค่าคอมครั้งแรก (ให้พิมพ์โดยไม่ต้องกด)</summary><ol style="padding-left:1.2em;line-height:1.7;margin:8px 0 0">
       <li>เปิดแอปใน Chrome ปกติ กด "พิมพ์สติกเกอร์ทดสอบ" → ปลายทางเลือก <b>เครื่อง Zebra</b> · ขนาดกระดาษ <b>ตรงกับขนาดที่ตั้งด้านบน</b> (ตั้งใน "การกำหนดลักษณะการพิมพ์" ของเครื่อง Zebra ใน Windows ด้วย) · มาตราส่วน <b>100%</b> หรือ "ขนาดจริง" · ระยะขอบ <b>ไม่มี</b> · ไม่ติ๊ก "ส่วนหัวและส่วนท้าย" → พิมพ์ ดูว่าออกพอดีสติกเกอร์</li>
-      <li>สร้างไอคอนใหม่บนเดสก์ท็อป: คลิกขวา → ใหม่ → ทางลัด → วาง<br><code style="word-break:break-all">"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --kiosk-printing --user-data-dir=C:\\cbc-print ${esc(location.origin+location.pathname)}</code><br>ตั้งชื่อ "ตามสไลด์ (พิมพ์อัตโนมัติ)"</li>
-      <li>เปิดจากไอคอนนี้ เข้าโปรไฟล์ HEMATO แล้วทำข้อ 1 อีกครั้งในหน้าต่างนี้ 1 ครั้ง (Chrome จะจำเครื่อง Zebra) จากนั้นจะพิมพ์ออกเองโดยไม่มีหน้าต่างถาม</li>
+      <li>สร้างไอคอนใหม่บนเดสก์ท็อป: คลิกขวา → ใหม่ → ทางลัด → วาง<br><code style="word-break:break-all">"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --user-data-dir=C:\\cbc-print ${esc(location.origin+location.pathname)}</code><br>ตั้งชื่อ "ตามสไลด์ (พิมพ์อัตโนมัติ)"</li>
+      <li>เปิดจากไอคอนนี้ → เข้าโปรไฟล์ HEMATO → กด "พิมพ์สติกเกอร์ทดสอบ" → เลือกเครื่องสติกเกอร์และตั้งค่าแบบข้อ 1 → พิมพ์ 1 ครั้ง (Chrome จะจำไว้) → ปิดหน้าต่างนี้</li>
+      <li>คลิกขวาที่ไอคอน → คุณสมบัติ → ช่องเป้าหมาย เพิ่ม <code>--kiosk-printing</code> ต่อท้าย <code>chrome.exe"</code> (เว้นวรรค 1 ช่อง) → ตกลง</li>
+      <li>ต่อไปเปิดจากไอคอนนี้ทุกครั้ง กดพิมพ์แล้วออกเครื่องสติกเกอร์ทันที ไม่มีหน้าต่างถาม</li>
       <li>Word และโปรแกรมอื่นยังพิมพ์ไปเครื่องเดิมตามปกติ ไม่ต้องเปลี่ยนเครื่องพิมพ์หลักของ Windows</li></ol></details>
     <button class="btn btn-soft btn-block" data-close>ปิด</button>`);
   sh.el.querySelector('#lb-tg').onclick=()=>{if(lblAuto()){store.set(LBL_AUTO,'0');toast('ปิดพิมพ์สติกเกอร์อัตโนมัติแล้ว')}
