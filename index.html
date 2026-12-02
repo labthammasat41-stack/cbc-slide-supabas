@@ -2342,23 +2342,27 @@ const lblPrn=()=>LBL_PRNS[store.get(LBL_PRN)]?store.get(LBL_PRN):'zebra';
 function lblMod(big){const dot=25.4/LBL_PRNS[lblPrn()].dpi,want=big?0.5:0.375;return Math.max(2,Math.round(want/dot))*dot}
 function lblSize(){const v=String(store.get(LBL_SIZE)||'101.6x38').split('x').map(Number);return {w:v[0]>=40&&v[0]<=120?v[0]:101.6,h:v[1]>=15&&v[1]<=80?v[1]:38}}
 /* สติกเกอร์เล็ก (กว้างไม่ถึง 75 มม. เช่น TLP 2844 ม้วน 50 มม.): จัดเรียงแบบแถวเดียว ไม่มีคอลัมน์ขวา */
-function lblHtmlSmall(rows,w,h){const k=Math.max(0.9,Math.min(h/22,1.4)),f=x=>(x*k).toFixed(2)+'mm',dot=25.4/LBL_PRNS[lblPrn()].dpi,bh=Math.max(4.2,h*0.24);
-  const fit=code=>{const n=[...code128(code)].reduce((a,b)=>a+ +b,0)+20,avail=w-3;let m=Math.round(0.375/dot);while(m>2&&n*m*dot>avail)m--;return m*dot};
-  const one=r=>{const code=r.sample||String(r.row);return `<div class="lb"><div class="in">
-      <div class="r1"><b>HN ${esc(r.hn)}</b><b class="t">CBC</b></div>
+function lblHtmlSmall(rows,w,h){const k=Math.max(0.9,Math.min(h/22,w/50,1.4)),f=x=>(x*k).toFixed(2)+'mm',dot=25.4/LBL_PRNS[lblPrn()].dpi,bh=Math.max(4.2,h*0.24),side=Math.max(4.5,5.2*k);
+  const fit=code=>{const n=[...code128(code)].reduce((a,b)=>a+ +b,0)+20,avail=w-3.6-side;let m=Math.round(0.375/dot);while(m>2&&n*m*dot>avail)m--;return m*dot};
+  const one=r=>{const code=r.sample||String(r.row);return `<div class="lb"><div class="mn"><div class="in">
+      <div class="r1"><b class="sn">${esc(code)}</b><span class="dt">${esc(lblDate(r).replace(/^(\d{2}\/\d{2})\/\d{2} /,'$1 '))} · <b>${esc(lblNick(r))}</b></span></div>
       <div class="bc">${barSvg(code,fit(code),bh.toFixed(1))}</div>
-      <div class="r2"><span class="dg">${esc(code)}</span><span>${esc(lblDate(r))}</span></div>
-      <div class="r2"><span class="wd">${esc(SITE_TH[r.site]||'IPD')} · ${esc(r.ward)}</span><span class="nk">${esc(lblNick(r))}</span></div></div></div>`};
+      <div class="r3"><b class="hn">HN ${esc(r.hn)}</b><span class="wd">${esc(SITE_TH[r.site]||'IPD')} · ${esc(r.ward)}</span></div></div></div>
+    <div class="sd"><span>CBC</span></div></div>`};
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>สติกเกอร์</title><style>
 @page{size:${w}mm ${h}mm;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}
-.lb{width:${w}mm;height:${h}mm;padding:${f(1)} 1.8mm 0;overflow:hidden;page-break-after:always;break-after:page;font-family:Tahoma,"Leelawadee UI",Arial,sans-serif}
-.in{display:flex;flex-direction:column;gap:${f(0.5)};transform:translateY(${lblOff()}mm)}
+.lb{width:${w}mm;height:${h}mm;display:flex;overflow:hidden;page-break-after:always;break-after:page;font-family:Tahoma,"Leelawadee UI",Arial,sans-serif}
 .lb:last-child{page-break-after:auto;break-after:auto}
-.r1,.r2{display:flex;justify-content:space-between;align-items:baseline;gap:1.5mm;white-space:nowrap;line-height:1.15;min-width:0}
-.r1 b{font-size:${f(3.2)}}.r1 .t{font-weight:800;font-size:${f(3.5)}}
-.r2{font-size:${f(2.4)};line-height:1.3}.dg{font:600 ${f(2.4)}/1.3 Consolas,"Courier New",monospace;letter-spacing:.2mm}
-.wd{overflow:hidden;text-overflow:ellipsis;min-width:0}.nk{flex:none;font-weight:600}
+.mn{flex:1;min-width:0;padding:${f(1)} 0.6mm 0 1.8mm}
+.in{display:flex;flex-direction:column;gap:${f(0.5)};transform:translateY(${lblOff()}mm)}
+.r1,.r3{display:flex;justify-content:space-between;align-items:baseline;gap:1.2mm;white-space:nowrap;min-width:0}
+.sn{font:700 ${f(3.4)}/1.15 Consolas,"Courier New",monospace;letter-spacing:.15mm}
+.dt{font-size:${f(2.3)};line-height:1.15;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hn{font-size:${f(3.2)};line-height:1.2;font-weight:800;flex:none}
+.wd{font-size:${f(2.4)};line-height:1.3;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:right}
 .bc svg{margin:0 auto}
+.sd{width:${side.toFixed(2)}mm;flex:none;display:flex;align-items:center;justify-content:center;transform:translateY(${lblOff()}mm)}
+.sd span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:${f(4)};letter-spacing:.4mm;line-height:1}
 </style></head><body>${rows.map(one).join('')}</body></html>`}
 function lblHtml(rows){
   if(lblSize().w<75)return lblHtmlSmall(rows,lblSize().w,lblSize().h);
