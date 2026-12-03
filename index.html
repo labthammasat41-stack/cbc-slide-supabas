@@ -2423,12 +2423,14 @@ const lblPrn=()=>LBL_PRNS[store.get(LBL_PRN)]?store.get(LBL_PRN):'zebra';
 function lblMod(big){const dot=25.4/LBL_PRNS[lblPrn()].dpi,want=big?0.5:0.375;return Math.max(2,Math.round(want/dot))*dot}
 function lblSize(){const v=String(store.get(LBL_SIZE)||'101.6x38').split('x').map(Number);return {w:v[0]>=40&&v[0]<=120?v[0]:101.6,h:v[1]>=15&&v[1]<=80?v[1]:38}}
 /* สติกเกอร์เล็ก (กว้างไม่ถึง 75 มม. เช่น TLP 2844 ม้วน 50 มม.): จัดเรียงแบบแถวเดียว ไม่มีคอลัมน์ขวา */
-function lblHtmlSmall(rows,w,h){const k=Math.max(0.9,Math.min(h/22,w/50,1.4)),f=x=>(x*k).toFixed(2)+'mm',dot=25.4/LBL_PRNS[lblPrn()].dpi,bh=Math.max(4.5,h*0.34),side=Math.max(4.5,5.2*k);
-  const fit=code=>{const n=[...code128(code)].reduce((a,b)=>a+ +b,0)+20,avail=w-3.4-side;let m=Math.round(0.375/dot);while(m>2&&n*m*dot>avail)m--;return m*dot};
+/* เลข Sample No.: ขีดเส้นใต้ 4 ตัวท้าย (เลขสไลด์) ให้หาง่าย */
+const snU=c=>{c=String(c||'');return c.length>4?esc(c.slice(0,-4))+'<u>'+esc(c.slice(-4))+'</u>':esc(c)};
+function lblHtmlSmall(rows,w,h){const k=Math.max(0.9,Math.min(h/22,w/50,2.2)),f=x=>(x*k).toFixed(2)+'mm',dot=25.4/LBL_PRNS[lblPrn()].dpi,bh=Math.max(4.5,h*0.34),side=Math.max(4.5,5.2*k);
+  const fit=code=>{const n=[...code128(code)].reduce((a,b)=>a+ +b,0)+20,avail=w-3.4-side;let m=Math.max(2,Math.round(Math.max(0.375,Math.min(0.375*k,0.75))/dot));while(m>2&&n*m*dot>avail)m--;return m*dot};
   /* วอร์ดยาว: ย่อตัวหนังสือลงเองให้เห็นเต็ม (ไม่เล็กกว่า 2.0 มม.) */
   const wfs=t=>{const n=t.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g,'').length,room=w-4-3.3*k*6.1;return Math.max(1.9,Math.min(2.9*k,room/(n*0.62))).toFixed(2)+'mm'};
   const one=r=>{const code=r.sample||String(r.row),wt=String(r.ward||'');return `<div class="lb"><div class="in">
-      <div class="r1"><b class="sn">${esc(code)}</b>${wt?`<span class="wd" style="font-size:${wfs(wt)}">${esc(wt)}</span>`:''}</div>
+      <div class="r1"><b class="sn">${snU(code)}</b>${wt?`<span class="wd" style="font-size:${wfs(wt)}">${esc(wt)}</span>`:''}</div>
       <div class="bd"><div class="sd sl"><span>${esc(SITE_TH[r.site]||'IPD')}</span></div><div class="bc">${barSvg(code,fit(code),bh.toFixed(1))}</div>
       <div class="sd"><span>CBC</span></div></div>
       <div class="r3">${r.hn?`<b class="hn">HN ${esc(r.hn)}</b>`:'<span></span>'}<span class="dt">${esc(lblDate(r))}</span></div></div></div>`};
@@ -2449,14 +2451,15 @@ function lblHtmlSmall(rows,w,h){const k=Math.max(0.9,Math.min(h/22,w/50,1.4)),f=
 .sd{width:${side.toFixed(2)}mm;flex:none;display:flex;align-items:center;justify-content:center;margin-right:0.6mm}
 .sd.sl{width:auto;margin:0 0.4mm 0 0}.sd.sl span{font-size:${f(2.9)};font-weight:700;letter-spacing:.2mm}
 .sd span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:${f(4)};letter-spacing:.4mm;line-height:1}
+u{text-decoration:underline;text-decoration-thickness:.35mm;text-underline-offset:.5mm}
 </style></head><body>${rows.map(one).join('')}</body></html>`}
 function lblHtml(rows){
-  if(lblSize().w<75)return lblHtmlSmall(rows,lblSize().w,lblSize().h);
+  return lblHtmlSmall(rows,lblSize().w,lblSize().h);/* ทุกขนาดใช้หน้าตาเดียวกัน (ปรับขนาดตามดวง) */
   const {w,h}=lblSize(),k=Math.min(h/20,1.5),mod=lblMod(k>=1.3),rw=k>=1.3?25:21,bh=Math.max(6.5,h*0.36);
   const one=r=>{const code=r.sample||String(r.row);return `<div class="lb"><div class="lf">
       <div class="l1">${r.hn?`<b>HN ${esc(r.hn)}</b>`:''}<span>${esc(lblDate(r))}</span></div>
       <div class="bc">${barSvg(code,mod,bh.toFixed(1))}</div>
-      <div class="bt"><span class="dg">${esc(code)}</span><span class="l2">${esc(SITE_TH[r.site]||'IPD')}${r.ward?' · '+esc(r.ward):''}</span></div></div>
+      <div class="bt"><span class="dg">${snU(code)}</span><span class="l2">${esc(SITE_TH[r.site]||'IPD')}${r.ward?' · '+esc(r.ward):''}</span></div></div>
     <div class="rt"><div class="t">CBC</div><div class="nk">${esc(lblNick(r))}</div></div></div>`};
   const f=x=>(x*k).toFixed(2)+'mm';
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>สติกเกอร์</title><style>
@@ -2469,6 +2472,7 @@ function lblHtml(rows){
 .dg{flex:none;font:600 ${f(2.7)}/1.3 Consolas,"Courier New",monospace;letter-spacing:.4mm}.l2{font-size:${f(3)};line-height:1.25;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${h>=25?2:1};word-break:break-word}
 .rt{position:absolute;top:${f(1.3)};right:${f(2)};width:${rw}mm;display:flex;flex-direction:column;align-items:center;text-align:center}
 .t{font-weight:800;font-size:${f(6.2)};line-height:1.1}.nk{font-size:${f(3.2)};line-height:1.3;margin-top:${f(1.4)};max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+u{text-decoration:underline;text-decoration-thickness:.35mm;text-underline-offset:.5mm}
 </style></head><body>${rows.map(one).join('')}</body></html>`}
 const LBL_COPY='cbcLblCopies',lblCopies=()=>{const n=+store.get(LBL_COPY);return n>=1&&n<=5?n:1};
 function printLabels(rows){if(!rows||!rows.length)return;{const n=lblCopies();if(n>1)rows=rows.flatMap(r=>Array(n).fill(r))}
@@ -2483,7 +2487,7 @@ function lblSheet(){
     <button class="btn btn-block ${lblAuto()?'btn-soft':'btn-teal'}" id="lb-tg">${lblAuto()?'ปิดการพิมพ์อัตโนมัติ':'เปิดการพิมพ์อัตโนมัติ'}</button>
     <div class="field" style="margin:0"><span class="lab">รุ่นเครื่องพิมพ์สติกเกอร์ที่ต่อกับคอมนี้</span>
       <div class="rng" role="group" aria-label="รุ่นเครื่องพิมพ์">${Object.entries(LBL_PRNS).map(([k,v])=>`<button type="button" data-lp="${k}" aria-pressed="${lblPrn()===k}">${v.name}</button>`).join('')}</div>
-      <span class="small muted">ใช้ปรับความคมของบาร์โค้ดให้ตรงกับหัวพิมพ์ (Zebra 203 dpi · HPRT 300 dpi) · สติกเกอร์กว้างไม่ถึง 75 มม. (เช่น TLP 2844) แอปจัดแบบย่อให้เอง</span></div>
+      <span class="small muted">ใช้ปรับความคมของบาร์โค้ดให้ตรงกับหัวพิมพ์ (Zebra 203 dpi · HPRT 300 dpi)</span></div>
     <div class="field" style="margin:0"><span class="lab">ขนาดสติกเกอร์ (วัดจากม้วนจริง กว้าง × สูง มม.)</span>
       <div class="rng" role="group" aria-label="ขนาดสติกเกอร์">${['101.6x38','101.6x25','101.6x20','50x25','50x20'].map(v=>`<button type="button" data-ls="${v}" aria-pressed="${lblSize().w+'x'+lblSize().h===v}">${v.replace('x',' × ')}</button>`).join('')}</div>
       <div class="row2" style="margin-top:6px"><input class="input mono" id="lb-w" inputmode="decimal" value="${lblSize().w}" aria-label="กว้าง มม."><input class="input mono" id="lb-h" inputmode="decimal" value="${lblSize().h}" aria-label="สูง มม."></div></div>
