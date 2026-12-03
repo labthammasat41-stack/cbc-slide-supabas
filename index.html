@@ -499,7 +499,10 @@ tbody tr:hover{background:var(--surface-2)}
 .lab-dd[hidden]{display:none}.lab-dd-h{font-size:.82rem;font-weight:700;color:var(--teal);padding:8px 12px 6px}
 .lab-dd button{border:0;background:none;text-align:left;padding:12px;border-radius:10px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;min-height:44px}
 .lab-dd button:hover,.lab-dd button:focus-visible{background:var(--surface-2)}
-@media (max-width:640px){.lab-acts,.lab-top .lab-prof{display:none}.lab-more{display:block}.lab-top .ltabs{flex:1 1 auto;flex-wrap:nowrap}}
+.lab-dd-s{font-size:.75rem;color:var(--muted);padding:8px 12px 2px;border-top:1px solid var(--line);margin-top:4px}
+.lab-dd button{display:flex;align-items:center;gap:8px}.lab-dd button svg{width:18px;height:18px}.lab-dd button[aria-current="true"]{background:var(--teal-soft);color:var(--teal)}
+.lab-more>.lab-lock{position:relative}.dd-dot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
+@media (max-width:640px){.lab-acts,.lab-top .lab-prof,.ltabs .tab-adm:not([aria-selected="true"]){display:none}.lab-more{display:block}.lab-top .ltabs{flex:1 1 auto;flex-wrap:nowrap}}
 .lab-lock svg{width:18px;height:18px}
 @media (max-width:520px){.lab-lock span{display:none}.lab-lock{padding:8px 11px}}
 .ltabs button{flex-shrink:0;white-space:nowrap}
@@ -3059,23 +3062,27 @@ const labTabs=()=>`<div class="lab-top"><div class="ltabs" role="tablist" aria-l
   <button role="tab" data-tab="hema" aria-selected="${labTab==='hema'}">${icMicro}Include / Hemato</button>
   <button role="tab" data-tab="list" aria-selected="${labTab==='list'}">${icList}รายการสไลด์</button>
   <button role="tab" data-tab="stats" aria-selected="${labTab==='stats'}">${icChart}สถิติและกราฟ</button>
-  <button role="tab" data-tab="staff" aria-selected="${labTab==='staff'}">${icUsers}ผู้ใช้งาน</button>
-  <button role="tab" data-tab="wards" aria-selected="${labTab==='wards'}">${icBed}วอร์ด</button>
+  <button role="tab" class="tab-adm" data-tab="staff" aria-selected="${labTab==='staff'}">${icUsers}ผู้ใช้งาน</button>
+  <button role="tab" class="tab-adm" data-tab="wards" aria-selected="${labTab==='wards'}">${icBed}วอร์ด</button>
   <button role="tab" data-tab="audit" aria-selected="${labTab==='audit'}">${icHist}ประวัติการใช้งาน</button>
-  <button role="tab" data-tab="fb" aria-selected="${labTab==='fb'}">💬 ความคิดเห็น${qData&&!qData.__err&&qData.fbUnread?` <span class="qbadge">${qData.fbUnread}</span>`:''}</button>
-  <button role="tab" data-tab="backup" aria-selected="${labTab==='backup'}">${icArchive}สำรองข้อมูล</button></div>
+  <button role="tab" class="tab-adm" data-tab="fb" aria-selected="${labTab==='fb'}">💬 ความคิดเห็น${qData&&!qData.__err&&qData.fbUnread?` <span class="qbadge">${qData.fbUnread}</span>`:''}</button>
+  <button role="tab" class="tab-adm" data-tab="backup" aria-selected="${labTab==='backup'}">${icArchive}สำรองข้อมูล</button></div>
   <span class="lab-prof" title="โปรไฟล์กลาง">${labWho()==='hemato'?'🔬':'🧪'} ${profName()}</span>
   <div class="lab-acts"><button class="btn btn-soft lab-lock" id="lab-maint" type="button" aria-label="สถานะแอป">${APPMODE==='on'?'🚧':APPMODE==='paper'?'📝':'✅'}<span>${APPMODE==='on'?'ปิดอยู่':APPMODE==='paper'?'ใช้กระดาษ':'เปิดอยู่'}</span></button>
   <button class="btn btn-soft lab-lock" id="lab-fest" type="button" aria-label="เลือกธีมเทศกาล">🎨<span>ธีม</span></button>
   <button class="btn btn-soft lab-lock" id="lab-lock" type="button" aria-label="ออกจากระบบ">${icLock}<span>${isLabDev()?'ออกจากระบบ':'ล็อก'}</span></button></div>
-  <div class="lab-more"><button class="btn btn-soft lab-lock" id="lab-more" type="button" aria-label="เมนูผู้ดูแล" aria-haspopup="menu" aria-expanded="false">⋮</button>
+  <div class="lab-more"><button class="btn btn-soft lab-lock" id="lab-more" type="button" aria-label="เมนูผู้ดูแล" aria-haspopup="menu" aria-expanded="false">⋮${qData&&!qData.__err&&qData.fbUnread?'<i class="dd-dot"></i>':''}</button>
     <div class="lab-dd" id="lab-dd" role="menu" hidden>
       <div class="lab-dd-h">${labWho()==='hemato'?'🔬':'🧪'} ${profName()}</div>
+      <div class="lab-dd-s">สำหรับผู้ดูแล (ใส่ PIN)</div>
+      ${[['staff',icUsers+'ผู้ใช้งาน'],['wards',icBed+'วอร์ด'],['fb','💬 ความคิดเห็น'+(qData&&!qData.__err&&qData.fbUnread?` <span class="qbadge">${qData.fbUnread}</span>`:'')],['backup',icArchive+'สำรองข้อมูล']].map(([k,l])=>`<button type="button" role="menuitem" data-ddtab="${k}"${labTab===k?' aria-current="true"':''}>${l}</button>`).join('')}
+      <div class="lab-dd-s">ตั้งค่า</div>
       <button type="button" role="menuitem" data-dd="maint">${APPMODE==='on'?'🚧':APPMODE==='paper'?'📝':'✅'} สถานะแอป: ${APPMODE==='on'?'ปิดอยู่':APPMODE==='paper'?'ใช้กระดาษ':'เปิดอยู่'}</button>
       <button type="button" role="menuitem" data-dd="fest">🎨 ธีม</button>
       <button type="button" role="menuitem" data-dd="lock">🔒 ${isLabDev()?'ออกจากระบบ':'ล็อก'}</button></div></div></div>`;
 function bindTabs(){const mb=$('#lab-more'),dd=$('#lab-dd');if(mb&&dd){const close=()=>{dd.hidden=true;mb.setAttribute('aria-expanded','false');document.removeEventListener('click',out,true)},out=e=>{if(!e.target.closest('.lab-more'))close()};
     mb.onclick=()=>{if(dd.hidden){dd.hidden=false;mb.setAttribute('aria-expanded','true');setTimeout(()=>document.addEventListener('click',out,true),0)}else close()};
+    dd.querySelectorAll('[data-ddtab]').forEach(b=>b.onclick=()=>{close();const t=app.querySelector(`.ltabs [data-tab="${b.dataset.ddtab}"]`);if(t)t.click()});
     dd.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{close();const k=b.dataset.dd;if(k==='maint')maintSheet();else if(k==='fest')festSheet();else lockLab()})}
   const lk=$('#lab-lock');if(lk)lk.onclick=()=>lockLab();const lf=$('#lab-fest');if(lf)lf.onclick=festSheet;const lm=$('#lab-maint');if(lm)lm.onclick=maintSheet;const sel=app.querySelector('.ltabs [aria-selected="true"]');if(sel)try{sel.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(labTab===b.dataset.tab)return;labTab=b.dataset.tab;if(!ADMIN_TABS.includes(labTab))adminPin='';labTab==='stats'?loadStats():labTab==='staff'?loadStaff():labTab==='backup'?loadBackups():labTab==='wards'?loadWards():labTab==='fb'?loadFb():renderLab()})}
 async function loadStats(force){
