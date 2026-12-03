@@ -509,6 +509,18 @@ tbody tr:hover{background:var(--surface-2)}
 .ltabs button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:10px 16px;border-radius:11px;font-weight:600;cursor:pointer;color:var(--muted);font-size:.95rem;transition:background .2s,color .2s}
 .ltabs button svg{width:20px;height:20px}
 .ltabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1),0 0 0 1px var(--line)}
+.modal.picg .modal-box{max-width:820px;width:calc(100vw - 24px)}
+.pg{display:flex;flex-direction:column;gap:12px;padding:18px 18px 16px}.pg-head{display:flex;justify-content:space-between;align-items:flex-end;padding-right:40px}.pg-n{font-weight:700;color:var(--muted)}
+.pg-body{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:start;min-height:0}
+.pg-pic{background:#10302D;border-radius:18px;display:flex;justify-content:center;overflow:hidden}
+.pg-pic img{display:block;width:100%;max-height:62vh;object-fit:contain}
+.pg-txt h2{font-size:1.3rem;margin:8px 0}.pg-txt ul{margin:0 0 10px;padding-left:1.2em;line-height:1.7}.num-pill{display:inline-block;background:var(--teal);color:var(--on-accent,#fff);border-radius:999px;padding:2px 12px;font-weight:700;font-size:.85rem}
+.pg-tip{background:var(--warn-soft);color:var(--ink);border-left:4px solid var(--warn);border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.pg-dots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.pg-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line-2,#ccd)}.pg-dots button[aria-current="true"]{background:var(--teal);width:22px;border-radius:6px}
+.pg-nav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.pg-off{display:flex;gap:8px;align-items:center;font-size:.86rem;color:var(--muted);justify-content:center}
+.pg-pick{background:var(--surface-2);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.pg-pick-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modal.picg .pg-nav{position:sticky;bottom:0;background:var(--surface);padding:8px 0 2px;z-index:2}
+@media (max-width:640px){.pg-body{grid-template-columns:1fr}.pg-pic img{max-height:40vh}.pg{padding:14px 12px 12px}.pg-pick-row{grid-template-columns:1fr}}
 .rng{display:flex;gap:4px;flex-wrap:wrap;align-items:center;background:var(--surface-3);border-radius:999px;padding:4px}
 .inc-tools{display:flex;flex-direction:column;gap:8px}.inc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.inc-row .lab{min-width:92px;font-weight:600;margin:0}
 .inc-all{display:flex;gap:6px;align-items:center;font-weight:600;cursor:pointer}.inc-ck{display:flex;align-items:center;padding-right:8px}.inc-ck input,.inc-all input{width:20px;height:20px}
@@ -1299,6 +1311,31 @@ function fbBadge(n){FB_UNREAD=n;const a=document.getElementById('fb-alert');if(a
 async function fbCheck(){if(!ME)return;try{const n=await run('apiFbUnread',store.get(TOKEN_KEY));fbBadge(n);
   if(n&&!document.getElementById('fb-alert')){const col=app.querySelector('.col');if(col){const a=document.createElement('button');a.id='fb-alert';a.className='alert info fb-alert';a.type='button';
     a.innerHTML='💬 <b>ผู้ดูแลระบบตอบกลับความคิดเห็นของคุณ</b> · แตะเพื่ออ่าน';a.onclick=()=>{a.remove();fbSheet()};col.prepend(a)}}}catch(e){}}
+/* ---------- วิธีใช้แอปแบบรูปภาพ (พยาบาล / เจ้าหน้าที่รับสไลด์) · รูปอยู่ในโฟลเดอร์ guide/ บน GitHub ---------- */
+const PIC_GUIDE={"nurse": [{"i": "n02.webp", "t": "ลงทะเบียนครั้งแรก", "l": ["เปิดแอปครั้งแรกจะเจอหน้านี้", "กรอก <b>รหัสพนักงาน ชื่อ นามสกุล ชื่อเล่น</b>"], "tip": ""}, {"i": "n03.webp", "t": "เลือก “พยาบาล / แพทย์” และวอร์ด", "l": ["แตะ <b>พยาบาล / แพทย์</b>", "พิมพ์ชื่อวอร์ด แล้วเลือกจากรายการ", "กด <b>ลงทะเบียนและเริ่มใช้งาน</b>"], "tip": "บทบาทเลือกได้ครั้งเดียว เลือกให้ถูกนะครับ"}, {"i": "n04.webp", "t": "กดปุ่มสีเขียว “สั่งตามสไลด์”", "l": ["หน้าแรกมีปุ่มใหญ่ 2 ปุ่ม", "พยาบาลใช้ <b>ปุ่มสีเขียว</b>"], "tip": ""}, {"i": "n05.webp", "t": "เลือกว่าเป็นสไลด์ของที่ไหน", "l": ["<b>Slide IPD</b> ผู้ป่วยใน · รับที่แลป IPD", "<b>Slide OPD</b> · รับที่เคาน์เตอร์ OPD", "<b>Slide VIP</b> · VIP หาให้ · รับที่เคาน์เตอร์ OPD"], "tip": "นอกเวลา OPD (และ VIP ปิด) Slide OPD จะไปรับที่แลป IPD ให้เอง แอปบอกใต้ปุ่ม"}, {"i": "n06.webp", "t": "กรอก HN วันที่ และเวลาส่งตรวจ", "l": ["ช่อง 1 พิมพ์ <b>HN</b>", "ช่อง 2 แตะ <b>วันนี้ / เมื่อวาน / วันอื่น</b>", "พิมพ์เวลาเป็นตัวเลข 4 ตัว เช่น <b>1058</b>"], "tip": ""}, {"i": "n07.webp", "t": "กรอก Sample No. (ต้องกรอกทุกครั้ง)", "l": ["เลข 10 หลักบนสติ๊กเกอร์หลอดเลือด", "พิมพ์เอง หรือกดปุ่มกล้องเพื่อสแกน"], "tip": "หาไม่เจอ? ดูได้ในหน้าผลแลปของผู้ป่วยครับ"}, {"i": "n08.webp", "t": "ใส่เหตุผล แล้วกดส่ง", "l": ["ช่อง 5 พิมพ์เหตุผล เช่น “แพทย์ขอดูสไลด์”", "กดปุ่มเขียว <b>ส่งออร์เดอร์ตามสไลด์</b>"], "tip": ""}, {"i": "n09.webp", "t": "ขึ้นเครื่องหมายถูก = ส่งสำเร็จ", "l": ["แลปได้รับออร์เดอร์ทันที", "ไม่ต้องโทรแจ้ง ไม่ต้องส่งใบกระดาษ"], "tip": ""}, {"i": "n10.webp", "t": "ติดตามที่หน้าแรก", "l": ["<b>✅ พร้อมรับ</b> = แลปหาเจอแล้ว", "<b>แลปกำลังหา</b> = รอสักครู่", "แลปจะแจ้งวอร์ดเองเมื่อพร้อม"], "tip": ""}, {"i": "n11.webp", "t": "แตะรายการ เพื่อดูว่าใครทำอะไร", "l": ["เห็นเวลาสั่ง เวลาพบสไลด์", "เห็นว่ามีเจ้าหน้าที่รับงานแล้วหรือยัง"], "tip": ""}, {"i": "n12.webp", "t": "เปิดแจ้งเตือน (แนะนำ)", "l": ["เปิดสวิตช์นี้ครั้งเดียว", "พอแลปหาเจอ มือถือจะเด้งเตือนเอง แม้ปิดแอปอยู่"], "tip": ""}, {"i": "n13.webp", "t": "มีปัญหา ส่งข้อความหาผู้ดูแลระบบ", "l": ["กด <b>เมนู</b> (มุมขวาล่าง)", "เลือก <b>ส่งความคิดเห็นถึงผู้ดูแลระบบ</b>", "ปรับตัวหนังสือให้ใหญ่ได้ที่นี่ด้วย"], "tip": ""}], "porter": [{"i": "p01.webp", "t": "ลงทะเบียน เลือก “เจ้าหน้าที่รับสไลด์”", "l": ["กรอกรหัสพนักงาน ชื่อ นามสกุล ชื่อเล่น", "แตะ <b>เจ้าหน้าที่รับสไลด์</b>", "กด <b>ลงทะเบียนและเริ่มใช้งาน</b>"], "tip": "ทำครั้งเดียวต่อเครื่อง"}, {"i": "p02.webp", "t": "เลือกวอร์ดที่เดินวันนี้", "l": ["ติ๊กวอร์ดที่รับผิดชอบ เลือกได้หลายวอร์ด", "กด <b>บันทึก</b>"], "tip": "ขึ้นวันใหม่ แอปจะให้เลือกใหม่ทุกวัน"}, {"i": "p03.webp", "t": "มีสไลด์พร้อม → กด “รับงานนี้”", "l": ["หน้าแรกบอกว่าวอร์ดไหนมีสไลด์ <b>พร้อมรับ</b> ที่ไหน", "กด <b>รับงานนี้</b> เพื่อบอกคนอื่นว่าคุณไปเอง"], "tip": "เปิดสวิตช์ด้านบน เพื่อให้มือถือเด้งเตือนเมื่อมีสไลด์ของวอร์ดคุณ"}, {"i": "p04.webp", "t": "ขึ้น “งานของฉัน” = รับงานแล้ว", "l": ["เดินไปรับได้เลย", "ไปไม่ได้? กด <b>ปล่อยงาน</b> ให้คนอื่นรับแทน"], "tip": "ควรไปรับภายใน 1 ชั่วโมง"}, {"i": "p05.webp", "t": "ถึงจุดรับ กดปุ่มสีฟ้า", "l": ["กด <b>สแกนรับสไลด์ที่แลป</b>"], "tip": ""}, {"i": "p06.webp", "t": "เลือกจุดรับ แล้วสแกน", "l": ["เลือก <b>แลป IPD</b> หรือ <b>เคาน์เตอร์ OPD</b> (ตามที่หน้าแรกบอก)", "กด <b>สแกนบาร์โค้ดบนสไลด์</b>"], "tip": "สแกนไม่ได้ พิมพ์ Sample No. ในช่องด้านล่างแทนได้"}, {"i": "p07.webp", "t": "ตรวจ HN ให้ตรง แล้วกดรับ", "l": ["ดู HN บนจอให้ตรงกับ HN บนสไลด์", "ตรงแล้ว กด <b>รับสไลด์ใบนี้</b>"], "tip": "HN ไม่ตรง อย่ากดรับ แจ้งเจ้าหน้าที่แลปครับ"}, {"i": "p08.webp", "t": "รับสำเร็จ → นำส่งวอร์ด", "l": ["ขึ้น “รับสไลด์แล้ว ✅”", "สแกนแผ่นต่อไปได้เลย แล้วนำส่งวอร์ด"], "tip": ""}]},PIC_OFF='cbcPicGuideOff';
+function picGuide(role,auto){const who=role==='porter'?'porter':'nurse',S=PIC_GUIDE[who],name=who==='porter'?'เจ้าหน้าที่รับสไลด์':'พยาบาล / แพทย์';let i=0;
+  openModal(`<div class="pg"><div class="pg-head"><div><div class="eyebrow">วิธีใช้แอปแบบรูปภาพ</div><b>${name}</b></div><span class="pg-n" id="pg-n"></span></div>
+    <div class="pg-body"><div class="pg-pic"><img id="pg-img" alt="" loading="eager"></div><div class="pg-txt" id="pg-txt"></div></div>
+    <div class="pg-dots" id="pg-dots">${S.map((_,k)=>`<button type="button" data-pg="${k}" aria-label="ขั้นที่ ${k+1}"></button>`).join('')}</div>
+    <div class="pg-nav"><button type="button" class="btn btn-soft" id="pg-prev">‹ ก่อนหน้า</button><button type="button" class="btn btn-teal" id="pg-next">ถัดไป ›</button></div>
+    ${auto?`<label class="pg-off"><input type="checkbox" id="pg-off"> ไม่ต้องแสดงตอนเปิดแอปอีก (ดูได้ที่ เมนู → วิธีใช้งานแอป)</label>`:''}</div>`,'picg',()=>{const c=document.getElementById('pg-off');});
+  const m=document.getElementById('pg-img').closest('.modal');m.classList.add('picg');const img=m.querySelector('#pg-img'),txt=m.querySelector('#pg-txt');
+  const off=m.querySelector('#pg-off');if(off)off.onchange=()=>off.checked?store.set(PIC_OFF,'1'):store.del?store.del(PIC_OFF):store.set(PIC_OFF,'');
+  const show=()=>{const st=S[i];img.style.visibility='hidden';img.onload=()=>img.style.visibility='';img.onerror=()=>{img.style.visibility='hidden'};img.src='guide/'+st.i;img.alt='ภาพหน้าจอ: '+st.t;
+    if(S[i+1]){const pre=new Image();pre.src='guide/'+S[i+1].i}
+    m.querySelector('#pg-n').textContent=`${i+1} / ${S.length}`;
+    txt.innerHTML=`<span class="num-pill">ขั้นที่ ${i+1}</span><h2>${st.t}</h2><ul>${st.l.map(x=>`<li>${x}</li>`).join('')}</ul>${st.tip?`<div class="pg-tip">💡 ${st.tip}</div>`:''}
+      ${i===0?'<div class="small muted">ในรูป <b style="color:#e53935">กรอบสีแดง</b> คือจุดที่ต้องกด หรือช่องที่ต้องกรอก</div>':''}`;
+    m.querySelectorAll('[data-pg]').forEach((d,k)=>d.setAttribute('aria-current',k===i));
+    m.querySelector('#pg-prev').disabled=i===0;m.querySelector('#pg-next').textContent=i===S.length-1?'เริ่มใช้งาน ✓':'ถัดไป ›'};
+  const go=d=>{if(i+d>=S.length){m.querySelector('.modal-x').click();return}i=Math.max(0,i+d);show()};
+  m.querySelector('#pg-prev').onclick=()=>go(-1);m.querySelector('#pg-next').onclick=()=>go(1);
+  m.querySelectorAll('[data-pg]').forEach(d=>d.onclick=()=>{i=+d.dataset.pg;show()});
+  m.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+  let x0=null;const pic=m.querySelector('.pg-body');pic.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  pic.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(dx<0?1:-1);x0=null});
+  show()}
+function afterNotice(){if(ME&&(ME.role==='nurse'||ME.role==='porter')&&!store.get(PIC_OFF))picGuide(ME.role,true);else showGuide()}
 function showGuide(){
   openModal(`<div class="guide-top"><div class="bot">${botSvg()}</div>
     <div class="say"><b>สวัสดีครับ ผมน้องสไลด์</b>ก่อนเริ่มใช้งาน ขออนุญาตแนะนำวิธีการตาม Slide นะครับ</div></div>
@@ -1314,9 +1351,11 @@ function showGuide(){
   </div>`);
 }
 // วิธีใช้งานแอป 3 หัวข้อ
-function showHelp(){
+function showHelp(){setTimeout(()=>document.querySelectorAll('.modal [data-pic]').forEach(b=>b.onclick=()=>{document.querySelector('.modal .modal-x').click();setTimeout(()=>picGuide(b.dataset.pic,false),120)}),0);
   openModal(`<div class="modal-head help"><h2>วิธีใช้งานแอปเบื้องต้น</h2><p>ตาม Slide CBC</p></div>
   <div class="modal-body">
+    <div class="pg-pick"><b>📷 ดูวิธีใช้แบบรูปภาพทีละขั้น</b>
+      <div class="pg-pick-row"><button type="button" class="btn btn-teal" data-pic="nurse">👩‍⚕️ พยาบาล / แพทย์</button><button type="button" class="btn btn-blue" data-pic="porter">🚶 เจ้าหน้าที่รับสไลด์</button></div></div>
     <section class="help-sec"><h3><span class="dot" style="background:var(--teal)"></span>1. พยาบาล: สั่งตามสไลด์</h3>
       <ol><li>กดปุ่มสีเขียว <b>สั่งตามสไลด์</b> (สั่งจากวอร์ดได้เลย ไม่ใช้กระดาษ)</li>
       <li>เลือก <b>Slide IPD</b>, <b>Slide OPD</b> หรือ <b>Slide VIP</b> · Slide OPD ในเวลาเปิดเคาน์เตอร์ OPD รับที่<b>เคาน์เตอร์ OPD</b> นอกเวลารับที่<b>แลป IPD</b> · นอกเวลา/วันหยุดช่วงที่ VIP เปิด Slide OPD และ Slide VIP ไปที่<b>เทคนิคการแพทย์ VIP</b> แล้วรับที่<b>เคาน์เตอร์ OPD (โทร 9191)</b> (แอปบอกให้ทุกครั้ง)</li>
@@ -1825,7 +1864,7 @@ function vHome(){
   const gp=$('#go-pick');if(gp)gp.onclick=()=>{view='pick';render()};
   $('#go-help').onclick=showHelp;
   $('#go-search').onclick=()=>{view='search';render()};
-  if(!guideShown){guideShown=true;noticeThen(showGuide)}
+  if(!guideShown){guideShown=true;noticeThen(afterNotice)}
   fbCheck();
   const load=async()=>{if(nurse&&ME.ward)loadWardPorters(ME.ward,'wp-card');try{const rows=await run('apiMine',store.get(TOKEN_KEY));if(!$('#mylist'))return;homeRows=rows;if(nurse)drawLive();
     $('#mylist').innerHTML=rows.length?rows.map(r=>`<div class="it ${r.status}" data-tl="${r.row}" role="button" tabindex="0" style="cursor:pointer"><div style="min-width:0"><div class="mono" style="font-weight:600">HN ${esc(r.hn)}${r.include?'<span class="tag-inc">Include</span>':''}</div>
