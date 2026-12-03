@@ -500,6 +500,7 @@ tbody tr:hover{background:var(--surface-2)}
 .lab-dd button{border:0;background:none;text-align:left;padding:12px;border-radius:10px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;min-height:44px}
 .lab-dd button:hover,.lab-dd button:focus-visible{background:var(--surface-2)}
 .lab-dd-s{font-size:.75rem;color:var(--muted);padding:8px 12px 2px;border-top:1px solid var(--line);margin-top:4px}
+.lab-dd-a{display:flex;padding:12px;border-radius:10px;font-weight:600;color:var(--ink);text-decoration:none;min-height:44px;align-items:center}.lab-dd-a:hover{background:var(--surface-2)}
 .lab-dd button{display:flex;align-items:center;gap:8px}.lab-dd button svg{width:18px;height:18px}.lab-dd button[aria-current="true"]{background:var(--teal-soft);color:var(--teal)}
 .lab-more>.lab-lock{position:relative}.dd-dot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
 @media (max-width:640px){.lab-acts,.lab-top .lab-prof,.ltabs .tab-adm:not([aria-selected="true"]){display:none}.lab-more{display:block}.lab-top .ltabs{flex:1 1 auto;flex-wrap:nowrap}}
@@ -537,6 +538,7 @@ tbody tr:hover{background:var(--surface-2)}
 .iw-b[aria-pressed="true"]{border-color:var(--violet);background:var(--violet-soft);color:var(--violet)}.iw-other{margin-top:8px}.iw-other summary{cursor:pointer;color:var(--muted);font-size:.9rem;padding:4px 0}.iw-other .field{margin:6px 0 0}
 .cp-b{margin-left:4px;border:0;background:none;color:var(--muted);border-radius:6px;padding:2px 4px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;vertical-align:-2px;line-height:1;display:inline-flex;align-items:center;justify-content:center;min-width:22px;min-height:22px}
 .cp-b:hover{color:var(--teal);background:var(--surface-2)}.cp-b.ok{color:var(--ok)}
+.hist-box{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;border-left:4px solid var(--teal)}.hist-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.hist-row label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:600}.hist-row .input{min-height:44px;max-width:180px}
 .sn-help{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:-2px}.sn-help .btn{min-height:44px;font-size:.92rem}
 .modal.picg .pg-nav{position:sticky;bottom:0;background:var(--surface);padding:8px 0 2px;z-index:2}
 @media (max-width:640px){.pg-body{grid-template-columns:1fr}.pg-pic img{max-height:40vh}.pg{padding:14px 12px 12px}.pg-pick-row{grid-template-columns:1fr}}
@@ -2899,6 +2901,21 @@ function adminGate(msg){
   bindTabs();const i=$('#adm-pin');i.focus();
   $('#adm-f').onsubmit=e=>{e.preventDefault();if(!i.value.trim())return i.focus();adminPin=i.value.trim();labTab==='wards'?loadWards():labTab==='staff'?loadStaff():labTab==='fb'?loadFb():loadBackups()};
 }
+/* ---------- ข้อมูลย้อนหลัง (Apps Script): ลิงก์แดชบอร์ด/ค้นหา + สำรองตามช่วงวันที่ ---------- */
+const HIST_URL='https://script.google.com/macros/s/AKfycbx0BYTIzX34rZFgbo97MzoLqrqxSnOVOYlzsyzag5FsdRXNrC-PDnpA0C5vHeYZgU5Q/exec';   // ← ลิงก์เว็บแอป Apps Script (/exec) ของ History.gs
+const histLink=(cls)=>HIST_URL?`<a class="btn ${cls||'btn-ghost'}" href="${HIST_URL}" target="_blank" rel="noopener">📊 ข้อมูลย้อนหลัง 3 เดือน · แดชบอร์ด / ค้นหา</a>`:'';
+function histBoxHtml(){const t=isoDate(new Date()),f=new Date();f.setDate(1);
+  return `<section class="panel hist-box"><div><div class="eyebrow">Google Sheet</div><h3 style="margin:2px 0 4px">สำรองตามช่วงวันที่ · ดูข้อมูลย้อนหลัง</h3>
+    <p class="small muted" style="margin:0">เลือกช่วงวันที่ (ไม่เต็มเดือนก็ได้ สูงสุด 100 วัน) ระบบจะสร้างไฟล์ Google Sheet ของช่วงนั้นในโฟลเดอร์สำรอง และอัปเดตไฟล์ข้อมูลย้อนหลังด้วย</p></div>
+    ${HIST_URL?`<div class="hist-row"><label>ตั้งแต่ <input type="date" class="input" id="hs-from" value="${isoDate(f)}" max="${t}"></label><label>ถึง <input type="date" class="input" id="hs-to" value="${t}" max="${t}"></label>
+      <button class="btn btn-teal" id="hs-go">☁️ สำรองช่วงนี้ไป Google Sheet</button></div><div id="hs-out"></div>${histLink()}`
+    :'<div class="alert warn" style="margin:0">ยังไม่ได้เชื่อมกับ Apps Script (History.gs) · ตั้งค่าตามคู่มือ แล้วส่งลิงก์ /exec ให้ผู้พัฒนาใส่ในแอป</div>'}</section>`}
+function bindHist(){const go=$('#hs-go');if(!go)return;go.onclick=async()=>{const f=$('#hs-from').value,t=$('#hs-to').value,o=$('#hs-out');
+  if(!f||!t)return o.innerHTML=errBox('เลือกวันที่ให้ครบ');if(t<f)return o.innerHTML=errBox('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม');
+  if(!adminPin)return o.innerHTML=errBox('ใส่ PIN ผู้ดูแลก่อน');busy(go,true,'กำลังสำรอง… (อาจใช้เวลา 10–30 วินาที)');o.innerHTML='';
+  try{const r=await fetch(HIST_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'range',pin:adminPin,from:f,to:t})}).then(x=>x.json());
+    if(!r.ok)throw new Error(r.error||'สำรองไม่สำเร็จ');o.innerHTML=`<div class="alert ok" style="margin:8px 0 0">สำรองแล้ว ${nf(r.count)} รายการ<br><a href="${esc(r.url)}" target="_blank" rel="noopener">เปิดไฟล์ "${esc(r.name)}"</a></div>`;toast('สำรองไป Google Sheet แล้ว')}
+  catch(err){o.innerHTML=errBox(/Failed to fetch/.test(err.message)?'ติดต่อ Apps Script ไม่ได้ ตรวจลิงก์และการทำให้ใช้งานได้ (ผู้ที่มีสิทธิ์เข้าถึง: ทุกคน)':err.message)}busy(go,false)}}
 function renderBackups(){
   const head=`${labTabs()}<div class="toolbar"><button class="btn btn-ghost" id="bk-re">รีเฟรช</button>
     <span class="small muted">ระบบสำรองอัตโนมัติทุกวันที่ 1 ของเดือน ลง Google Drive (โฟลเดอร์ "สำรองข้อมูล ตาม Slide CBC")</span></div>`;
@@ -2907,6 +2924,7 @@ function renderBackups(){
   const rows=bkData.months;
   app.innerHTML=`<div class="wide">${head}
     ${bkData.keySet?'':'<div class="alert warn">ยังไม่ได้ตั้งระบบสำรองอัตโนมัติ (รหัสสำรองข้อมูล) ดูวิธีตั้งค่าในคู่มือผู้ดูแลระบบ</div>'}
+    ${histBoxHtml()}
     <div class="alert info">ลบถาวรได้เฉพาะเดือนที่จบแล้ว และสำรองครบแล้วเท่านั้น ข้อมูลที่ลบจะหายจากระบบ แต่ยังเปิดดูได้จากไฟล์สำรองใน Google Drive</div>
     <div class="tbl-wrap"><table style="min-width:760px"><thead><tr><th>เดือน</th><th>รายการในระบบ</th><th>สำรองล่าสุด</th><th>สถานะ</th><th></th></tr></thead><tbody>
     ${rows.length?rows.map(r=>`<tr><td><b>${monthTh(r.month)}</b><div class="small muted mono">${esc(r.month)}</div></td><td>${nf(r.count)}</td>
@@ -2921,7 +2939,7 @@ function renderBackups(){
   bindBk();
   app.querySelectorAll('[data-purge]:not([aria-disabled])').forEach(b=>b.onclick=()=>purgeSheet(rows.find(r=>r.month===b.dataset.purge)));
 }
-function bindBk(){bindTabs();const r=$('#bk-re');if(r)r.onclick=loadBackups}
+function bindBk(){bindHist();bindTabs();const r=$('#bk-re');if(r)r.onclick=loadBackups}
 function purgeSheet(r){
   const phrase='ลบถาวร '+r.month;
   const sh=openSheet(`<div class="eyebrow">ลบข้อมูลถาวร</div><h2>${monthTh(r.month)}</h2>
@@ -3096,6 +3114,7 @@ const labTabs=()=>`<div class="lab-top"><div class="ltabs" role="tablist" aria-l
       <div class="lab-dd-h">${labWho()==='hemato'?'🔬':'🧪'} ${profName()}</div>
       <div class="lab-dd-s">สำหรับผู้ดูแล (ใส่ PIN)</div>
       ${[['staff',icUsers+'ผู้ใช้งาน'],['wards',icBed+'วอร์ด'],['fb','💬 ความคิดเห็น'+(qData&&!qData.__err&&qData.fbUnread?` <span class="qbadge">${qData.fbUnread}</span>`:'')],['backup',icArchive+'สำรองข้อมูล']].map(([k,l])=>`<button type="button" role="menuitem" data-ddtab="${k}"${labTab===k?' aria-current="true"':''}>${l}</button>`).join('')}
+      ${HIST_URL?`<a role="menuitem" class="lab-dd-a" href="${HIST_URL}" target="_blank" rel="noopener">📊 ข้อมูลย้อนหลัง 3 เดือน</a>`:''}
       <div class="lab-dd-s">ตั้งค่า</div>
       <button type="button" role="menuitem" data-dd="maint">${APPMODE==='on'?'🚧':APPMODE==='paper'?'📝':'✅'} สถานะแอป: ${APPMODE==='on'?'ปิดอยู่':APPMODE==='paper'?'ใช้กระดาษ':'เปิดอยู่'}</button>
       <button type="button" role="menuitem" data-dd="fest">🎨 ธีม</button>
@@ -3212,7 +3231,7 @@ ${d.wards.map(w=>`<tr><td>${esc(w.ward)}</td><td class="r">${n(w.n)}</td><td>${b
 function renderStats(){
   const d=statData;
   const head=`${labTabs()}<div class="toolbar"><div class="rng" role="group" aria-label="ช่วงเวลา">${[7,30,90].map(n=>`<button data-d="${n}" aria-pressed="${statDays===n}">${n} วัน</button>`).join('')}</div>
-    <button class="btn btn-ghost" id="st-refresh">รีเฟรช</button><button class="btn btn-soft" id="st-kpi">📄 รายงาน KPI (PDF)</button>${d&&!d.__err?`<span class="small muted">${dLong(d.from)} – ${dLong(d.to)} · อัปเดต ${esc(d.updated.slice(-5))} น.</span>`:''}</div>`;
+    <button class="btn btn-ghost" id="st-refresh">รีเฟรช</button><button class="btn btn-soft" id="st-kpi">📄 รายงาน KPI (PDF)</button>${histLink('btn-soft')}${d&&!d.__err?`<span class="small muted">${dLong(d.from)} – ${dLong(d.to)} · อัปเดต ${esc(d.updated.slice(-5))} น.</span>`:''}</div>`;
   if(!d){app.innerHTML=`<div class="wide" aria-busy="true">${head}<div class="kpis">${'<div class="sk sk-kpi"></div>'.repeat(4)}</div><div class="sk sk-chart"></div><div class="charts"><div class="sk sk-chart"></div><div class="sk sk-chart"></div></div></div>`;return bindStats()}
   if(d.__err){app.innerHTML=`<div class="wide">${head}${errBox(d.__err)}</div>`;return bindStats()}
   const k=d.kpi,C1='var(--c-req)',C2='var(--c-inc)';
