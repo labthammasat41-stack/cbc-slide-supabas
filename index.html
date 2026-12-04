@@ -1864,11 +1864,13 @@ function drawLive(){
     catch(err){if('Notification' in window&&Notification.permission==='granted')store.set(NOTIF_KEY,'1');toast(err.message)}drawLive()};
   // สถานะเปลี่ยน (พร้อมรับ / หาไม่เจอ) ขณะเปิดแอป: สั่น มีเสียง (ครั้งเดียวต่อสถานะ)
   let seen={};try{seen=JSON.parse(store.get(SEEN_KEY)||'{}')}catch(e){}
-  const first=!store.get(SEEN_KEY),ch=homeRows.filter(r=>(r.state==='ready'||r.state==='nf'||(r.state==='out'&&r.reqTs&&r.recvTs>Date.now()-7200000))&&seen[r.row]!==r.state&&!r.include&&seen[r.row]!==undefined||(!first&&seen[r.row]===undefined&&(r.state==='ready'||r.state==='nf')&&!r.include));
+  const first=!store.get(SEEN_KEY),ch=homeRows.filter(r=>(r.state==='ready'||r.state==='nf'||r.state==='rejected'||(r.state==='out'&&r.reqTs&&r.recvTs>Date.now()-7200000))&&seen[r.row]!==r.state&&!r.include&&seen[r.row]!==undefined||(!first&&seen[r.row]===undefined&&(r.state==='ready'||r.state==='nf'||r.state==='rejected')&&!r.include));
   homeRows.forEach(r=>{if(r.state)seen[r.row]=r.state});const keys=Object.keys(seen);if(keys.length>80)keys.slice(0,keys.length-80).forEach(k=>delete seen[k]);
   store.set(SEEN_KEY,JSON.stringify(seen));
   const gone=ch.filter(r=>r.state==='out');if(gone.length&&!first){beep();toast(`สไลด์ HN ${gone[0].hn} รับไปแล้วโดย ${gone[0].recvName.split(' ')[0]} 📦`)}
-  if(ch.filter(r=>r.state!=='out').length&&!first){const rd=ch.filter(r=>r.state==='ready'),nf=ch.filter(r=>r.state==='nf');
+  const rj=ch.filter(r=>r.state==='rejected');if(rj.length&&!first){errBeep();setTimeout(errBeep,450);if(navigator.vibrate)navigator.vibrate([300,120,300]);
+    toast(`แลปปฏิเสธออร์เดอร์ HN ${rj[0].hn} ❌ ${rj[0].rejReason?'· '+rj[0].rejReason:''} · ตรวจข้อมูลแล้วสั่งใหม่`)}
+  if(ch.filter(r=>r.state!=='out'&&r.state!=='rejected').length&&!first){const rd=ch.filter(r=>r.state==='ready'),nf=ch.filter(r=>r.state==='nf');
     const m=rd.length?(rd.length===1?`สไลด์ HN ${rd[0].hn} พร้อมรับที่${PICK_TH[rd[0].pickup]||'แลป'} แล้วครับ ✅`:`สไลด์พร้อมรับ ${rd.length} รายการครับ ✅`):`แลปหาสไลด์ HN ${nf[0].hn} ไม่เจอ ❌`;
     alarm();toast(m)}
 }
