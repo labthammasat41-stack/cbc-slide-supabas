@@ -285,6 +285,10 @@ body.noNav main{padding-bottom:60px}
 .big.send{--c:#0a6f6a;--c2:#13a097}.big.recv{--c:#1a5196;--c2:#3a7fd3}.big.inc{--c:#4a3896;--c2:#7360cf}
 .big.inc{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:14px;padding:16px}
 .big.inc .t{display:flex;flex-direction:column;gap:2px}
+.st-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px}
+.st-c{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card);display:flex;flex-direction:column;gap:2px}
+.st-c span{font-size:.82rem;color:var(--muted)}.st-c b{font-size:1.6rem;line-height:1.1}.st-c em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.st-c.nu b{color:#0a6f6a}.st-c.po b{color:#1a5196}
 .big.solo{align-items:center;justify-content:center;text-align:center;gap:10px;padding:22px 18px}
 .big.solo svg{width:34px;height:34px;padding:12px}
 .big.solo b{font-size:1.6rem!important;font-weight:800;line-height:1.25}
@@ -2837,13 +2841,18 @@ function renderStaff(){
   if(staffRows.__err){app.innerHTML=`<div class="wide">${head}${errBox(staffRows.__err)}</div>`;return bindStaff()}
   const q=staffQ.trim().toLowerCase();
   const rows=staffRows.filter(u=>!q||[u.id,u.first,u.last,u.nick].join(' ').toLowerCase().includes(q));
-  app.innerHTML=`<div class="wide">${head}<div class="tbl-wrap"><table style="min-width:720px"><thead><tr><th>รหัส</th><th>ชื่อ-นามสกุล</th><th>บทบาท</th><th>ลงทะเบียน</th><th>บันทึก</th><th>ใช้ล่าสุด</th><th>สถานะ</th><th></th></tr></thead><tbody>
-    ${rows.length?rows.map(u=>{const off=u.state==='ระงับ';return `<tr><td class="mono">${esc(u.id)}</td><td>${esc(u.first)} ${esc(u.last)} <span class="muted">(${esc(u.nick)})</span></td>
+  const cnt=k=>staffRows.filter(u=>k==='none'?!ROLE_TH[u.role]:u.role===k).length,act=k=>staffRows.filter(u=>u.role===k&&u.state!=='ระงับ').length;
+  const sum=`<div class="st-sum"><div class="st-c"><span>ลงทะเบียนทั้งหมด</span><b>${nf(staffRows.length)}</b><em>คน</em></div>
+    <div class="st-c nu"><span>พยาบาล/แพทย์</span><b>${nf(cnt('nurse'))}</b><em>ใช้งาน ${nf(act('nurse'))}</em></div>
+    <div class="st-c po"><span>เจ้าหน้าที่รับสไลด์</span><b>${nf(cnt('porter'))}</b><em>ใช้งาน ${nf(act('porter'))}</em></div>
+    ${cnt('none')?`<div class="st-c"><span>ยังไม่เลือกบทบาท</span><b>${nf(cnt('none'))}</b><em>คน</em></div>`:''}</div>${q?`<p class="small muted" style="margin:0 0 8px">ค้นหาเจอ ${nf(rows.length)} คน</p>`:''}`;
+  app.innerHTML=`<div class="wide">${head}${sum}<div class="tbl-wrap"><table style="min-width:760px"><thead><tr><th style="width:44px;text-align:center">ลำดับ</th><th>รหัส</th><th>ชื่อ-นามสกุล</th><th>บทบาท</th><th>ลงทะเบียน</th><th>บันทึก</th><th>ใช้ล่าสุด</th><th>สถานะ</th><th></th></tr></thead><tbody>
+    ${rows.length?rows.map((u,i)=>{const off=u.state==='ระงับ';return `<tr><td class="mono muted" style="text-align:center">${i+1}</td><td class="mono">${esc(u.id)}</td><td>${esc(u.first)} ${esc(u.last)} <span class="muted">(${esc(u.nick)})</span></td>
       <td class="small">${esc(ROLE_TH[u.role]||'ยังไม่เลือก')}${u.ward?'<br><span class="muted">'+esc(u.ward)+'</span>':''}${u.role?`<br><button class="linkbtn" data-rr="${esc(u.id)}" style="font-size:.78rem">รีเซ็ตบทบาท</button>`:''}</td>
       <td class="small">${esc(u.regAt)}</td><td>${nf(u.n)}</td><td class="small">${esc(u.lastAt||'–')}</td>
       <td><span class="pill ${off?'st-in':'st-out'}">${off?'ระงับ':'ใช้งาน'}</span></td>
       <td><button class="btn btn-ghost" style="min-height:40px;padding:8px 12px;font-size:.88rem" data-u="${esc(u.id)}" data-s="${off?'ใช้งาน':'ระงับ'}">${off?'เปิดใช้':'ระงับ'}</button></td></tr>`}).join('')
-      :'<tr><td colspan="8" class="muted" style="text-align:center;padding:28px">ไม่พบผู้ใช้</td></tr>'}</tbody></table></div></div>`;
+      :'<tr><td colspan="9" class="muted" style="text-align:center;padding:28px">ไม่พบผู้ใช้</td></tr>'}</tbody></table></div></div>`;
   bindStaff();
   app.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>{const u=staffRows.find(x=>x.id===b.dataset.rr);
     const sh=openSheet(`<h2>รีเซ็ตบทบาท?</h2><p style="margin:0">${esc(u.first)} ${esc(u.last)} (${esc(u.nick)}) · ปัจจุบัน: ${esc(ROLE_TH[u.role]||'')}${u.ward?' · '+esc(u.ward):''}</p>
