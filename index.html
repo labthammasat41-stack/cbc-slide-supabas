@@ -285,6 +285,10 @@ body.noNav main{padding-bottom:60px}
 .big.send{--c:#0a6f6a;--c2:#13a097}.big.recv{--c:#1a5196;--c2:#3a7fd3}.big.inc{--c:#4a3896;--c2:#7360cf}
 .big.inc{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:14px;padding:16px}
 .big.inc .t{display:flex;flex-direction:column;gap:2px}
+.big.solo{align-items:center;justify-content:center;text-align:center;gap:10px;padding:22px 18px}
+.big.solo svg{width:34px;height:34px;padding:12px}
+.big.solo b{font-size:1.6rem!important;font-weight:800;line-height:1.25}
+.big.solo span{font-size:1.02rem;font-weight:700;opacity:1;line-height:1.45}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .help-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:13px 10px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:var(--shadow-1);font-size:.95rem}
 .help-btn svg{width:20px;height:20px;color:var(--blue)}
@@ -1888,7 +1892,7 @@ function vHome(){
      <button class="btn btn-teal" type="button">อนุญาตกล้อง</button></div>
    <div class="big-actions" ${nurse?'':'style="grid-template-columns:1fr"'}>
      ${nurse?`<button class="big send" id="go-in">${icSend}<b>สั่งตามสไลด์</b><span>ส่งออร์เดอร์จากวอร์ดถึงแลปทันที ไม่ต้องใช้กระดาษ</span></button>`:''}
-     <button class="big recv" id="go-pick">${icRecv}<b>สแกนรับสไลด์ที่แลป</b><span>${nurse?'มารับเองที่แลป สแกนสไลด์ก่อนนำไป':'สแกนบาร์โค้ดบนสไลด์ทุกแผ่น ระบบเทียบกับออร์เดอร์ให้'}</span></button>
+     <button class="big recv${nurse?'':' solo'}" id="go-pick">${icRecv}<b>สแกนรับสไลด์ที่แลป</b><span>${nurse?'มารับเองที่แลป สแกนสไลด์ก่อนนำไป':'สแกนบาร์โค้ดบนสไลด์ทุกแผ่น ระบบเทียบกับออร์เดอร์ให้'}</span></button>
    </div>
    ${nurse?'':`<section class="panel pw-card" id="pw-card">${pwCardHtml()}</section>
      <div class="section-h"><h3>งานของฉันวันนี้</h3><button class="linkbtn" id="pk-re">รีเฟรช</button></div><section class="panel" id="pk-list"><div class="sk sk-row"></div></section>`}
