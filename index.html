@@ -285,6 +285,23 @@ body.noNav main{padding-bottom:60px}
 .big.send{--c:#0a6f6a;--c2:#13a097}.big.recv{--c:#1a5196;--c2:#3a7fd3}.big.inc{--c:#4a3896;--c2:#7360cf}
 .big.inc{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:14px;padding:16px}
 .big.inc .t{display:flex;flex-direction:column;gap:2px}
+/* หน้าพยาบาลบน PC: มือถือคงลำดับเดิม (display:contents + order) */
+.npc-l,.npc-r,.npc-aside{display:contents}
+.npc-at{display:none}
+.npc .hero{order:1}.npc #live{order:2}.npc #wp-card{order:3}.npc #ins-card{order:4}.npc #cam-card{order:5}.npc .big-actions{order:6}.npc .tools{order:7}.npc .section-h{order:8}.npc .npc-r>.panel:last-child{order:9}
+@media (min-width:1100px){
+  .col.npc{max-width:1280px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
+  .npc-l,.npc-r{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .npc-r .section-h{margin-top:4px}
+  .npc .big-actions .big{min-height:170px}.npc .big-actions .big b{font-size:1.3rem}.npc .big-actions .big span{font-size:.92rem}
+  .col.npc-f{max-width:1180px}
+  .npc-f .form{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:28px;row-gap:18px;align-items:start}
+  .npc-f .form>*{grid-column:1}
+  .npc-aside{display:flex;flex-direction:column;gap:12px;grid-column:2!important;grid-row:1/span 6;position:sticky;top:90px;align-self:start;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .npc-aside>.small.muted{display:none}
+  .npc-at{display:block;font-size:1.05rem}
+  .npc-aside .sn-help{display:grid;grid-template-columns:1fr;gap:8px}
+}
 .st-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px}
 .st-c{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card);display:flex;flex-direction:column;gap:2px}
 .st-c span{font-size:.82rem;color:var(--muted)}.st-c b{font-size:1.6rem;line-height:1.1}.st-c em{font-style:normal;font-size:.78rem;color:var(--muted)}
@@ -1884,10 +1901,10 @@ function drawLive(){
 }
 function vHome(){
   const nurse=ME.role==='nurse';
-  app.innerHTML=`<div class="col">
+  app.innerHTML=`<div class="col${nurse?' npc':''}">${nurse?'<div class="npc-l">':''}
    <section class="panel hero">${festScene()}<div class="hero-t"><span class="hi">${FEST?FEST.greet:greet()}</span><span class="nm">คุณ${esc(ME.nick)}</span>
      <span class="small muted">${thToday()} · ${ROLE_TH[ME.role]||''}${nurse&&ME.ward?' · '+esc(ME.ward):''}</span>${FEST&&FEST.chip?`<span class="fest-chip">${FEST.chip}</span>`:''}</div></section>
-   <section class="panel live" id="live" hidden></section>
+   ${nurse?'':'<section class="panel live" id="live" hidden></section>'}
    ${nurse&&ME.ward?'<section class="panel" id="wp-card" style="padding:12px 16px"></section>':''}
    <div class="cam-card ins-card" id="ins-card" hidden><div class="cam-i">📲</div><div class="cam-b"><b>ติดตั้งแอปไว้บนหน้าจอ</b><span class="small">ครั้งต่อไปกดไอคอนเปิดได้เลย${IOS?' และ iPhone จะรับแจ้งเตือนเด้งได้':''}</span>
      <button type="button" class="linkbtn" data-ins-skip style="align-self:flex-start;font-size:.82rem;margin-top:2px">ไว้ทีหลัง</button></div>
@@ -1902,8 +1919,9 @@ function vHome(){
      <div class="section-h"><h3>งานของฉันวันนี้</h3><button class="linkbtn" id="pk-re">รีเฟรช</button></div><section class="panel" id="pk-list"><div class="sk sk-row"></div></section>`}
    <div class="tools"><button class="help-btn" id="go-search">${icSearch}ค้นหาสถานะสไลด์</button>
    <button class="help-btn" id="go-help">${icHelp}วิธีใช้งานแอป</button></div>
+   ${nurse?'</div><div class="npc-r"><section class="panel live" id="live" hidden></section>':''}
    <div class="section-h"><h3>รายการล่าสุดของฉัน</h3><button class="linkbtn" id="refresh">รีเฟรช</button></div>
-   <section class="panel" style="padding:6px 18px"><div class="mylist" id="mylist" aria-busy="true"><div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div></div></section></div>`;
+   <section class="panel" style="padding:6px 18px"><div class="mylist" id="mylist" aria-busy="true"><div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div></div></section>${nurse?'</div>':''}</div>`;
   const gi=$('#go-in');if(gi)gi.onclick=()=>{view='checkin';render()};
   const gp=$('#go-pick');if(gp)gp.onclick=()=>{view='pick';render()};
   $('#go-help').onclick=showHelp;
@@ -1995,7 +2013,7 @@ function softCard(recs,withBtn){
 }
 const icPaper='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
 function vIn(){
-  app.innerHTML=`<div class="col"><section class="panel accent-teal">${backHead('สั่งตามสไลด์')}
+  app.innerHTML=`<div class="col npc-f"><section class="panel accent-teal">${backHead('สั่งตามสไลด์')}
     <form id="f" class="form" novalidate>
       <div class="field"><span class="lab">สไลด์ของ</span><div class="site-pick three" role="group" aria-label="Slide IPD, OPD หรือ VIP">
         <button type="button" data-site="ipd" aria-pressed="false"><b>Slide IPD</b><small>รับที่แลป IPD</small></button>
@@ -2005,9 +2023,9 @@ function vIn(){
       ${hnField('q-hn','1. HN')}
       ${dtField('q','2. วันที่ส่งตรวจ')}
       ${scanField('q-sample','3. Sample No.')}
-      <div class="small muted" style="margin-top:-6px">หา Sample No. ไม่เจอ? ดูได้ใน<b>หน้าผลแลป</b>ของผู้ป่วย ช่อง <b>LAB NO</b> มุมขวาบน (เลข 10 หลัก)</div>
+      <div class="npc-aside"><b class="npc-at">หา Sample No. ไม่เจอ?</b><div class="small muted" style="margin-top:-6px">หา Sample No. ไม่เจอ? ดูได้ใน<b>หน้าผลแลป</b>ของผู้ป่วย ช่อง <b>LAB NO</b> มุมขวาบน (เลข 10 หลัก)</div>
       <div class="sn-help"><button type="button" class="btn btn-soft" id="q-snhow">📷 วิธีหา Sample No.</button><a class="btn btn-ghost" href="${IREPORT_URL}" target="_blank" rel="noopener" data-irep>🔗 เปิดหน้าผลแลป</a></div>
-      <div class="irep-box">💻 เปิดที่<b>คอมวอร์ด</b>: พิมพ์ <b class="mono irep-url">172.16.5.40/iReportAG</b> ในช่องที่อยู่ด้านบนของ Google Chrome แล้วกด Enter<br>เข้าสู่ระบบ: Username <b class="mono">labtuh</b> · Password <b class="mono">n2019</b></div>
+      <div class="irep-box">💻 เปิดที่<b>คอมวอร์ด</b>: พิมพ์ <b class="mono irep-url">172.16.5.40/iReportAG</b> ในช่องที่อยู่ด้านบนของ Google Chrome แล้วกด Enter<br>เข้าสู่ระบบ: Username <b class="mono">labtuh</b> · Password <b class="mono">n2019</b></div></div>
       <div id="dup"></div>
       ${wardCombo('q-ward',ME.ward||store.get(WARD_KEY)||'','4. วอร์ด')}
       <div id="q-rule"></div><div id="q-wp"></div>
