@@ -1689,10 +1689,10 @@ function vOpd(){
       <button class="btn btn-teal btn-block hema-shot" id="opd-cam">${icCam}สแกนต่อเนื่องด้วยกล้อง</button>
       <div class="field" style="margin:0"><label for="opd-usb">หรือใช้เครื่องสแกน / พิมพ์ แล้วกด Enter</label><input class="input mono" id="opd-usb" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="คลิกช่องนี้ แล้วยิงบาร์โค้ด"></div>
       <div class="small muted">${CTR==='vip'?'สแกนสไลด์ที่หาเจอ (ต้องตรงกับ Sample No. ในออร์เดอร์ ถ้าออร์เดอร์ไม่มีเลข กด "พบสไลด์" ที่การ์ดแทน) แล้วนำสไลด์ไปไว้ที่เคาน์เตอร์ OPD · ระบบแจ้งพยาบาลและเจ้าหน้าที่รับสไลด์ว่า "พร้อมรับที่เคาน์เตอร์ OPD"':'สแกนแล้ว ระบบแจ้งพยาบาลผู้สั่งและเจ้าหน้าที่รับสไลด์ของวอร์ดนั้นทันทีว่า "พร้อมรับที่เคาน์เตอร์ OPD"'}</div>
+      <div class="small" style="margin-top:6px">🧪 <b>Slide include ยิงช่องนี้ได้เลย</b> ทั้งที่ HEMATO ส่งมา และที่ยังไม่ได้สแกนมา</div>
       <div id="opd-sess"></div>
       <div class="ci-box"><button class="btn btn-ghost btn-block" id="fd-open" type="button">🔎 ค้นหาสถานะสไลด์ (HN / Sample No.)</button>
-        <button class="btn btn-block" id="ci-open" type="button" style="background:var(--violet);color:#fff">🧪 สแกน Slide include ลงตะกร้า OPD / VIP</button>
-        <div class="small muted">กดแล้วจะเปิดหน้าต่างแยกสำหรับสแกน include ไม่ปนกับการสแกนด้านบน</div></div></section>
+        <button class="btn btn-block" id="ci-open" type="button" hidden style="background:var(--violet);color:#fff">🧪 สแกน Slide include ลงตะกร้า OPD / VIP</button></div></section>
     <div class="hema-side" id="opd-body"><div class="sk" style="height:120px"></div></div></div></div>`;
   $('#opd-out').onclick=opdLogout;$('#opd-by').oninput=e=>store.set('cbcOpdBy',e.target.value.trim());
   const need=()=>{if(!$('#opd-by').value.trim()){toast(CTR==='vip'?'กรอกชื่อผู้ปฏิบัติงานก่อน':'กรอกชื่อผู้รับที่เคาน์เตอร์ก่อน');$('#opd-by').focus();return false}return true};
@@ -1731,17 +1731,20 @@ function drawCiSess(){const b=document.getElementById('ci-sess');if(!b)return;co
   b.querySelectorAll('[data-ciu]').forEach(x=>x.onclick=async()=>{x.disabled=true;try{await run('apiHematoUndo',opdPin,+x.dataset.ciu);const it=ciSess.find(y=>String(y.id)===x.dataset.ciu);if(it){it.ok=false;it.m='ยกเลิกแล้ว';it.id=0}drawCiSess();loadOpd()}catch(err){x.disabled=false;toast(err.message)}})}
 async function opdOne(code){const t=new Date(),time=p2(t.getHours())+':'+p2(t.getMinutes());
   {const se=sampleErr(code);if(se){opdSess.unshift({s:code,ok:false,m:se,time});drawOpdSess();buzz();return {ok:false,msg:se}}}
-  if(CTR==='vip'){const q=opdData&&opdData.queue?opdData.queue.filter(r=>r.sample===code):[];
+  const isIncSent=!!(opdData&&((opdData.incSent||[]).some(x=>x.sample===code)||(opdData.queue||[]).some(r=>r.sample===code&&r.sentAt)));
+  const inVq=!!(opdData&&(opdData.queue||[]).some(r=>r.sample===code));
+  if(CTR==='vip'&&!isIncSent&&inVq){const q=opdData&&opdData.queue?opdData.queue.filter(r=>r.sample===code):[];
     const m0=!q.length?'ไม่พบ Sample No. นี้ในคิว VIP (ถ้าออร์เดอร์ไม่มีเลข กด "พบสไลด์" ที่การ์ด)':q.length>1?'Sample No. นี้มีหลายออร์เดอร์ กด "พบสไลด์" ที่การ์ดแทน':'';
     if(m0){opdSess.unshift({s:code,ok:false,m:m0,time});drawOpdSess();buzz();return {ok:false,msg:m0}}
     try{await run('apiVipAct',opdPin,q[0].row,{act:'ready',sample:code,by:opdBy()});const m=`พบสไลด์ · HN ${q[0].hn} · ${q[0].ward} · นำไปไว้เคาน์เตอร์ OPD (แจ้งแล้ว)`;
       opdSess.unshift({s:code,ok:true,m,time});drawOpdSess();flushPush();loadOpd();return {ok:true,msg:m}}
     catch(e2){opdSess.unshift({s:code,ok:false,m:e2.message,time});drawOpdSess();return {ok:false,msg:e2.message}}}
-  try{const r=await run(ctrApi('Arrive'),opdPin,{sample:code,by:opdBy()});const m=r.n?`รับเข้าแล้ว · HN ${r.hn} · ${r.ward} (แจ้งแล้ว)`:(r.msg||'');
+  try{const r=await run(ctrApi('Arrive'),opdPin,{sample:code,by:opdBy()});if(r.newInc){const m=r.msg;opdSess.unshift({s:code,ok:true,m,time,rid:r.newInc});drawOpdSess();loadOpd();return {ok:true,msg:m}}const m=r.n?`รับเข้าแล้ว · HN ${r.hn} · ${r.ward} (แจ้งแล้ว)${r.inc?' · Slide include':''}`:(r.msg||'');
     opdSess.unshift({s:code,ok:true,m,time});drawOpdSess();flushPush();loadOpd();return {ok:true,msg:m}}
   catch(err){
     opdSess.unshift({s:code,ok:false,m:err.message,time});drawOpdSess();return {ok:false,msg:err.message}}}
-function drawOpdSess(){const b=$('#opd-sess');if(!b)return;b.innerHTML=opdSess.length?`<div class="mylist">${opdSess.slice(0,20).map(x=>`<div class="it ${x.ok?'out':'in'}"><div><div class="mono" style="font-weight:600">${esc(x.s)}</div><div class="small ${x.ok?'muted':'nf-why'}">${esc(x.m)} · ${esc(x.time)}</div></div></div>`).join('')}</div>`:''}
+function drawOpdSess(){const b=$('#opd-sess');if(!b)return;b.innerHTML=opdSess.length?`<div class="mylist">${opdSess.slice(0,20).map(x=>`<div class="it ${x.ok?'out':'in'}"><div><div class="mono" style="font-weight:600">${esc(x.s)}</div><div class="small ${x.ok?'muted':'nf-why'}">${esc(x.m)} · ${esc(x.time)}</div></div>${x.rid?`<button class="btn btn-ghost" data-osu="${x.rid}" style="min-height:36px;padding:6px 10px;color:var(--bad)">ยกเลิก</button>`:''}</div>`).join('')}</div>`:'';
+  b.querySelectorAll('[data-osu]').forEach(x=>x.onclick=async()=>{x.disabled=true;try{await run('apiHematoUndo',opdPin,+x.dataset.osu);const it=opdSess.find(y=>String(y.rid)===x.dataset.osu);if(it){it.ok=false;it.m='ยกเลิกแล้ว';it.rid=0}drawOpdSess();loadOpd()}catch(err){x.disabled=false;toast(err.message)}})}
 function drawOpd(){const box=$('#opd-body');if(!box||!opdData)return;
   if(opdData.__err){box.innerHTML=errBox(opdData.__err);return}const d=opdData;
   const st=$('#opd-st');if(st)st.innerHTML=(d.open?`<span class="pill st-ready">${CTR==='vip'?'VIP ':'เคาน์เตอร์'}เปิดอยู่</span>`:`<span class="pill st-nf">${CTR==='vip'?'VIP ':'เคาน์เตอร์'}ปิด (นอกเวลา)</span>`)+` <span class="muted">${esc(d.hoursTxt||'')}</span>`;
@@ -1754,7 +1757,8 @@ function drawOpd(){const box=$('#opd-body');if(!box||!opdData)return;
     ${r.reason?`<div class="small q-why">เหตุผล: ${esc(r.reason)}</div>`:''}<div class="small muted">สั่งโดย ${esc(r.reqName)} · ${esc(String(r.reqAt).slice(-5))} น.</div>
     ${nf?`<div class="small nf-why">${esc(r.nfReason)} · ${esc(r.nfBy)}</div>`:''}
     <div class="qa">${nf?`<button class="btn btn-ghost" data-vb="${r.row}">ย้อนเป็นรอหา</button>`:`<button class="btn btn-teal" data-vf="${r.row}">พบสไลด์ · สแกน</button><button class="btn btn-ghost" data-vr="${r.row}" style="color:var(--bad)">ปฏิเสธ</button>`}</div></div>`};
-  const incH=sec('🧪 Slide include OPD / VIP (ตะกร้าเดียวกัน ที่เคาน์เตอร์ OPD)',d.inc.length,'inc',d.inc.map(x=>`<div class="qc inc"><div class="qh"><b class="mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)}</b></div><div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')}</div></div>`).join(''),'ไม่มี');
+  const incS=(d.incSent||[]).length?sec('🚀 Slide include กำลังส่งมาจาก HEMATO · ถึงแล้วสแกนรับ',d.incSent.length,'',d.incSent.map(x=>`<div class="qc"><div class="qh"><b class="mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)}</b><span class="pill st-in">ยังไม่สแกนรับ</span></div><div class="small mono">${x.hn?esc(x.sample)+' · ':''}ส่งตรวจ ${esc(x.specDate||'–')}</div><div class="small muted">HEMATO สแกน ${esc(String(x.readyAt).slice(-5))} น.${x.readyBy?' · '+esc(x.readyBy):''}</div></div>`).join(''),'ไม่มี'):'';
+  const incH=incS+sec('🧪 Slide include ที่เคาน์เตอร์แล้ว (OPD / VIP ตะกร้าเดียวกัน)',d.inc.length,'inc',d.inc.map(x=>`<div class="qc inc"><div class="qh"><b class="mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)}</b></div><div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')}</div></div>`).join(''),'ไม่มี');
   box.innerHTML=(CTR==='vip'?sec('🔔 คิวหาสไลด์ (Slide VIP + Slide OPD นอกเวลา)',vq.length,'',vq.map(r=>qcard(r)).join(''),'ไม่มีออร์เดอร์ค้าง 👍')
       +sec('✅ พบแล้ว · นำไปไว้เคาน์เตอร์ OPD รอมารับ',d.ready.length,'ok',d.ready.map(r=>card(r,'ready')).join(''),'ไม่มี')+incH
     :sec('🚀 กำลังส่งมาทางกระสวย',d.sent.length,'',d.sent.map(r=>card(r,'sent')).join(''),'ไม่มี')
@@ -2340,7 +2344,7 @@ async function pickFind(code){
     <div class="small"><b>Slide include ${esc(SITE_TH[x.site])} ต้องรับที่${esc(PICK_TH[x.site])}</b></div></div>`).join('');
   h+=incHere.map(x=>x.site==='opd'&&!d.opdOpen&&!d.vipOpen?`<div class="pk-c warn"><div class="pk-hn mono">${esc(x.sample)} ${siteTag('opd')} <span class="tag-inc">Include</span></div><div class="small"><b>Slide include OPD รับได้เฉพาะเวลาที่เคาน์เตอร์ OPD เปิด</b></div></div>`
     :`<div class="pk-c inc"><div class="pk-hn mono">${x.hn?'HN '+esc(x.hn):esc(x.sample)} ${siteTag(x.site)} <span class="tag-inc">Include</span></div>
-    <div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')} · สแกนพร้อม ${esc(x.readyAt)}${x.readyBy?' โดย '+esc(x.readyBy):''}</div>
+    <div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')} · สแกนพร้อม ${esc(x.readyAt)}${x.readyBy?' โดย '+esc(x.readyBy):''}</div>${incTransit(x)?'<div class="small" style="color:var(--warn,#b45309)">⚠️ เคาน์เตอร์ OPD ยังไม่ได้สแกนรับสไลด์นี้</div>':''}
     ${incWardPick(x.id)}<div id="pe-${x.id}"></div>
     <button class="btn btn-violet btn-block" data-pk-inc="${x.id}" data-hn="${esc(x.hn)}" data-site="${esc(x.site)}">รับ Slide include</button></div>`).join('');
   if(!d.orders.length&&!d.inc.length){
@@ -2722,7 +2726,7 @@ function qIncItems(d){const useLive=qInc.st==='ready'&&!qInc.day;
   let L=useLive?d.inc.map(x=>Object.assign({status:'ready'},x)):(qInc.data||[]).filter(x=>qInc.st==='all'||x.status===qInc.st);
   const k=x=>x.ts||bkKey(x.readyAt);L=L.slice().sort((a,b)=>{const A=k(a),B=k(b);return (A>B?1:A<B?-1:(a.id||0)-(b.id||0))*(qInc.so==='new'?-1:1)});return L}
 function qIncCol(d){const L=qIncItems(d),need=!(qInc.st==='ready'&&!qInc.day)&&!qInc.data;
-  const pill=x=>x.status==='picked'?'<span class="pill st-ready">รับไปแล้ว</span>':x.status==='cancelled'?'<span class="pill st-nf">ยกเลิก</span>':'<span class="pill st-inc">รอรับ</span>';
+  const pill=x=>x.status==='picked'?'<span class="pill st-ready">รับไปแล้ว</span>':x.status==='cancelled'?'<span class="pill st-nf">ยกเลิก</span>':incTransit(x)?'<span class="pill st-in">🚀 กำลังส่งไป OPD</span>':'<span class="pill st-inc">รอรับ</span>';
   const ctl=`<div class="qi-ctl"><select class="qi-sel" data-qi="st" aria-label="สถานะ">${Object.entries(QI_ST).map(([v,l])=>`<option value="${v}" ${qInc.st===v?'selected':''}>${l}</option>`).join('')}</select>
     <select class="qi-sel" data-qi="so" aria-label="เรียง"><option value="new" ${qInc.so==='new'?'selected':''}>ใหม่→เก่า</option><option value="old" ${qInc.so==='old'?'selected':''}>เก่า→ใหม่</option></select>
     <input type="date" class="qi-sel" data-qi="day" value="${qInc.day}" max="${isoDate(new Date())}" aria-label="วันที่ส่งตรวจ" title="วันที่ส่งตรวจ (ว่าง = ล่าสุด)">${qInc.day?'<button type="button" class="qi-x" data-qi="clr" aria-label="ล้างวันที่">✕</button>':''}</div>`;
@@ -2805,7 +2809,7 @@ function findCard(r){
     ${kv('หาไม่เจอ',r.state==='nf'?`<span class="nf-why">${esc(r.nfReason)}</span>`:'')}${kv('แลปปฏิเสธ',r.state==='rejected'?`<span class="nf-why">${esc(r.rejReason)} · ${esc(r.rejBy)}</span>`:'')}</dl>
     ${tl?`<details><summary class="small" style="cursor:pointer;font-weight:600">ลำดับขั้นตอนทั้งหมด (${(r.steps||[]).length})</summary><ol class="tl">${tl}</ol></details>`:''}</div>`}
 function findIncCard(x){return `<div class="card fcard"><div class="qh"><b class="mono">${esc(x.sample)}</b><span class="tag-inc">Include ${esc(SITE_TH[x.site]==='OPD'?'OPD/VIP':'IPD')}</span></div>
-  <dl class="kv"><dt>สแกนพร้อมรับ</dt><dd>${esc(x.readyAt)}<br><span class="small muted">${esc(x.readyBy)}</span></dd><dt>สถานะ</dt><dd>${x.status==='ready'?(x.matched?'ตรงกับออร์เดอร์แล้ว':'อยู่ในตะกร้า รอพยาบาลตาม'):x.status==='out'?'รับไปแล้ว':esc(x.status)}</dd></dl></div>`}
+  <dl class="kv"><dt>สแกนพร้อมรับ</dt><dd>${esc(x.readyAt)}<br><span class="small muted">${esc(x.readyBy)}</span></dd>${x.site==='opd'&&x.arrAt?`<dt>ถึงเคาน์เตอร์</dt><dd>${esc(x.arrAt)}<br><span class="small muted">${esc(x.arrBy)}</span></dd>`:''}<dt>สถานะ</dt><dd>${x.status==='ready'?(incTransit(x)?'<b>🚀 กำลังส่งไปเคาน์เตอร์ OPD</b> (ยังไม่ถึง · อยู่ที่ HEMATO หรือระหว่างทาง)':(x.site==='opd'?'📍 อยู่ที่เคาน์เตอร์ OPD · ':'')+(x.matched?'ตรงกับออร์เดอร์แล้ว':'อยู่ในตะกร้า รอพยาบาลตาม')):x.status==='out'?'รับไปแล้ว':esc(x.status)}</dd></dl></div>`}
 function findUI(box,pin,ctr){
   box.innerHTML=`<form id="fd-f" class="fd-f">${scanField('fd-q','ค้นหาด้วย HN หรือ Sample No.')}<button class="btn btn-teal btn-block" type="submit">🔎 ค้นหาสถานะ</button></form>
     <div class="small muted">ค้นย้อนหลัง 30 วัน · รวมรายการที่ยกเลิก ถูกปฏิเสธ และ Slide include</div><div id="fd-err"></div><div id="fd-res" class="fd-res"></div>`;
@@ -3580,6 +3584,7 @@ function hemaOne(code){ // บันทึกทีละแผ่น (เรี
 }
 function onKeepClose(){if(mode==='lab'&&labTab==='hema'){loadHema();const u=$('#h-usb');if(u&&innerWidth>=1024)u.focus()}}
 /* ---------- รายการ Slide include: เลือกวัน · กรองสถานะ · แยก IPD/OPD/VIP · เรียง · พิมพ์สติกเกอร์ ---------- */
+const incTransit=x=>x.site==='opd'&&x.status==='ready'&&x.arrived===false;
 const incKind=x=>x.site==='ipd'?'ipd':/^VIP:/.test(x.readyBy||'')?'vip':'opd';
 let incSel=new Set();
 function incToolsHtml(){const day=incDay||isoDate(new Date()),dd=n=>{const x=new Date();x.setDate(x.getDate()-n);return isoDate(x)};
@@ -3620,7 +3625,7 @@ function drawHemaList(){const box=$('#h-list');if(!box)return;
       <div style="min-width:0;flex:1">
       <div class="mono" style="font-weight:600">${esc(x.sample)} ${siteTag(incKind(x))}${x.hn?' · HN '+esc(x.hn):''}</div>
       <div class="small muted">ส่งตรวจ ${esc(x.specDate||'–')} · แจ้งพร้อม ${esc(String(x.readyAt).slice(-5))}${x.readyBy?' โดย '+esc(x.readyBy):''}</div>
-      <div class="small">${x.status==='picked'?'✅ เอาไปแล้ว':x.matched?`🔔 ตรงกับออร์เดอร์ ${x.matched} ใบ${x.wards?' ('+esc(x.wards)+')':''}`:'🧪 ยังไม่เอาไป · รอเจ้าหน้าที่รับสไลด์'}</div></div>
+      <div class="small">${x.status==='picked'?'✅ เอาไปแล้ว':incTransit(x)?'🚀 กำลังส่งไปเคาน์เตอร์ OPD · รอเคาน์เตอร์สแกนรับ':x.matched?`🔔 ตรงกับออร์เดอร์ ${x.matched} ใบ${x.wards?' ('+esc(x.wards)+')':''}`:'🧪 ยังไม่เอาไป · รอเจ้าหน้าที่รับสไลด์'}</div></div>
       <div class="inc-act"><button class="btn btn-ghost" data-iprint="${x.id}" title="พิมพ์สติกเกอร์">🖨️</button>
       ${x.status==='ready'?`<button class="linkbtn" data-hundo="${x.id}" style="font-size:.82rem">ยกเลิก</button>`:''}</div></div>`).join('')}</div>`
     :'<div class="small muted" style="text-align:center;padding:14px">ไม่มีรายการตามที่เลือก</div>');
